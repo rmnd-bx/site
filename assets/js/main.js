@@ -91,9 +91,9 @@
     if (down || up) go(down ? 1 : -1, e);
   });
 
-  // “FUNCIONA.”: letras trocam de peso e itálico o tempo todo
-  const morph = document.querySelector('.morph');
-  if (morph && !reduceMQ.matches) {
+  // “FUNCIONA.” e “SOBE A RÉGUA”: letras trocam de peso e itálico o tempo todo
+  document.querySelectorAll('.morph').forEach((morph) => {
+    if (reduceMQ.matches) return;
     const word = morph.textContent;
     morph.setAttribute('aria-label', word);
     morph.textContent = '';
@@ -117,8 +117,8 @@
         const w = pick(weights), up = Math.random() < .5;
         letters.forEach((l) => setStyle(l, w, up));
       } else if (tick % 14 > 3) {
-        // No resto do tempo, de 1 a 3 letras mudam por vez
-        const n = 1 + Math.floor(Math.random() * 3);
+        // No resto do tempo, algumas letras mudam por vez (mais letras em frases maiores)
+        const n = 1 + Math.floor(Math.random() * Math.max(3, letters.length / 3));
         for (let i = 0; i < n; i++) setStyle(pick(letters), pick(weights), Math.random() < .4);
       }
     };
@@ -128,7 +128,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(morph);
     } else start();
-  }
+  });
 
   // Imagem de “Experiência sobe a régua” (sem parallax). bgGeom() diz onde a imagem
   // está desenhada dentro da camada, conforme o background-size/position do CSS
