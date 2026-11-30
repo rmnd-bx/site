@@ -143,10 +143,26 @@ ul { list-style: none; }
 /* ==========================================================================
    Manifesto
    ========================================================================== */
-.manifesto { position: relative; padding: clamp(120px, 14vw, 200px) 0; text-align: center; }
-.manifesto .rule { position: absolute; }
-.manifesto .rule--tl { top: 82px; left: var(--gutter); }
-.manifesto .rule--br { bottom: 82px; right: var(--gutter); }
+/* Ocupa a área visível abaixo do header; linhas + texto ficam centralizados na vertical */
+.manifesto {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(40px, 9vh, 110px);
+  padding: 6vh var(--gutter);
+  text-align: center;
+}
+.manifesto > .container { padding: 0; }
+.manifesto .rule--tl { align-self: flex-start; }
+.manifesto .rule--br { align-self: flex-end; }
+
+/* “FUNCIONA.”: cada letra troca de peso e de itálico (main.js) */
+.morph span { font-style: italic; }
+.morph .w-light { font-family: var(--f-light); }
+.morph .w-reg   { font-family: var(--f-reg); }
+.morph .w-bold  { font-family: var(--f-bold); }
+.morph .w-black { font-family: var(--f-bold); -webkit-text-stroke: .035em currentColor; }
+.morph .is-upright { font-style: normal; }
 .manifesto__title {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase;
   font-size: clamp(52px, 7vw, 100px); line-height: 1.05;
@@ -317,8 +333,6 @@ ul { list-style: none; }
   .hero__bottom { grid-template-columns: 1fr; gap: 24px; }
 
   .manifesto .rule { width: 64px; }
-  .manifesto .rule--tl { top: 48px; }
-  .manifesto .rule--br { bottom: 48px; }
 
   .services .section-title { margin-bottom: 40px; }
   .service { grid-template-columns: 1fr; gap: 12px; padding: 32px 0 40px; }

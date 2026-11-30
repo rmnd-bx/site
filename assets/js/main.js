@@ -91,6 +91,45 @@
     if (down || up) go(down ? 1 : -1, e);
   });
 
+  // “FUNCIONA.”: letras trocam de peso e itálico o tempo todo
+  const morph = document.querySelector('.morph');
+  if (morph && !reduceMQ.matches) {
+    const word = morph.textContent;
+    morph.setAttribute('aria-label', word);
+    morph.textContent = '';
+    const letters = [...word].map((ch) => {
+      const span = document.createElement('span');
+      span.textContent = ch;
+      span.setAttribute('aria-hidden', 'true');
+      span.className = 'w-light';
+      morph.append(span);
+      return span;
+    });
+    const weights = ['w-light', 'w-reg', 'w-bold', 'w-black'];
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const setStyle = (el, w, upright) => { el.className = w + (upright ? ' is-upright' : ''); };
+    let tick = 0, timer = null;
+
+    const step = () => {
+      tick++;
+      if (tick % 14 === 0) {
+        // De tempos em tempos a palavra inteira “se alinha” num mesmo estilo
+        const w = pick(weights), up = Math.random() < .5;
+        letters.forEach((l) => setStyle(l, w, up));
+      } else if (tick % 14 > 3) {
+        // No resto do tempo, de 1 a 3 letras mudam por vez
+        const n = 1 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < n; i++) setStyle(pick(letters), pick(weights), Math.random() < .4);
+      }
+    };
+    const start = () => { if (!timer) timer = setInterval(step, 150); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    // Só anima enquanto a palavra está na tela
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(morph);
+    } else start();
+  }
+
   // Animação de entrada dos blocos
   const items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }
