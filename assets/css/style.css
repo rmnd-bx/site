@@ -312,6 +312,7 @@ ul { list-style: none; }
   background: url("../img/experiencia.webp") center / cover no-repeat;
   will-change: transform;
 }
+.experience__particles { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .experience > .container { position: relative; z-index: 1; }
 .experience__line {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase;

@@ -151,6 +151,98 @@
     moveExp();
   }
 
+  // Partículas que “saem” da imagem de Experiência perto do mouse (desktop com mouse).
+  // Lê os pixels da própria imagem: só nasce partícula onde há poeira/terreno,
+  // com o tom de cinza daquele ponto.
+  const pCanvas = expSec && expSec.querySelector('.experience__particles');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  if (pCanvas && expBg && finePointer.matches && !reduceMQ.matches) {
+    const ctx = pCanvas.getContext('2d');
+    const IMG_W = 1920, IMG_H = 1080, SW = 480, SH = 270;   // amostra em 1/4 da resolução
+    let pixels = null;
+    const img = new Image();
+    img.src = getComputedStyle(expBg).backgroundImage.slice(5, -2).replace(/^"|"$/g, '');
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = SW; c.height = SH;
+      const cx = c.getContext('2d'); cx.drawImage(img, 0, 0, SW, SH);
+      try { pixels = cx.getImageData(0, 0, SW, SH).data; } catch (e) { pixels = null; }
+    };
+
+    let W = 0, H = 0, dpr = 1;
+    const resize = () => {
+      const r = expSec.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      pCanvas.width = Math.round(W * dpr); pCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Converte um ponto da seção no pixel correspondente da imagem (background “cover”)
+    const sample = (x, y) => {
+      if (!pixels) return null;
+      const sec = expSec.getBoundingClientRect(), bg = expBg.getBoundingClientRect();
+      const scale = Math.max(bg.width / IMG_W, bg.height / IMG_H);
+      const dw = IMG_W * scale, dh = IMG_H * scale;
+      const posX = parseFloat(getComputedStyle(expBg).backgroundPositionX) / 100 || .5;
+      const ix = (x + sec.left - bg.left - (bg.width - dw) * posX) / scale;
+      const iy = (y + sec.top - bg.top - (bg.height - dh) * .5) / scale;
+      if (ix < 0 || iy < 0 || ix >= IMG_W || iy >= IMG_H) return null;
+      const i = ((Math.floor(iy * SH / IMG_H) * SW) + Math.floor(ix * SW / IMG_W)) * 4;
+      return pixels[i + 3] > 40 ? { l: (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3, a: pixels[i + 3] / 255 } : null;
+    };
+
+    const parts = [];
+    let mouse = null, last = null, running = false;
+    const spawn = (n) => {
+      for (let k = 0; k < n * 3 && parts.length < 900; k++) {   // várias tentativas: só vale onde há imagem
+        const ang = Math.random() * Math.PI * 2, rad = Math.sqrt(Math.random()) * 110;
+        const x = mouse.x + Math.cos(ang) * rad, y = mouse.y + Math.sin(ang) * rad;
+        const px = sample(x, y);
+        if (!px) continue;
+        const shade = Math.min(255, 150 + px.l * 1.2);         // clareia para destacar no preto
+        const away = .4 + Math.random() * 1.2;
+        parts.push({
+          x, y,
+          vx: Math.cos(ang) * away + .35 + Math.random() * .4,  // se afasta do mouse + vento para a direita
+          vy: Math.sin(ang) * away - (.5 + Math.random() * 1.1), // e sobe
+          r: 1 + Math.random() * 2,
+          life: 0, max: 80 + Math.random() * 110,
+          c: `${shade | 0},${shade | 0},${shade | 0}`, a: .75 + px.a * .25,
+        });
+      }
+    };
+    const frame = () => {
+      ctx.clearRect(0, 0, W, H);
+      if (mouse) {
+        const speed = last ? Math.hypot(mouse.x - last.x, mouse.y - last.y) : 0;
+        spawn(Math.min(40, 4 + speed * .9));                     // mais partículas quanto mais rápido o mouse
+        last = { ...mouse };
+      }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.life++; p.x += p.vx; p.y += p.vy;
+        p.vx *= .985; p.vy = p.vy * .985 - .012;                  // desacelera e continua subindo devagar
+        p.vx += (Math.random() - .5) * .08;                       // leve turbulência
+        const t = p.life / p.max;
+        if (t >= 1) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = p.a * (t < .15 ? t / .15 : 1 - (t - .15) / .85);
+        ctx.fillStyle = `rgb(${p.c})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (mouse || parts.length) requestAnimationFrame(frame); else running = false;
+    };
+    const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+    expSec.addEventListener('mousemove', (e) => {
+      const r = expSec.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+      start();
+    });
+    expSec.addEventListener('mouseleave', () => { mouse = null; last = null; });
+  }
+
   // Título de “REMIND® de perto”: com a rolagem, a linha de cima desliza para a direita
   // e a de baixo para a esquerda (deslocamento máx. de 3% da largura da tela)
   const aboutSec = document.querySelector('.about');
