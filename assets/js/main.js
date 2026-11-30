@@ -35,26 +35,22 @@
     updateParallax();
   }
 
-  // Rolagem seção a seção (desktop): um toque na roda do mouse leva à próxima seção
+  // Desktop: um toque na roda do mouse no hero leva direto à 2ª seção (e volta).
+  // Do manifesto para baixo a rolagem é normal.
   const snapMQ = window.matchMedia('(min-width: 821px)');
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const sections = [...document.querySelectorAll('[data-snap]')];
+  const manifesto = document.querySelector('.manifesto');
   let animating = false, locked = false, unlockTimer;
 
-  const headerH = () => header.offsetHeight;
-  const maxY = () => document.documentElement.scrollHeight - window.innerHeight;
-  // Posição de rolagem que alinha a seção logo abaixo do header (o hero começa no topo)
-  const topOf = (i) => i === 0 ? 0 : Math.max(0, Math.round(sections[i].getBoundingClientRect().top + window.scrollY - headerH()));
-  const isTall = (i) => sections[i].offsetHeight > window.innerHeight - (i === 0 ? 0 : headerH()) + 4;
-
+  // Posição que deixa o manifesto logo abaixo do header
+  const manifestoTop = () => Math.round(manifesto.getBoundingClientRect().top + window.scrollY - header.offsetHeight);
   // Libera a próxima rolagem só depois que a roda/trackpad parar (ignora a inércia)
   const release = () => { clearTimeout(unlockTimer); unlockTimer = setTimeout(() => { locked = false; }, 220); };
 
   const animateTo = (target) => {
-    const start = window.scrollY;
-    const dist = Math.min(Math.max(0, target), maxY()) - start;
+    const start = window.scrollY, dist = target - start;
     if (Math.abs(dist) < 2) return false;
-    if (reduceMQ.matches) { window.scrollTo(0, start + dist); release(); return true; }
+    if (reduceMQ.matches) { window.scrollTo(0, target); release(); return true; }
     const dur = 900, t0 = performance.now();
     const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     animating = true;
@@ -69,31 +65,17 @@
     return true;
   };
 
-  // Para onde ir; null = deixa a rolagem normal (seção mais alta que a tela)
-  const targetFor = (dir) => {
-    const y = window.scrollY, vh = window.innerHeight;
-    const tops = sections.map((_, i) => topOf(i));
-    let cur = 0;
-    tops.forEach((t, i) => { if (t <= y + 4) cur = i; });
-    if (dir > 0) {
-      const bottom = sections[cur].getBoundingClientRect().bottom + y;
-      if (bottom > y + vh + 4) return isTall(cur) ? null : tops[cur + 1] ?? null;
-      return cur + 1 < sections.length ? tops[cur + 1] : null;
-    }
-    if (y > tops[cur] + 4) return isTall(cur) ? null : tops[cur];
-    if (cur === 0) return null;
-    const prevBottom = tops[cur] + headerH();
-    return Math.max(tops[cur - 1], prevBottom - vh);
-  };
-
   const go = (dir, e) => {
-    if (!snapMQ.matches || root.classList.contains('nav-open')) return;
+    if (!manifesto || !snapMQ.matches || root.classList.contains('nav-open')) return;
     if (locked) { e.preventDefault(); if (!animating) release(); return; }
-    const t = targetFor(dir);
-    if (t === null) return;
+    const y = window.scrollY, t1 = manifestoTop();
+    let target = null;
+    if (dir > 0 && y < t1 - 4) target = t1;          // no hero, descendo
+    if (dir < 0 && y > 4 && y <= t1 + 4) target = 0;  // no início do manifesto, subindo
+    if (target === null) return;
     e.preventDefault();
     locked = true;
-    if (!animateTo(t)) release();
+    if (!animateTo(target)) release();
   };
 
   window.addEventListener('wheel', (e) => {
