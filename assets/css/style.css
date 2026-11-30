@@ -222,7 +222,7 @@ ul { list-style: none; }
 /* ==========================================================================
    Clientes
    ========================================================================== */
-.clients { padding: 160px 0 120px; }
+.clients { padding: clamp(160px, 17vw, 260px) 0 120px; }
 .clients .section-title { margin-bottom: 56px; }
 .clients__grid {
   display: grid; grid-template-columns: repeat(6, 1fr);
@@ -360,7 +360,7 @@ ul { list-style: none; }
   .projects__col:nth-child(3) { grid-column: 1 / -1; flex-direction: row; }
   .projects__col:nth-child(3) .project { flex: 1; aspect-ratio: 1; }
 
-  .clients { padding: 100px 0 80px; }
+  .clients { padding: 140px 0 80px; }
   .clients__grid { grid-template-columns: repeat(2, 1fr); }
   .clients__grid li { height: 110px; }
   .clients__grid img { max-width: 96px; max-height: 36px; }
