@@ -130,6 +130,37 @@
     } else start();
   }
 
+  // Números de “REMIND® de perto” contam de 0 até o valor quando aparecem na tela
+  const counters = [...document.querySelectorAll('.stat__num span')];
+  if (counters.length && !reduceMQ.matches && 'IntersectionObserver' in window) {
+    counters.forEach((el) => {
+      const final = el.textContent.trim();             // ex.: “50+”, “03”
+      const m = final.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      const target = parseInt(m[1], 10), digits = m[1].length, suffix = m[2];
+      const fmt = (n) => String(n).padStart(digits, '0') + suffix;
+      // leitores de tela leem o valor final; o número animado fica só visual
+      const sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = final;
+      el.setAttribute('aria-hidden', 'true');
+      el.after(sr);
+      el.textContent = fmt(0);
+      const run = () => {
+        const dur = 1600, t0 = performance.now();
+        const ease = (t) => 1 - Math.pow(1 - t, 3);
+        const tick = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          el.textContent = fmt(Math.round(target * ease(p)));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: .4 });
+      io.observe(el.closest('.stat'));
+    });
+  }
+
   // Animação de entrada dos blocos
   const items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }

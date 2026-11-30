@@ -246,17 +246,12 @@ ul { list-style: none; }
   padding: clamp(120px, 14vh, 180px) 0;
   min-height: 100vh;
   display: flex; align-items: center;
-  background:
-    radial-gradient(ellipse 70% 60% at 28% 42%, #1d1d1d 0%, #101010 45%, transparent 80%),
-    linear-gradient(180deg, #000 0%, #0b0b0b 18%, #0b0b0b 82%, #000 100%);
 }
-/* Conteúdo mais concentrado no centro da tela */
+/* Título/texto na margem esquerda; números começam em 72% da largura da tela */
 .about .container {
   --t-fs: clamp(56px, 7.6vw, 136px);   /* tamanho do título */
   --indent: 1.55;                      /* recuo de “de perto”, em múltiplos do título */
-  display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center;
-  column-gap: 6vw;
-  max-width: min(1180px, 82vw); margin-inline: auto; padding-inline: 0;
+  display: grid; grid-template-columns: calc(72vw - var(--gutter)) 1fr; align-items: center;
 }
 
 .about__intro { display: flex; flex-direction: column; justify-content: center; }
@@ -268,7 +263,7 @@ ul { list-style: none; }
 .about__title .indent { padding-left: calc(var(--indent) * 1em); }
 .about__intro p {
   /* alinhado com a 2ª linha do título (“de perto”) */
-  margin-top: clamp(64px, 12vh, 140px); margin-left: calc(var(--t-fs) * var(--indent)); max-width: 250px;
+  margin-top: 40px; margin-left: calc(var(--t-fs) * var(--indent)); max-width: 250px;
   font-size: 14px; line-height: 1.4; color: var(--muted);
 }
 
@@ -276,7 +271,7 @@ ul { list-style: none; }
 .stats dd { margin-inline-start: 0; }  /* tira só o recuo padrão do <dd> */
 .stat__num {
   font-family: var(--f-light); font-weight: 300;
-  font-size: clamp(96px, 11vw, 190px); line-height: 1; letter-spacing: -.04em;
+  font-size: clamp(72px, 8vw, 140px); line-height: 1; letter-spacing: -.04em;
   height: .6em; overflow: hidden;        /* mostra ~80% de cima do algarismo */
 }
 .stat__num span {
@@ -403,7 +398,7 @@ ul { list-style: none; }
 
 
   .about { min-height: 0; padding: 120px 0; }
-  .about .container { --indent: 1.1; grid-template-columns: 1fr; row-gap: 96px; max-width: none; padding-inline: var(--gutter); }
+  .about .container { --indent: 1.1; grid-template-columns: 1fr; row-gap: 96px; }
   .about__intro p { margin-top: 48px; }
   .experience { min-height: 100svh; background-image: url("../img/experiencia-mobile.webp"); padding: 80px 0; }
   .experience__line { font-size: clamp(40px, 11vw, 64px); }
