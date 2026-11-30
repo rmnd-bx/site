@@ -290,7 +290,7 @@ ul { list-style: none; }
     grid-template-rows: auto auto; grid-auto-flow: column;   /* 50+ / 15+ | 10+ / 03 */
     row-gap: calc(72 * var(--u)); column-gap: 0;          /* espaço entre a linha de cima e a de baixo (Figma: 31px) */
   }
-  .stat__num { font-size: calc(160 * var(--u)); letter-spacing: calc(-8 * var(--u)); height: calc(107 * var(--u)); }
+  .stat__num { font-size: calc(180 * var(--u)); letter-spacing: calc(-9 * var(--u)); height: calc(120.4 * var(--u)); }   /* 180px; recorte e tracking na mesma proporção do Figma (160/107/-8) */
   .stat__label { margin-top: calc(22 * var(--u)); font-size: calc(17.2 * var(--u)); line-height: calc(24 * var(--u)); }
 }
 
