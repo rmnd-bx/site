@@ -130,7 +130,7 @@
     } else start();
   }
 
-  // Parallax da imagem de “Experiência sobe a régua”: a imagem fica 30% “para trás”
+  // Parallax da imagem de “Experiência sobe a régua”: a imagem fica 20% “para trás”
   // em relação à rolagem (em todas as telas)
   const expSec = document.querySelector('.experience');
   const expBg = expSec && expSec.querySelector('.experience__bg');
@@ -142,7 +142,7 @@
       if (r.bottom < -200 || r.top > vh + 200) return;
       const delta = (r.top + r.height / 2) - vh / 2;   // distância do centro da seção ao centro da tela
       const max = r.height * 0.31;                    // a camada tem 32% de sobra embaixo
-      const y = Math.max(-max, Math.min(max, -delta * 0.3));
+      const y = Math.max(-max, Math.min(max, -delta * 0.2));
       expBg.style.transform = `translate3d(0, ${y}px, 0)`;
     };
     const onExpScroll = () => { if (!pendingExp) { pendingExp = true; requestAnimationFrame(moveExp); } };
@@ -241,6 +241,95 @@
       start();
     });
     expSec.addEventListener('mouseleave', () => { mouse = null; last = null; });
+  }
+
+  // “Buraco negro”: a imagem de Experiência é desenhada em WebGL e se deforma em volta
+  // do mouse (puxa e torce para o centro, com o miolo escurecido). Só desktop com mouse;
+  // sem WebGL a imagem continua como fundo CSS normal.
+  if (expBg && finePointer.matches && !reduceMQ.matches) {
+    const cv = document.createElement('canvas');
+    cv.className = 'experience__warp';
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+    const src = getComputedStyle(expBg).backgroundImage.slice(5, -2).replace(/^"|"$/g, '');
+    if (gl && src) {
+      const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+      const fs = `precision mediump float;
+        uniform sampler2D t; uniform vec2 res, mouse, off, size; uniform float dpr, k, R;
+        void main(){
+          vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / dpr;
+          vec2 d = p - mouse; float r = length(d);
+          float f = k * pow(max(0., 1. - r / R), 2.);          // força: máxima no centro, 0 na borda
+          float ang = f * 1.3;                                   // torção
+          vec2 dr = vec2(d.x * cos(ang) - d.y * sin(ang), d.x * sin(ang) + d.y * cos(ang));
+          vec2 q = mouse + dr * (1. + f * 1.6);                  // puxa a imagem para dentro
+          vec2 uv = (q - off) / size;
+          vec4 c = (uv.x < 0. || uv.y < 0. || uv.x > 1. || uv.y > 1.) ? vec4(0.) : texture2D(t, uv);
+          c.rgb *= mix(1., smoothstep(0., R * .42, r), k * .9);  // miolo escuro
+          gl_FragColor = c;
+        }`;
+      const sh = (type, code) => { const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); return o; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const aLoc = gl.getAttribLocation(prog, 'a');
+        gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+        const U = {}; ['res', 'mouse', 'off', 'size', 'dpr', 'k', 'R'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+
+        const tex = new Image();
+        tex.onload = () => {
+          gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+          ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, gl[w], gl.CLAMP_TO_EDGE));
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          expBg.append(cv);
+          expBg.classList.add('is-warp');
+          resizeWarp(); draw();
+        };
+        tex.src = src;
+
+        let L = { w: 0, h: 0 }, dprW = 1;
+        const mouseT = { x: -9999, y: -9999 }, mouseC = { x: -9999, y: -9999 };
+        let k = 0, kT = 0, loop = false;
+        const resizeWarp = () => {
+          L = { w: expBg.offsetWidth, h: expBg.offsetHeight };
+          dprW = Math.min(window.devicePixelRatio || 1, 2);
+          cv.width = Math.round(L.w * dprW); cv.height = Math.round(L.h * dprW);
+          gl.viewport(0, 0, cv.width, cv.height);
+        };
+        const draw = () => {
+          const scale = Math.max(L.w / 1920, L.h / 1080), dw = 1920 * scale, dh = 1080 * scale;
+          const posX = parseFloat(getComputedStyle(expBg).backgroundPositionX) / 100 || .5;
+          gl.uniform2f(U.res, cv.width, cv.height); gl.uniform1f(U.dpr, dprW);
+          gl.uniform2f(U.off, (L.w - dw) * posX, (L.h - dh) * .5); gl.uniform2f(U.size, dw, dh);
+          gl.uniform2f(U.mouse, mouseC.x, mouseC.y); gl.uniform1f(U.k, k);
+          gl.uniform1f(U.R, Math.max(140, Math.min(220, L.w * .12)));
+          gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+        const tick = () => {
+          k += (kT - k) * .08;                                  // entra/sai suave
+          mouseC.x += (mouseT.x - mouseC.x) * .18;              // segue o mouse com leve atraso
+          mouseC.y += (mouseT.y - mouseC.y) * .18;
+          draw();
+          if (kT > 0 || k > .002) requestAnimationFrame(tick); else { k = 0; draw(); loop = false; }
+        };
+        const startWarp = () => { if (!loop) { loop = true; requestAnimationFrame(tick); } };
+        expSec.addEventListener('mousemove', (e) => {
+          const r = expBg.getBoundingClientRect();              // já inclui o deslocamento do parallax
+          mouseT.x = e.clientX - r.left; mouseT.y = e.clientY - r.top;
+          if (kT === 0) { mouseC.x = mouseT.x; mouseC.y = mouseT.y; }
+          kT = 1; startWarp();
+        });
+        expSec.addEventListener('mouseleave', () => { kT = 0; startWarp(); });
+        window.addEventListener('resize', () => { if (cv.isConnected) { resizeWarp(); draw(); } });
+      }
+    }
   }
 
   // Título de “REMIND® de perto”: com a rolagem, a linha de cima desliza para a direita
