@@ -300,10 +300,18 @@ ul { list-style: none; }
    ========================================================================== */
 .experience {
   position: relative; min-height: 900px;
-  background: #000 url("../img/experiencia.webp") center / cover no-repeat;
+  background: #000;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 100px 0 120px; overflow: hidden;
 }
+.experience__bg {
+  /* camada da imagem (fundo transparente) maior que a seção: o JS move ela mais
+     devagar que a rolagem (parallax) sem deixar aparecer as bordas */
+  position: absolute; left: 0; right: 0; top: -18%; bottom: -18%; z-index: 0;
+  background: url("../img/experiencia.webp") center / cover no-repeat;
+  will-change: transform;
+}
+.experience > .container { position: relative; z-index: 1; }
 .experience__line {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase;
   font-size: clamp(52px, 9vw, 130px); line-height: 1.2;
@@ -410,7 +418,8 @@ ul { list-style: none; }
   .clients__grid img.logo--lg { max-width: 124px; }
 
 
-  .experience { min-height: 100svh; background-image: url("../img/experiencia-mobile.webp"); padding: 80px 0; }
+  .experience { min-height: 100svh; padding: 80px 0; }
+  .experience__bg { background-position: 78% center; }
   .experience__line { font-size: clamp(40px, 11vw, 64px); }
   .experience__top svg { width: 32px; }
 

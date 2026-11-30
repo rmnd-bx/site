@@ -130,6 +130,27 @@
     } else start();
   }
 
+  // Parallax da imagem de “Experiência sobe a régua”: a imagem anda a 15% da
+  // velocidade relativa da rolagem (em todas as telas)
+  const expSec = document.querySelector('.experience');
+  const expBg = expSec && expSec.querySelector('.experience__bg');
+  if (expBg && !reduceMQ.matches) {
+    let pendingExp = false;
+    const moveExp = () => {
+      pendingExp = false;
+      const r = expSec.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const delta = (r.top + r.height / 2) - vh / 2;   // distância do centro da seção ao centro da tela
+      const max = r.height * 0.17;                    // a camada tem 18% de sobra em cima e embaixo
+      const y = Math.max(-max, Math.min(max, -delta * 0.15));
+      expBg.style.transform = `translate3d(0, ${y}px, 0)`;
+    };
+    const onExpScroll = () => { if (!pendingExp) { pendingExp = true; requestAnimationFrame(moveExp); } };
+    window.addEventListener('scroll', onExpScroll, { passive: true });
+    window.addEventListener('resize', onExpScroll);
+    moveExp();
+  }
+
   // Título de “REMIND® de perto”: com a rolagem, a linha de cima desliza para a direita
   // e a de baixo para a esquerda (deslocamento máx. de 3% da largura da tela)
   const aboutSec = document.querySelector('.about');
