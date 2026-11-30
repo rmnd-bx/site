@@ -288,7 +288,7 @@ ul { list-style: none; }
   .stats {
     grid-template-columns: calc(379 * var(--u)) calc(320 * var(--u));
     grid-template-rows: auto auto; grid-auto-flow: column;   /* 50+ / 15+ | 10+ / 03 */
-    row-gap: calc(31 * var(--u)); column-gap: 0;          /* linhas a cada 184px */
+    row-gap: calc(72 * var(--u)); column-gap: 0;          /* espaço entre a linha de cima e a de baixo (Figma: 31px) */
   }
   .stat__num { font-size: calc(160 * var(--u)); letter-spacing: calc(-8 * var(--u)); height: calc(107 * var(--u)); }
   .stat__label { margin-top: calc(22 * var(--u)); font-size: calc(17.2 * var(--u)); line-height: calc(24 * var(--u)); }
