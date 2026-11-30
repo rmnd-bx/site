@@ -22,7 +22,7 @@
   --f-bold: "Firs Bold", "Helvetica Neue", Arial, sans-serif;
   --f-hand: "Rock Salt", cursive;
 
-  --gutter: 4vw;  /* margem lateral: 4% da largura da tela */
+  --gutter: 5vw;  /* margem lateral no desktop: 5% da largura da tela */
   --header-h: 60px;
 }
 
@@ -276,7 +276,7 @@ ul { list-style: none; }
 }
 
 @media (max-width: 820px) {
-  :root { --header-h: 64px; }
+  :root { --header-h: 64px; --gutter: 4vw; /* margem lateral no celular/tablet: 4% */ }
   .site-header { background: var(--bg); }
   .site-header__logo { opacity: 1; pointer-events: auto; }
   .site-header__logo img { width: 110px; }
