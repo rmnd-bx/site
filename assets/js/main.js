@@ -232,6 +232,24 @@
     expSec.addEventListener('mouseleave', () => { mouse = null; last = null; });
   }
 
+  // Parallax da imagem de Experiência: a imagem anda 20% mais devagar que a página.
+  // Referência: seção encaixada na tela (topo em 0) = imagem na posição original.
+  // Como a seção tem 100vh, as bordas que se abrem ficam sempre fora da tela.
+  if (expBg && !reduceMQ.matches) {
+    let pendingExp = false;
+    const moveExp = () => {
+      pendingExp = false;
+      const r = expSec.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const y = Math.max(-vh, Math.min(vh, -r.top * 0.2));
+      expBg.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+    };
+    const onExpScroll = () => { if (!pendingExp) { pendingExp = true; requestAnimationFrame(moveExp); } };
+    window.addEventListener('scroll', onExpScroll, { passive: true });
+    window.addEventListener('resize', onExpScroll);
+    moveExp();
+  }
+
   // “Buraco negro”: a imagem de Experiência é desenhada em WebGL e se deforma em volta
   // do mouse (puxa e torce para o centro, com o miolo escurecido). Só desktop com mouse;
   // sem WebGL a imagem continua como fundo CSS normal.

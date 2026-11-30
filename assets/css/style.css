@@ -306,8 +306,8 @@ ul { list-style: none; }
   padding: 100px 0 120px; overflow: hidden;
 }
 .experience__bg {
-  /* imagem inteira: largura total da seção, alinhada na parte de baixo */
-  position: absolute; inset: 0; z-index: 0;
+  /* imagem inteira: largura total da seção, alinhada na parte de baixo; o JS aplica o parallax */
+  position: absolute; inset: 0; z-index: 0; will-change: transform;
   background: url("../img/experiencia.webp") center bottom / 100% auto no-repeat;
 }
 .experience__bg.is-warp { background-image: none; }    /* imagem passa a ser desenhada no canvas (WebGL) */
