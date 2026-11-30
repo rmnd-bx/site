@@ -234,6 +234,8 @@ ul { list-style: none; }
   border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
 .clients__grid img { width: auto; max-width: 110px; max-height: 44px; transition: transform .3s; }
+/* Logos largos e finos (Banco Pichincha, HomeXperts, Enchanter, Planik) podem ficar mais largos */
+.clients__grid img.logo--lg { max-width: 150px; }
 .clients__grid li:hover img { transform: scale(.92); }
 
 /* ==========================================================================
@@ -364,6 +366,7 @@ ul { list-style: none; }
   .clients__grid { grid-template-columns: repeat(2, 1fr); }
   .clients__grid li { height: 110px; }
   .clients__grid img { max-width: 96px; max-height: 36px; }
+  .clients__grid img.logo--lg { max-width: 124px; }
 
   .about { padding: 80px 0; }
   .about .container { grid-template-columns: 1fr; }
