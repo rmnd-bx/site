@@ -250,26 +250,34 @@ ul { list-style: none; }
     radial-gradient(ellipse 70% 60% at 28% 42%, #1d1d1d 0%, #101010 45%, transparent 80%),
     linear-gradient(180deg, #000 0%, #0b0b0b 18%, #0b0b0b 82%, #000 100%);
 }
-.about .container { display: grid; grid-template-columns: 58% 1fr; align-items: center; }
+/* Conteúdo mais concentrado no centro da tela */
+.about .container {
+  --t-fs: clamp(56px, 7.6vw, 136px);   /* tamanho do título */
+  --indent: 1.55;                      /* recuo de “de perto”, em múltiplos do título */
+  display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center;
+  column-gap: 6vw;
+  max-width: min(1180px, 82vw); margin-inline: auto; padding-inline: 0;
+}
 
 .about__intro { display: flex; flex-direction: column; justify-content: center; }
 .about__title {
-  font-family: var(--f-reg); font-weight: 400;
-  font-size: clamp(56px, 7.6vw, 136px); line-height: .98; letter-spacing: -.045em;
+  font-family: var(--f-light); font-weight: 300;
+  font-size: var(--t-fs); line-height: 1; letter-spacing: -.02em;
 }
 .about__title span { display: block; }
-.about__title .indent { padding-left: 1.55em; }
+.about__title .indent { padding-left: calc(var(--indent) * 1em); }
 .about__intro p {
-  margin-top: clamp(64px, 12vh, 140px); max-width: 250px;
+  /* alinhado com a 2ª linha do título (“de perto”) */
+  margin-top: clamp(64px, 12vh, 140px); margin-left: calc(var(--t-fs) * var(--indent)); max-width: 250px;
   font-size: 14px; line-height: 1.4; color: var(--muted);
 }
 
-.stats { margin: 0; display: grid; gap: clamp(56px, 9vh, 96px); }
-.stats dd { margin: 0; }
+.stats { margin: 0; display: grid; gap: clamp(36px, 5.5vh, 60px); }
+.stats dd { margin-inline-start: 0; }  /* tira só o recuo padrão do <dd> */
 .stat__num {
-  font-family: var(--f-reg); font-weight: 400;
-  font-size: clamp(96px, 11vw, 190px); line-height: 1; letter-spacing: -.05em;
-  height: .49em; overflow: hidden;       /* mostra ~65% de cima do algarismo */
+  font-family: var(--f-light); font-weight: 300;
+  font-size: clamp(96px, 11vw, 190px); line-height: 1; letter-spacing: -.04em;
+  height: .6em; overflow: hidden;        /* mostra ~80% de cima do algarismo */
 }
 .stat__num span {
   display: block; margin-top: -.08em;    /* topo do algarismo (8,5% da fonte) no topo da caixa */
@@ -277,7 +285,7 @@ ul { list-style: none; }
   transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
 }
 .stat.reveal:not(.is-visible) .stat__num span { transform: translateY(70%); }
-.stat__label { margin-top: 14px; font-size: 14px; line-height: 1.35; color: var(--fg); max-width: 220px; }
+.stat__label { margin-top: 24px; font-size: 18px; line-height: 1.35; color: var(--fg); max-width: 220px; }
 
 /* ==========================================================================
    Experiência
@@ -395,8 +403,7 @@ ul { list-style: none; }
 
 
   .about { min-height: 0; padding: 120px 0; }
-  .about .container { grid-template-columns: 1fr; row-gap: 96px; }
-  .about__title .indent { padding-left: 1.1em; }
+  .about .container { --indent: 1.1; grid-template-columns: 1fr; row-gap: 96px; max-width: none; padding-inline: var(--gutter); }
   .about__intro p { margin-top: 48px; }
   .experience { min-height: 100svh; background-image: url("../img/experiencia-mobile.webp"); padding: 80px 0; }
   .experience__line { font-size: clamp(40px, 11vw, 64px); }
