@@ -156,13 +156,12 @@ ul { list-style: none; }
 .manifesto .rule--tl { align-self: flex-start; }
 .manifesto .rule--br { align-self: flex-end; }
 
-/* “FUNCIONA.”: cada letra troca de peso e de itálico (main.js) */
-.morph span { font-style: italic; }
-.morph .w-light { font-family: var(--f-light); }
-.morph .w-reg   { font-family: var(--f-reg); }
-.morph .w-bold  { font-family: var(--f-bold); }
-.morph .w-black { font-family: var(--f-bold); -webkit-text-stroke: .035em currentColor; }
-.morph .is-upright { font-style: normal; }
+/* “FUNCIONA.”: a palavra inteira troca de peso e de itálico (main.js) */
+.morph.w-light { font-family: var(--f-light); }
+.morph.w-reg   { font-family: var(--f-reg); }
+.morph.w-bold  { font-family: var(--f-bold); }
+.morph.w-black { font-family: var(--f-bold); -webkit-text-stroke: .035em currentColor; }
+.morph.is-upright { font-style: normal; }
 .manifesto__title {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase;
   font-size: clamp(52px, 7vw, 100px); line-height: 1.05;
