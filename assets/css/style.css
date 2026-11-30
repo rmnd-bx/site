@@ -339,7 +339,14 @@ ul { list-style: none; }
 /* ==========================================================================
    Contato
    ========================================================================== */
-.contact { padding: 200px 0 120px; scroll-margin-top: var(--header-h); }
+.contact {
+  /* tela inteira, com título e textos centralizados na vertical */
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0; scroll-margin-top: 0;
+}
+/* compensa o espaço interno da fonte do título, para o centro visual bater com o da tela */
+@media (min-width: 821px) { .contact { padding-top: 20px; } }
 .contact__call { margin-top: 72px; font-family: var(--f-light); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.35; }
 .contact__call a { font-style: italic; color: var(--muted-3); text-underline-offset: 6px; text-decoration-thickness: 1px; transition: color .2s; }
 .contact__call a:hover { color: var(--fg); }
@@ -348,8 +355,6 @@ ul { list-style: none; }
    Footer
    ========================================================================== */
 .site-footer { padding-bottom: 48px; }
-.footer-nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 72px; }
-.footer-nav__logo img { width: 132px; }
 .footer-main { border-top: 1px solid var(--line); padding-top: 52px; display: grid; grid-template-columns: 330px 1fr auto; }
 .footer-main h2 { font-family: var(--f-bold); font-weight: 400; font-size: 20px; color: #f7f7f7; margin-bottom: 22px; }
 .footer-main li a { font-size: 16px; line-height: 24.5px; color: var(--muted-3); text-underline-offset: 3px; }
@@ -431,8 +436,6 @@ ul { list-style: none; }
   .library__grid { grid-template-columns: 1fr; gap: 40px; }
   .article h3 { font-size: 20px; }
 
-  .contact { padding: 120px 0 80px; }
-  .footer-nav { display: none; }
   .footer-main { grid-template-columns: 1fr 1fr; row-gap: 40px; padding-top: 40px; }
   .footer-main .bx { grid-column: 1 / -1; }
   .footer-bottom { margin-top: 100px; flex-direction: column; align-items: flex-start; }
