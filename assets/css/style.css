@@ -241,46 +241,55 @@ ul { list-style: none; }
 /* ==========================================================================
    REMIND de perto — título escalonado + números gigantes “cortados”
    ========================================================================== */
-.about {
-  position: relative; overflow: hidden;
-  padding: clamp(120px, 14vh, 180px) 0;
-  min-height: 100vh;
-  display: flex; align-items: center;
-}
-/* Título/texto na margem esquerda; números começam em 72% da largura da tela */
-.about .container {
-  --t-fs: clamp(56px, 7.6vw, 136px);   /* tamanho do título */
-  --indent: 1.55;                      /* recuo de “de perto”, em múltiplos do título */
-  display: grid; grid-template-columns: calc(72vw - var(--gutter)) 1fr; align-items: center;
-}
-
-.about__intro { display: flex; flex-direction: column; justify-content: center; }
-.about__title {
-  font-family: var(--f-light); font-weight: 300;
-  font-size: var(--t-fs); line-height: 1; letter-spacing: -.02em;
-}
+/* Base (celular/tablet) — o desktop segue o Figma logo abaixo */
+.about { position: relative; overflow: hidden; padding: 120px 0; }
+.about .container { display: grid; grid-template-columns: 1fr; row-gap: 96px; }
+.about__title { font-family: var(--f-light); font-weight: 300; font-size: clamp(56px, 14vw, 100px); line-height: 1.29; }
 .about__title span { display: block; }
-.about__title .indent { padding-left: calc(var(--indent) * 1em); }
+.about__title .indent { padding-left: 1.27em; margin-top: -.3em; }
+.about__title small { font-size: .5em; line-height: 0; }  /* não aumenta a altura da linha */
 .about__intro p {
-  /* alinhado com a 2ª linha do título (“de perto”) */
-  margin-top: 40px; margin-left: calc(var(--t-fs) * var(--indent)); max-width: 250px;
-  font-size: 14px; line-height: 1.4; color: var(--muted);
+  margin-top: 22px; margin-left: calc(clamp(56px, 14vw, 100px) * 1.27); max-width: 272px;
+  font-size: 16px; line-height: 1.3; color: #d9d9d9;
 }
-
-.stats { margin: 0; display: grid; gap: clamp(36px, 5.5vh, 60px); }
+.stats { margin: 0; display: grid; gap: 48px; }
 .stats dd { margin-inline-start: 0; }  /* tira só o recuo padrão do <dd> */
 .stat__num {
   font-family: var(--f-light); font-weight: 300;
-  font-size: clamp(72px, 8vw, 140px); line-height: 1; letter-spacing: -.04em;
-  height: .6em; overflow: hidden;        /* mostra ~80% de cima do algarismo */
+  font-size: 110px; letter-spacing: -.05em;
+  height: .669em; overflow: hidden;      /* recorte: 107px para números de 160px (Figma) */
 }
 .stat__num span {
-  display: block; margin-top: -.08em;    /* topo do algarismo (8,5% da fonte) no topo da caixa */
-  transform: translateY(0);
+  display: block; line-height: .9875em; margin-top: -.044em;   /* 158px / -7px em 160px (Figma) */
   transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
 }
 .stat.reveal:not(.is-visible) .stat__num span { transform: translateY(70%); }
-.stat__label { margin-top: 24px; font-size: 18px; line-height: 1.35; color: var(--fg); max-width: 220px; }
+.stat__label { margin-top: 22px; font-family: "Poppins", var(--f-reg); font-weight: 400; font-size: 17.2px; line-height: 24px; color: var(--fg); }
+
+/* Desktop: layout do Figma (frame “REMIND — de perto”, 1903px).
+   --u = 1px do Figma, proporcional à largura da tela (no máx. 1px real). */
+@media (min-width: 821px) {
+  .about { --u: min(1px, calc(100vw / 1903)); padding: calc(263 * var(--u)) 0; }
+  .about .container {
+    width: auto; padding: 0;
+    margin-left: calc(50% - 708.5 * var(--u));            /* título começa 708,5px à esquerda do centro */
+    grid-template-columns: calc(704 * var(--u)) auto;     /* números começam 704px depois do título */
+    row-gap: 0; align-items: start;
+  }
+  .about__title { font-size: calc(100 * var(--u)); line-height: calc(129 * var(--u)); }
+  .about__title .indent { padding-left: calc(127 * var(--u)); margin-top: calc(-30 * var(--u)); }
+  .about__intro p {
+    margin-top: calc(22 * var(--u)); margin-left: calc(127 * var(--u)); max-width: none; width: calc(272 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+  .stats {
+    grid-template-columns: calc(379 * var(--u)) calc(320 * var(--u));
+    grid-template-rows: auto auto; grid-auto-flow: column;   /* 50+ / 15+ | 10+ / 03 */
+    row-gap: calc(31 * var(--u)); column-gap: 0;          /* linhas a cada 184px */
+  }
+  .stat__num { font-size: calc(160 * var(--u)); letter-spacing: calc(-8 * var(--u)); height: calc(107 * var(--u)); }
+  .stat__label { margin-top: calc(22 * var(--u)); font-size: calc(17.2 * var(--u)); line-height: calc(24 * var(--u)); }
+}
 
 /* ==========================================================================
    Experiência
@@ -397,9 +406,6 @@ ul { list-style: none; }
   .clients__grid img.logo--lg { max-width: 124px; }
 
 
-  .about { min-height: 0; padding: 120px 0; }
-  .about .container { --indent: 1.1; grid-template-columns: 1fr; row-gap: 96px; }
-  .about__intro p { margin-top: 48px; }
   .experience { min-height: 100svh; background-image: url("../img/experiencia-mobile.webp"); padding: 80px 0; }
   .experience__line { font-size: clamp(40px, 11vw, 64px); }
   .experience__top svg { width: 32px; }
