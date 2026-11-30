@@ -149,7 +149,7 @@ ul { list-style: none; }
 .manifesto .rule--br { bottom: 82px; right: var(--gutter); }
 .manifesto__title {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase;
-  font-size: clamp(52px, 7vw, 100px); line-height: 1.3;
+  font-size: clamp(52px, 7vw, 100px); line-height: 1.05;
 }
 .manifesto__title em { display: block; font-style: italic; }
 .manifesto__sub { margin-top: 48px; font-family: var(--f-light); font-size: clamp(20px, 2.1vw, 30px); text-transform: uppercase; }
