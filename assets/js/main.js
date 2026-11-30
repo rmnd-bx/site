@@ -391,6 +391,35 @@
     });
   }
 
+  // Espaço antes dos títulos (Serviços, Projetos, Clientes, Biblioteca) padronizado:
+  // mede a distância entre o fim do conteúdo anterior e o topo das letras do título e
+  // ajusta o padding da seção para todos ficarem iguais.
+  // Desktop: 21% da largura (180–340px); celular: 160px.
+  const titleGaps = [
+    ['.services', '.services .section-title', '.manifesto .rule--br'],
+    ['.projects', '.projects .section-title', '.services .service:last-of-type'],
+    ['.clients', '.clients .section-title', '.projects__grid'],
+    ['.library', '.library .section-title', '.experience'],
+  ].map(([s, t, p]) => [document.querySelector(s), document.querySelector(t), document.querySelector(p)])
+   .filter((x) => x.every(Boolean));
+  const absTop = (el) => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };  // ignora transform
+  const standardizeGaps = () => {
+    const target = window.innerWidth > 820 ? Math.min(340, Math.max(180, window.innerWidth * .21)) : 160;
+    titleGaps.forEach(([sec]) => { sec.style.paddingTop = ''; });
+    const fixes = titleGaps.map(([sec, title, prev]) => {
+      const rg = document.createRange(); rg.selectNodeContents(title);
+      const glyph = rg.getBoundingClientRect().top - title.getBoundingClientRect().top;   // topo das letras dentro do título
+      const gap = absTop(title) + glyph - (absTop(prev) + prev.offsetHeight);
+      return [sec, parseFloat(getComputedStyle(sec).paddingTop) + target - gap];
+    });
+    fixes.forEach(([sec, pt]) => { sec.style.paddingTop = `${Math.max(0, pt).toFixed(1)}px`; });
+  };
+  let gapTimer;
+  standardizeGaps();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(standardizeGaps);
+  window.addEventListener('load', standardizeGaps);
+  window.addEventListener('resize', () => { clearTimeout(gapTimer); gapTimer = setTimeout(standardizeGaps, 120); });
+
   // Animação de entrada dos blocos
   const items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }
