@@ -275,8 +275,8 @@ ul { list-style: none; }
   .about { --u: min(1px, calc(100vw / 1903)); padding: calc(380 * var(--u)) 0; }   /* Figma: 263px → mais respiro */
   .about .container {
     width: auto; padding: 0;
-    margin-left: calc(50% - 708.5 * var(--u));            /* título começa 708,5px à esquerda do centro */
-    grid-template-columns: calc(704 * var(--u)) auto;     /* números começam 704px depois do título */
+    margin-left: var(--gutter);                           /* título/texto na margem esquerda do site */
+    grid-template-columns: calc(50vw - 4.5 * var(--u) - var(--gutter)) auto;   /* números ficam onde estavam (4,5px antes do centro) */
     row-gap: 0; align-items: start;
   }
   .about__title { font-size: calc(100 * var(--u)); line-height: calc(129 * var(--u)); }
