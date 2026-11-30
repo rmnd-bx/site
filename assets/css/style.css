@@ -122,11 +122,21 @@ ul { list-style: none; }
 .bx b { font-family: var(--f-bold); font-weight: 400; }
 .hero__tag .rule { width: 80px; }
 
-.hero__bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 36px; }
-.hero__logo { width: clamp(260px, 38vw, 630px); }
+.hero__bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 36px; }
+/* Alinhamento pela base das letras do logo: a ponta do “M” desce abaixo da linha
+   de base (1,2% da largura do logo), então o h1 “encolhe” essa sobra. */
+.hero__bottom h1 { margin-bottom: calc(var(--logo-w) * -0.012); line-height: 0; }
+/* Texto: tira o espaço abaixo da linha de base da última linha */
+.hero__bottom .hero__claim { margin-bottom: -0.44em; }
+/* Ícones: base do desenho (o quadrado do Instagram/LinkedIn) na mesma linha */
+.hero__bottom .social { margin-bottom: -3.5px; }
+.social li { display: flex; }
+:root { --logo-w: clamp(260px, 38vw, 630px); }
+.hero__logo { width: var(--logo-w); }
 /* Telas médias: ícones descem para baixo do texto para o logo maior caber */
 @media (min-width: 821px) and (max-width: 1279px) {
   .hero__bottom { grid-template-columns: auto 1fr; row-gap: 24px; }
+  .hero__bottom h1 { grid-row: 1 / span 2; }
   .hero .social { grid-column: 2; }
 }
 .hero__claim {
