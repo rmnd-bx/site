@@ -123,7 +123,12 @@ ul { list-style: none; }
 .hero__tag .rule { width: 80px; }
 
 .hero__bottom { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 36px; }
-.hero__logo { width: clamp(240px, 34.5vw, 497px); }
+.hero__logo { width: clamp(280px, 42vw, 760px); }
+/* Telas médias: ícones descem para baixo do texto para o logo maior caber */
+@media (min-width: 821px) and (max-width: 1279px) {
+  .hero__bottom { grid-template-columns: auto 1fr; row-gap: 24px; }
+  .hero .social { grid-column: 2; }
+}
 .hero__claim {
   font-family: var(--f-light); font-weight: 300; font-size: clamp(18px, 1.75vw, 25px);
   line-height: 1.4; text-transform: uppercase;
