@@ -305,9 +305,10 @@ ul { list-style: none; }
   padding: 100px 0 120px; overflow: hidden;
 }
 .experience__bg {
-  /* camada da imagem (fundo transparente) maior que a seção: o JS move ela mais
-     devagar que a rolagem (parallax) sem deixar aparecer as bordas */
-  position: absolute; left: 0; right: 0; top: -18%; bottom: -18%; z-index: 0;
+  /* camada da imagem, mais alta que a seção só embaixo: o JS move ela mais devagar
+     que a rolagem (parallax). Em cima não precisa de sobra porque o topo da
+     imagem é transparente sobre o preto. */
+  position: absolute; left: 0; right: 0; top: 0; bottom: -32%; z-index: 0;
   background: url("../img/experiencia.webp") center / cover no-repeat;
   will-change: transform;
 }

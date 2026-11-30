@@ -130,8 +130,8 @@
     } else start();
   }
 
-  // Parallax da imagem de “Experiência sobe a régua”: a imagem anda a 15% da
-  // velocidade relativa da rolagem (em todas as telas)
+  // Parallax da imagem de “Experiência sobe a régua”: a imagem fica 30% “para trás”
+  // em relação à rolagem (em todas as telas)
   const expSec = document.querySelector('.experience');
   const expBg = expSec && expSec.querySelector('.experience__bg');
   if (expBg && !reduceMQ.matches) {
@@ -141,8 +141,8 @@
       const r = expSec.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < -200 || r.top > vh + 200) return;
       const delta = (r.top + r.height / 2) - vh / 2;   // distância do centro da seção ao centro da tela
-      const max = r.height * 0.17;                    // a camada tem 18% de sobra em cima e embaixo
-      const y = Math.max(-max, Math.min(max, -delta * 0.15));
+      const max = r.height * 0.31;                    // a camada tem 32% de sobra embaixo
+      const y = Math.max(-max, Math.min(max, -delta * 0.3));
       expBg.style.transform = `translate3d(0, ${y}px, 0)`;
     };
     const onExpScroll = () => { if (!pendingExp) { pendingExp = true; requestAnimationFrame(moveExp); } };
