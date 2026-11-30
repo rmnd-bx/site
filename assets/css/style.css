@@ -379,3 +379,12 @@ ul { list-style: none; }
   .footer-bottom p { text-align: left; }
 }
 
+
+/* Serviços (desktop): a 1ª coluna tem exatamente a largura da palavra
+   “SERVIÇOS”, então o nome de cada serviço começa onde a palavra termina */
+@media (min-width: 821px) {
+  .services .container { display: grid; grid-template-columns: auto 1fr minmax(220px, 400px); column-gap: 0; }
+  .services .section-title { grid-column: 1; }
+  .service { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 0; }
+  .service > div { padding-left: 24px; }
+}
