@@ -214,7 +214,8 @@ ul { list-style: none; }
 .project:hover .project__bg { transform: scale(1.06); }
 .project__logo {
   position: absolute; inset: 0; margin: auto;
-  width: var(--w, 50%); height: auto; max-height: 60%;
+  /* --w = tamanho relativo de cada logo (escala do Figma); --logo-scale reduz todos juntos */
+  width: calc(var(--w, 50%) * var(--logo-scale, .75)); height: auto; max-height: 60%;
   pointer-events: none;
 }
 
