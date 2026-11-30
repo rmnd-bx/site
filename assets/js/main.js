@@ -130,26 +130,18 @@
     } else start();
   }
 
-  // Parallax da imagem de “Experiência sobe a régua”: a imagem fica 20% “para trás”
-  // em relação à rolagem (em todas as telas)
+  // Imagem de “Experiência sobe a régua” (sem parallax). bgGeom() diz onde a imagem
+  // está desenhada dentro da camada, conforme o background-size/position do CSS
+  // (no desktop: largura total, alinhada embaixo; no celular: “cover”).
   const expSec = document.querySelector('.experience');
   const expBg = expSec && expSec.querySelector('.experience__bg');
-  if (expBg && !reduceMQ.matches) {
-    let pendingExp = false;
-    const moveExp = () => {
-      pendingExp = false;
-      const r = expSec.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const delta = (r.top + r.height / 2) - vh / 2;   // distância do centro da seção ao centro da tela
-      const max = r.height * 0.31;                    // a camada tem 32% de sobra embaixo
-      const y = Math.max(-max, Math.min(max, -delta * 0.2));
-      expBg.style.transform = `translate3d(0, ${y}px, 0)`;
-    };
-    const onExpScroll = () => { if (!pendingExp) { pendingExp = true; requestAnimationFrame(moveExp); } };
-    window.addEventListener('scroll', onExpScroll, { passive: true });
-    window.addEventListener('resize', onExpScroll);
-    moveExp();
-  }
+  const bgGeom = () => {
+    const W = expBg.offsetWidth, H = expBg.offsetHeight, cs = getComputedStyle(expBg);
+    const s = cs.backgroundSize.startsWith('100%') ? W / 1920 : Math.max(W / 1920, H / 1080);
+    const dw = 1920 * s, dh = 1080 * s;
+    const px = (parseFloat(cs.backgroundPositionX) || 50) / 100, py = (parseFloat(cs.backgroundPositionY) || 50) / 100;
+    return { ox: (W - dw) * px, oy: (H - dh) * py, dw, dh, s };
+  };
 
   // Partículas que “saem” da imagem de Experiência perto do mouse (desktop com mouse).
   // Lê os pixels da própria imagem: só nasce partícula onde há poeira/terreno,
@@ -182,12 +174,9 @@
     // Converte um ponto da seção no pixel correspondente da imagem (background “cover”)
     const sample = (x, y) => {
       if (!pixels) return null;
-      const sec = expSec.getBoundingClientRect(), bg = expBg.getBoundingClientRect();
-      const scale = Math.max(bg.width / IMG_W, bg.height / IMG_H);
-      const dw = IMG_W * scale, dh = IMG_H * scale;
-      const posX = parseFloat(getComputedStyle(expBg).backgroundPositionX) / 100 || .5;
-      const ix = (x + sec.left - bg.left - (bg.width - dw) * posX) / scale;
-      const iy = (y + sec.top - bg.top - (bg.height - dh) * .5) / scale;
+      const sec = expSec.getBoundingClientRect(), bg = expBg.getBoundingClientRect(), g = bgGeom();
+      const ix = (x + sec.left - bg.left - g.ox) / g.s;
+      const iy = (y + sec.top - bg.top - g.oy) / g.s;
       if (ix < 0 || iy < 0 || ix >= IMG_W || iy >= IMG_H) return null;
       const i = ((Math.floor(iy * SH / IMG_H) * SW) + Math.floor(ix * SW / IMG_W)) * 4;
       return pixels[i + 3] > 40 ? { l: (pixels[i] + pixels[i + 1] + pixels[i + 2]) / 3, a: pixels[i + 3] / 255 } : null;
@@ -297,16 +286,15 @@
         const mouseT = { x: -9999, y: -9999 }, mouseC = { x: -9999, y: -9999 };
         let k = 0, kT = 0, loop = false;
         const resizeWarp = () => {
-          L = { w: expBg.offsetWidth, h: expBg.offsetHeight };
+          L = { w: cv.offsetWidth, h: cv.offsetHeight };          // canvas (um pouco mais alto que a seção)
           dprW = Math.min(window.devicePixelRatio || 1, 2);
           cv.width = Math.round(L.w * dprW); cv.height = Math.round(L.h * dprW);
           gl.viewport(0, 0, cv.width, cv.height);
         };
         const draw = () => {
-          const scale = Math.max(L.w / 1920, L.h / 1080), dw = 1920 * scale, dh = 1080 * scale;
-          const posX = parseFloat(getComputedStyle(expBg).backgroundPositionX) / 100 || .5;
+          const g = bgGeom();
           gl.uniform2f(U.res, cv.width, cv.height); gl.uniform1f(U.dpr, dprW);
-          gl.uniform2f(U.off, (L.w - dw) * posX, (L.h - dh) * .5); gl.uniform2f(U.size, dw, dh);
+          gl.uniform2f(U.off, g.ox, g.oy); gl.uniform2f(U.size, g.dw, g.dh);
           gl.uniform2f(U.mouse, mouseC.x, mouseC.y); gl.uniform1f(U.k, k);
           gl.uniform1f(U.R, Math.max(140, Math.min(220, L.w * .12)));
           gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -321,7 +309,7 @@
         };
         const startWarp = () => { if (!loop) { loop = true; requestAnimationFrame(tick); } };
         expSec.addEventListener('mousemove', (e) => {
-          const r = expBg.getBoundingClientRect();              // já inclui o deslocamento do parallax
+          const r = expBg.getBoundingClientRect();
           mouseT.x = e.clientX - r.left; mouseT.y = e.clientY - r.top;
           if (kT === 0) { mouseC.x = mouseT.x; mouseC.y = mouseT.y; }
           kT = 1; startWarp();
