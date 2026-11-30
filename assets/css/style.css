@@ -245,7 +245,7 @@ ul { list-style: none; }
 .about { position: relative; overflow: hidden; padding: 160px 0; }
 .about .container { display: grid; grid-template-columns: 1fr; row-gap: 96px; }
 .about__title { font-family: var(--f-light); font-weight: 300; font-size: clamp(56px, 14vw, 100px); line-height: 1.29; text-transform: uppercase; }
-.about__title span { display: block; }
+.about__title span { display: block; will-change: transform; }  /* deslizam com a rolagem (main.js) */
 .about__title .indent { padding-left: 1.27em; margin-top: -.3em; }
 .about__title small { font-size: .5em; line-height: 0; }  /* não aumenta a altura da linha */
 .about__intro p {
@@ -275,8 +275,9 @@ ul { list-style: none; }
   .about { --u: min(1px, calc(100vw / 1903)); padding: calc(380 * var(--u)) 0; }   /* Figma: 263px → mais respiro */
   .about .container {
     width: auto; padding: 0;
-    margin-left: var(--gutter);                           /* título/texto na margem esquerda do site */
-    grid-template-columns: calc(50vw - 4.5 * var(--u) - var(--gutter)) auto;   /* números ficam onde estavam (4,5px antes do centro) */
+    /* título + números juntos, como um bloco centralizado na tela */
+    grid-template-columns: auto auto; justify-content: center;
+    column-gap: calc(180 * var(--u));
     row-gap: 0; align-items: start;
   }
   .about__title { font-size: calc(100 * var(--u)); line-height: calc(129 * var(--u)); }
@@ -286,7 +287,7 @@ ul { list-style: none; }
     font-size: calc(16 * var(--u));
   }
   .stats {
-    grid-template-columns: calc(379 * var(--u)) calc(320 * var(--u));
+    grid-template-columns: calc(379 * var(--u)) auto;     /* 2ª coluna do tamanho do conteúdo (centraliza pelo visual) */
     grid-template-rows: auto auto; grid-auto-flow: column;   /* 50+ / 15+ | 10+ / 03 */
     row-gap: calc(72 * var(--u)); column-gap: 0;          /* espaço entre a linha de cima e a de baixo (Figma: 31px) */
   }

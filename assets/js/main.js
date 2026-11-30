@@ -130,6 +130,28 @@
     } else start();
   }
 
+  // Título de “REMIND® de perto”: com a rolagem, a linha de cima desliza para a direita
+  // e a de baixo para a esquerda (deslocamento máx. de 3% da largura da tela)
+  const aboutSec = document.querySelector('.about');
+  const titleLines = aboutSec ? aboutSec.querySelectorAll('.about__title span:not(small)') : [];
+  if (titleLines.length === 2 && !reduceMQ.matches) {
+    let pending = false;
+    const slide = () => {
+      pending = false;
+      const r = aboutSec.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;                        // fora da tela
+      // -1 quando a seção entra por baixo, 0 no centro da tela, 1 quando sai por cima
+      const p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / ((vh + r.height) / 2)));
+      const d = p * window.innerWidth * 0.03;
+      titleLines[0].style.transform = `translate3d(${d}px,0,0)`;
+      titleLines[1].style.transform = `translate3d(${-d}px,0,0)`;
+    };
+    const onScroll = () => { if (!pending) { pending = true; requestAnimationFrame(slide); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    slide();
+  }
+
   // Números de “REMIND® de perto” contam de 0 até o valor quando aparecem na tela
   const counters = [...document.querySelectorAll('.stat__num span')];
   if (counters.length && !reduceMQ.matches && 'IntersectionObserver' in window) {
