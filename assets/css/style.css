@@ -648,7 +648,7 @@ ul { list-style: none; }
   .library-page { padding-top: calc(var(--header-h) + 8px); }
   .lib-content { padding-top: 32px; }
   .lib-filter { margin: 0 0 24px; }
-  .lib-filter__pills { gap: 6px; flex-wrap: nowrap; }
+  .lib-filter__pills { gap: 6px; flex-wrap: wrap; }
   .pill--btn { padding: 8.5px calc(11px - .06em) 5.5px 11px; font-size: 11.5px; white-space: nowrap; }
   .posts { grid-template-columns: 1fr; }
   .post { padding: 20px 20px 26px; }

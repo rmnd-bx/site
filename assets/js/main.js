@@ -426,8 +426,8 @@
   if (filterBtns.length) {
     const posts = document.querySelectorAll('.post[data-cat]');
     const empty = document.querySelector('.posts__empty');
-    const fromHash = { '#projetos': 'projeto', '#artigos': 'artigo', '#tudo': 'tudo' };
-    const toHash = { projeto: '#projetos', artigo: '#artigos', tudo: '' };
+    const fromHash = { '#projetos': 'projeto', '#artigos': 'artigo', '#ferramentas': 'ferramenta', '#tudo': 'tudo' };
+    const toHash = { projeto: '#projetos', artigo: '#artigos', ferramenta: '#ferramentas', tudo: '' };
     const apply = (cat, updateUrl) => {
       filterBtns.forEach((b) => { const on = b.dataset.filter === cat; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
       let n = 0;

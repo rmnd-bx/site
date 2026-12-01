@@ -38,10 +38,14 @@ CASES = [
   ("case-dr-gustavo-amarante", "Dr. Gustavo Amarante", "Estratégia Verbal Visual Site", "gustavo", 450),
 ]
 
+# Posts da categoria “Ferramentas” (materiais práticos); os demais são artigos
+FERRAMENTAS = {"jornada-do-cliente-do-zero-do-caos-a-conversao", "organizacao-planejamento-e-rotina-profissional"}
+
 def artigo(slug, titulo, resumo, img):
+    cat, rotulo = ('ferramenta', 'Ferramenta') if slug in FERRAMENTAS else ('artigo', 'Artigo')
     resumo_html = f'\n          <p class="post__excerpt">{escape(resumo)}</p>' if resumo else ''
-    return f'''        <article class="post" data-cat="artigo">
-          <div class="post__top"><span class="post__num" aria-hidden="true"></span><span class="pill">Artigo</span></div>
+    return f'''        <article class="post" data-cat="{cat}">
+          <div class="post__top"><span class="post__num" aria-hidden="true"></span><span class="pill">{rotulo}</span></div>
           <a class="post__media" href="../{slug}/" tabindex="-1" aria-hidden="true"><img src="../assets/img/biblioteca/{img}.webp" alt="" loading="lazy" width="1200" height="675"></a>
           <h2 class="post__title"><a href="../{slug}/">{escape(titulo)}</a></h2>{resumo_html}
           <a class="link-line post__more" href="../{slug}/" aria-label="Ver mais: {escape(titulo)}"><span>VER MAIS</span></a>
