@@ -581,9 +581,11 @@ ul { list-style: none; }
    ========================================================================== */
 .page-inner .site-header__logo { opacity: 1; pointer-events: auto; }   /* sem hero: logo visível desde o topo */
 .library-page { padding-top: calc(var(--header-h) + 16px); }
-.lib-hero { border-top: 1px solid var(--line); padding-top: 28px; }
+.lib-hero { padding-top: 28px; }
 .lib-hero__title {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase; white-space: nowrap;
+  /* “Extra Light” simulado: contorno preto afina o traço do Light (trocar pelo arquivo ExtraLight quando houver) */
+  -webkit-text-stroke: .022em var(--bg);
   /* ocupa a largura toda: a palavra mede ~5,62x o tamanho da fonte */
   font-size: calc((100vw - 2 * var(--gutter)) / 5.598); line-height: .9; letter-spacing: -.02em;
   margin-left: -.088em;   /* compensa o espaço da fonte antes do “B” */
@@ -594,10 +596,12 @@ ul { list-style: none; }
 
 .pill {
   display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
-  padding: 6px 14px; font-family: var(--f-reg); font-size: 12px; line-height: 1.2; letter-spacing: .06em;
+  /* texto centralizado: a fonte deixa mais espaço embaixo, então o padding de cima é maior;
+     à direita desconta o espaçamento entre letras que sobra depois da última */
+  padding: 7px calc(14px - .06em) 5px 14px; font-family: var(--f-reg); font-size: 12px; line-height: 1.2; letter-spacing: .06em;
   text-transform: uppercase; color: var(--fg); background: none;
 }
-.pill--btn { cursor: pointer; padding: 8px 18px; font-size: 13px; transition: background-color .2s, color .2s, border-color .2s; }
+.pill--btn { cursor: pointer; padding: 9.5px calc(18px - .06em) 6.5px 18px; font-size: 13px; transition: background-color .2s, color .2s, border-color .2s; }
 .pill--btn:hover { border-color: var(--fg); }
 .pill--btn.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
@@ -640,7 +644,7 @@ ul { list-style: none; }
   .library-page { padding-top: calc(var(--header-h) + 8px); }
   .lib-filter { margin: 32px 0 24px; }
   .lib-filter__pills { gap: 6px; flex-wrap: nowrap; }
-  .pill--btn { padding: 7px 11px; font-size: 11.5px; white-space: nowrap; }
+  .pill--btn { padding: 8.5px calc(11px - .06em) 5.5px 11px; font-size: 11.5px; white-space: nowrap; }
   .posts { grid-template-columns: 1fr; }
   .post { padding: 20px 20px 26px; }
   .post__title { font-size: 20px; }
