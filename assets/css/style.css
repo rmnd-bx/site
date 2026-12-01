@@ -432,8 +432,10 @@ ul { list-style: none; }
   .section-foot { display: block; margin-top: 40px; }
 
   .clients { padding: 140px 0 80px; }
+  .clients .section-title { margin-bottom: 28px; }   /* antes 56px */
   .clients__grid { grid-template-columns: repeat(3, 1fr); }
   .clients__grid li { height: 92px; padding: 10px; }
+  .about .container { row-gap: 48px; }              /* texto até o 50+: antes 96px */
   .clients__grid img { max-width: min(64px, 100%); max-height: 26px; }
   .clients__grid img.logo--lg { max-width: min(80px, 100%); }
 
