@@ -37,7 +37,7 @@
 
   // Desktop: um toque na roda do mouse no hero leva direto à 2ª seção (e volta).
   // Do manifesto para baixo a rolagem é normal.
-  const snapMQ = window.matchMedia('(min-width: 821px)');
+  const snapMQ = window.matchMedia('(min-width: 1025px) and (hover: hover), (min-width: 1367px)');   // desktop (computador com mouse)
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   const manifesto = document.querySelector('.manifesto');
   let animating = false, locked = false, unlockTimer;
@@ -404,7 +404,8 @@
    .filter((x) => x.every(Boolean));
   const absTop = (el) => { let t = 0; for (let e = el; e; e = e.offsetParent) t += e.offsetTop; return t; };  // ignora transform
   const standardizeGaps = () => {
-    const target = window.innerWidth > 820 ? Math.min(340, Math.max(180, window.innerWidth * .21)) : 160;
+    const w = window.innerWidth;
+    const target = snapMQ.matches ? Math.min(340, Math.max(180, w * .21)) : (w > 600 ? 200 : 160);   // desktop / tablet / celular
     titleGaps.forEach(([sec]) => { sec.style.paddingTop = ''; });
     const fixes = titleGaps.map(([sec, title, prev]) => {
       const rg = document.createRange(); rg.selectNodeContents(title);
