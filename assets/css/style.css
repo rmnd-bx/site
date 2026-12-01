@@ -416,6 +416,10 @@ ul { list-style: none; }
   .hero .social { display: none; }                  /* redes sociais ficam no menu */
 
   .manifesto .rule { width: 64px; }
+  /* Marca que funciona: tudo alinhado à esquerda e mais espaço até a seção de cima */
+  .manifesto { text-align: left; padding-top: 16vh; }
+  .manifesto .rule--br { align-self: flex-start; }
+  .manifesto__text { margin-left: 0; }
 
   .services .section-title { margin-bottom: 40px; }
   .service { grid-template-columns: 1fr; gap: 12px; padding: 32px 0 40px; }
@@ -423,6 +427,7 @@ ul { list-style: none; }
 
   .projects .section-head, .library .section-head { margin-bottom: 48px; }
   .projects__grid { grid-template-columns: 1fr; }   /* um projeto embaixo do outro */
+  .projects__col .project { aspect-ratio: 4 / 3; }  /* todos do mesmo tamanho (base: o primeiro) */
   .section-head .link-line { display: none; }       /* “ver todos” vai para baixo da lista */
   .section-foot { display: block; margin-top: 40px; }
 
@@ -438,7 +443,10 @@ ul { list-style: none; }
   /* seta em cima à direita, EXPE/RIÊNCIA grande embaixo dela, SOBE A/RÉGUA no pé, à direita */
   .experience__top { flex-direction: column; align-items: flex-start; }
   .experience__top svg { order: -1; align-self: flex-end; width: 36px; margin-bottom: 7vh; }
-  .experience__line { font-size: 21vw; line-height: 1; }
+  .experience__line { font-size: 21.8vw; line-height: 1; }
+  /* compensa o espaço interno da fonte antes do “E”: a tinta encosta na margem */
+  .experience__top .experience__line { margin-left: -.086em; }
+  .experience__bottom { margin-right: -.025em; }
   .m-br { display: inline; }
 
   .library { padding: 100px 0 80px; }
