@@ -550,7 +550,26 @@ ul { list-style: none; }
   .experience__bottom { margin-right: -.025em; }
   .m-br { display: inline; }
 
-  /* Faz sentido pra você?: maior */
-  .contact .section-title { font-size: clamp(72px, 11vw, 128px); }
   .contact__call { font-size: 34px; }
+
+  /* Títulos: todos do mesmo tamanho e com 56px até o conteúdo de baixo
+     (.145em = espaço que a fonte deixa abaixo das letras) */
+  .contact .section-title { font-size: var(--t-title); }
+  .services .section-title, .clients .section-title { margin-bottom: calc(56px + .145em); }
+  .projects .section-head, .library .section-head { margin-bottom: calc(56px + var(--t-title) * .145); }
+  .contact__call { margin-top: calc(56px + var(--t-title) * .145); }
+
+  /* Projetos e Biblioteca: título e “ver todos” alinhados pela base das letras */
+  .section-head { align-items: baseline; }
+
+  /* REMIND® DE PERTO: colunas de números mais próximas e números/textos maiores */
+  .stats { grid-template-columns: auto auto; justify-content: start; column-gap: 9vw; }
+  .stat__num { font-size: 17.5vw; }
+  .stat__label { font-size: 21px; }
+
+  /* Experiência: fonte um pouco menor */
+  .experience__line { font-size: min(18.5vw, 12svh); }
+
+  /* Biblioteca em 2 colunas */
+  .library__grid { grid-template-columns: repeat(2, 1fr); gap: 56px 24px; }
 }
