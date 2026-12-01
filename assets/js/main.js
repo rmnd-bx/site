@@ -420,6 +420,27 @@
   window.addEventListener('load', standardizeGaps);
   window.addEventListener('resize', () => { clearTimeout(gapTimer); gapTimer = setTimeout(standardizeGaps, 120); });
 
+  // Biblioteca: filtro por categoria (Tudo / Projeto / Artigo), também pelo endereço
+  // (#projetos, #artigos), para links como “ver todos os projetos” na home
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  if (filterBtns.length) {
+    const posts = document.querySelectorAll('.post[data-cat]');
+    const empty = document.querySelector('.posts__empty');
+    const fromHash = { '#projetos': 'projeto', '#artigos': 'artigo', '#tudo': 'tudo' };
+    const toHash = { projeto: '#projetos', artigo: '#artigos', tudo: '' };
+    const apply = (cat, updateUrl) => {
+      filterBtns.forEach((b) => { const on = b.dataset.filter === cat; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+      let n = 0;
+      posts.forEach((p) => { const show = cat === 'tudo' || p.dataset.cat === cat; p.hidden = !show; if (show) n++; });
+      if (empty) empty.hidden = n > 0;
+      if (updateUrl) history.replaceState(null, '', toHash[cat] || location.pathname + location.search);
+    };
+    filterBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+    const fromUrl = () => apply(fromHash[location.hash] || 'tudo', false);
+    window.addEventListener('hashchange', fromUrl);
+    fromUrl();
+  }
+
   // Animação de entrada dos blocos
   const items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }

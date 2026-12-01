@@ -25,7 +25,16 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 ## Status da migração
 
 - [x] Home
-- [ ] Demais páginas (projetos, biblioteca, shop, cases, artigos…) — os links da home já apontam para as mesmas URLs do site atual.
+- [x] Biblioteca (`biblioteca/`) — artigos + cases, com filtro Tudo / Projeto / Artigo
+- [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
+- [ ] Shop
+
+## Biblioteca: como adicionar um artigo ou case
+
+1. Coloque a imagem em `assets/img/biblioteca/` (artigo) ou o fundo + logo em `assets/img/projetos/` (case).
+2. Inclua o item na lista `ARTIGOS` ou `CASES` em `tools/build-biblioteca.py`.
+3. Rode `python3 tools/build-biblioteca.py` para gerar `biblioteca/index.html`
+   (o layout fica em `tools/biblioteca.template.html`).
 
 ## Rastreamento mantido do site original
 
