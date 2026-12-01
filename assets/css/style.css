@@ -471,3 +471,86 @@ ul { list-style: none; }
   .service > div { padding-left: 24px; }
 }
 
+
+/* ==========================================================================
+   Tablet: tela de toque sem mouse entre 821px e 1366px (iPads em pé e deitados).
+   Vem por último para sobrepor as regras de desktop.
+   ========================================================================== */
+@media (min-width: 821px) and (max-width: 1366px) and (hover: none) {
+  :root { --header-h: 64px; --t-title: clamp(64px, 10vw, 112px); }   /* tamanho padrão dos títulos */
+
+  /* Menu igual ao celular: transparente e só com o ícone; preto + logo ao rolar */
+  .nav-toggle { display: block; }
+  .site-header__logo img { width: 120px; }
+  .site-header .nav {
+    position: fixed; inset: var(--header-h) 0 0 0; background: var(--bg);
+    flex-direction: column; gap: 10px; padding: 48px var(--gutter);
+    transform: translateX(100%); transition: transform .35s ease; visibility: hidden;
+  }
+  .site-header .nav a { font-family: var(--f-light); font-size: 30px; text-transform: uppercase; border: 0; }
+  .nav-open .site-header .nav { transform: none; visibility: visible; }
+  .nav-open .site-header { background: var(--bg); }
+  .nav-open .site-header__logo { opacity: 1; pointer-events: auto; }
+  .nav-open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-open { overflow: hidden; }
+  .site-header .nav .nav__social { display: flex; margin-top: 36px; gap: 28px; }
+  .site-header .nav .nav__social a { font-size: 0; padding: 0; }
+
+  /* Hero: THE BX AGENCY maior; frase acima do logo; logo maior; redes no menu */
+  .bx { font-size: 24px; }
+  .hero__bottom { grid-template-columns: 1fr; gap: 28px; }
+  .hero__bottom h1 { grid-row: auto; }
+  .hero__claim { order: -1; font-size: 24px; }
+  :root { --logo-w: clamp(360px, 56vw, 640px); }
+  .hero .social { display: none; }
+
+  /* Marca que funciona: fontes maiores */
+  .manifesto__title { font-size: 9.5vw; }
+  .manifesto__sub { font-size: 28px; }
+  .manifesto__text { font-size: 21px; max-width: 560px; }
+
+  /* Títulos maiores e padronizados */
+  .section-title, .about__title { font-size: var(--t-title); }
+
+  /* Serviços: nomes mais à esquerda (sem alinhar ao fim de SERVIÇOS) */
+  .services .container { display: block; }
+  .service { grid-template-columns: 11% 1fr 36%; column-gap: 24px; }
+  .service > div { padding-left: 0; }
+
+  /* Projetos em 2 colunas, todos no mesmo formato */
+  .projects__grid { grid-template-columns: 1fr 1fr; }
+  .projects__col { display: contents; }
+  .projects__col .project { aspect-ratio: 4 / 3; }
+
+  /* Clientes: logos menores, mais refinados */
+  .clients__grid img { max-width: 84px; max-height: 32px; }
+  .clients__grid img.logo--lg { max-width: 112px; }
+
+  /* REMIND® DE PERTO: título grande em cima, números 2 + 2 embaixo */
+  .about .container {
+    grid-template-columns: 1fr; justify-content: stretch; row-gap: 72px;
+    margin: 0; padding: 0 var(--gutter); width: 100%;
+  }
+  .about__title { line-height: 1.12; }
+  .about__title .indent { padding-left: 1.27em; margin-top: 0; }
+  .about__intro p { margin-top: 28px; margin-left: calc(var(--t-title) * 1.27); width: auto; max-width: 340px; font-size: 18px; }
+  .stats { grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 56px; }
+  .stat__num { font-size: 15vw; letter-spacing: -.05em; height: .669em; }
+  .stat__label { margin-top: 20px; font-size: 18px; line-height: 1.35; }
+
+  /* Experiência igual ao celular, com fontes grandes */
+  .experience { padding: 80px 0; }
+  .experience__bg { background-size: cover; background-position: 78% bottom; }
+  .experience__top { flex-direction: column; align-items: flex-start; }
+  .experience__top svg { order: -1; align-self: flex-end; width: 48px; margin-bottom: 6vh; }
+  .experience__line { font-size: min(21.8vw, 14svh); line-height: 1; }
+  .experience__top .experience__line { margin-left: -.086em; }
+  .experience__bottom { margin-right: -.025em; }
+  .m-br { display: inline; }
+
+  /* Faz sentido pra você?: maior */
+  .contact .section-title { font-size: clamp(72px, 11vw, 128px); }
+  .contact__call { font-size: 34px; }
+}
