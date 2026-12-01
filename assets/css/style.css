@@ -563,8 +563,10 @@ ul { list-style: none; }
   .section-head { align-items: baseline; }
 
   /* REMIND® DE PERTO: colunas de números mais próximas e números/textos maiores */
-  .stats { grid-template-columns: auto auto; justify-content: start; column-gap: 9vw; }
+  .stats { grid-template-columns: auto auto; justify-content: start; column-gap: 9vw;
+    margin-left: calc(var(--t-title) * 1.27); }   /* começa junto com DE PERTO e o texto */
   .stat__num { font-size: 17.5vw; }
+  .stat__num span { margin-left: -.03em; }   /* compensa o espaço da fonte antes dos algarismos */
   .stat__label { font-size: 21px; }
 
   /* Experiência: fonte um pouco menor */
