@@ -18,9 +18,9 @@
   document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  // Parallax da imagem do hero (só no desktop e se o usuário não pediu menos movimento)
+  // Parallax da imagem do hero (desktop e celular; desligado se o usuário pediu menos movimento)
   const heroBg = document.querySelector('.hero__bg');
-  const parallaxMQ = window.matchMedia('(min-width: 821px) and (prefers-reduced-motion: no-preference)');
+  const parallaxMQ = window.matchMedia('(prefers-reduced-motion: no-preference)');
   let ticking = false;
   const updateParallax = () => {
     ticking = false;
