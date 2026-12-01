@@ -586,7 +586,7 @@ ul { list-style: none; }
   position: sticky; top: calc(var(--header-h) + 16px); z-index: 0;
   padding-top: 28px; will-change: opacity;
 }
-.lib-content { position: relative; z-index: 1; background: var(--bg); padding-top: 48px; }
+.lib-content { position: relative; z-index: 1; padding-top: 48px; }   /* categorias passam por cima do título sem fundo */
 .lib-hero__title {
   font-family: var(--f-light); font-weight: 300; text-transform: uppercase; white-space: nowrap;
   /* ocupa a largura toda: a palavra mede ~5,62x o tamanho da fonte */
@@ -612,6 +612,7 @@ ul { list-style: none; }
   display: grid; grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line); border-left: 1px solid var(--line);
   counter-reset: post;
+  background: var(--bg);   /* o fundo preto começa na linha dos posts e cobre o título */
 }
 .post {
   display: flex; flex-direction: column; padding: 22px 28px 30px;
