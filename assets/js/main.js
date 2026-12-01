@@ -185,7 +185,7 @@
     const parts = [];
     let mouse = null, last = null, running = false;
     const spawn = (n) => {
-      for (let k = 0; k < n * 3 && parts.length < 2200; k++) {   // várias tentativas: só vale onde há imagem
+      for (let k = 0; k < n * 3 && parts.length < 900; k++) {   // várias tentativas: só vale onde há imagem
         const ang = Math.random() * Math.PI * 2, rad = Math.sqrt(Math.random()) * 110;
         const x = mouse.x + Math.cos(ang) * rad, y = mouse.y + Math.sin(ang) * rad;
         const px = sample(x, y);
@@ -206,7 +206,7 @@
       ctx.clearRect(0, 0, W, H);
       if (mouse) {
         const speed = last ? Math.hypot(mouse.x - last.x, mouse.y - last.y) : 0;
-        spawn(Math.min(110, 10 + speed * 2.4));                  // mais partículas quanto mais rápido o mouse
+        spawn(Math.min(40, 4 + speed * .9));                     // mais partículas quanto mais rápido o mouse
         last = { ...mouse };
       }
       for (let i = parts.length - 1; i >= 0; i--) {
