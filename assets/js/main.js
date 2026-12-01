@@ -441,6 +441,22 @@
     fromUrl();
   }
 
+  // Biblioteca: o título some com fade conforme o conteúdo sobe por cima dele
+  const libHero = document.querySelector('.lib-hero');
+  if (libHero) {
+    let pendingLib = false;
+    const fadeTitle = () => {
+      pendingLib = false;
+      const h = libHero.offsetHeight;
+      const o = Math.max(0, Math.min(1, 1 - window.scrollY / (h * 1.1)));
+      libHero.style.opacity = o.toFixed(3);
+      libHero.style.visibility = o === 0 ? 'hidden' : '';
+    };
+    window.addEventListener('scroll', () => { if (!pendingLib) { pendingLib = true; requestAnimationFrame(fadeTitle); } }, { passive: true });
+    window.addEventListener('resize', fadeTitle);
+    fadeTitle();
+  }
+
   // Animação de entrada dos blocos
   const items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }

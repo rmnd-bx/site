@@ -67,8 +67,13 @@
   </header>
 
   <main class="library-page">
-    <section class="lib-hero container">
+    <!-- título fixo no lugar: some com fade e o conteúdo sobe por cima dele -->
+    <div class="lib-hero container">
       <h1 class="lib-hero__title">Biblioteca</h1>
+    </div>
+
+    <div class="lib-content">
+    <section class="container" aria-label="Categorias">
       <div class="lib-filter">
         <p class="lib-filter__label" id="cat-label">Categorias</p>
         <div class="lib-filter__pills" role="group" aria-labelledby="cat-label">
@@ -265,6 +270,7 @@
       </div>
       <p class="posts__empty" hidden>Nenhum post nesta categoria por enquanto.</p>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
