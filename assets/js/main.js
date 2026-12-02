@@ -54,7 +54,7 @@
         float h(vec2 q){ return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
         void main(){
           float m = texture2D(mask, v).r;
-          m = smoothstep(.04, .9, m);
+          m = smoothstep(.11, .9, m);
           if (m < .002) { gl_FragColor = vec4(0.); return; }
           vec2 uv = v * scale + off;                      // tela -> imagem (cover)
           vec2 d = uv - center;                           // direção radial a partir do centro
@@ -101,18 +101,23 @@
       };
       resize(); window.addEventListener('resize', resize);
 
-      let last = null, energy = 0, raf = 0;
+      let last = null, raf = 0;
       const stamp = (x, y, r, a) => {
         const g = mc.createRadialGradient(x, y, 0, x, y, r);
         g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
         mc.fillStyle = g; mc.beginPath(); mc.arc(x, y, r, 0, 6.2832); mc.fill();
       };
-      const frame = () => {
-        mc.fillStyle = 'rgba(0,0,0,.045)'; mc.fillRect(0, 0, mk.width, mk.height);   // some aos poucos
+      // Apaga em passos de tempo fixos (igual em 60 ou 144 Hz): ~4–5 s até sumir
+      const FADE_STEP = 70, FADE_MS = 8000;
+      let lastFade = 0, lastMove = 0;
+      const frame = (now) => {
+        if (now - lastFade >= FADE_STEP) {
+          lastFade = now;
+          mc.fillStyle = 'rgba(0,0,0,.022)'; mc.fillRect(0, 0, mk.width, mk.height);
+        }
         gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mk);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        energy *= .955;
-        if (energy > .01) raf = requestAnimationFrame(frame);
+        if (now - lastMove < FADE_MS) raf = requestAnimationFrame(frame);
         else { raf = 0; mc.fillStyle = '#000'; mc.fillRect(0, 0, mk.width, mk.height); gl.clear(gl.COLOR_BUFFER_BIT); }
       };
       heroSec.addEventListener('pointermove', (e) => {
@@ -124,7 +129,7 @@
           const a = Math.min(.7, dist * .07);                  // mais rápido = mais borrão
           const n = Math.max(1, Math.ceil(dist / 3));
           for (let i = 1; i <= n; i++) stamp(last.x + dx * i / n, last.y + dy * i / n, 26, a / Math.sqrt(n) * 1.6);
-          energy = 1;
+          lastMove = performance.now();
           if (!raf) raf = requestAnimationFrame(frame);
         }
         last = { x, y };
