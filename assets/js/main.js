@@ -107,8 +107,8 @@
         g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
         mc.fillStyle = g; mc.beginPath(); mc.arc(x, y, r, 0, 6.2832); mc.fill();
       };
-      // Apaga em passos de tempo fixos (igual em 60 ou 144 Hz): ~4–5 s até sumir
-      const FADE_STEP = 70, FADE_MS = 8000;
+      // Apaga em passos de tempo fixos (igual em 60 ou 144 Hz): ~3 s até sumir
+      const FADE_STEP = 40, FADE_MS = 6000;
       let lastFade = 0, lastMove = 0;
       const frame = (now) => {
         if (now - lastFade >= FADE_STEP) {
