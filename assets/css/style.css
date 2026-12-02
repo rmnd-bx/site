@@ -927,10 +927,12 @@ ul { list-style: none; }
   .case-cover { aspect-ratio: 4 / 3; }
   .case-cover-wrap { margin-top: 72px; }
   .case-cards { grid-template-columns: 1fr; margin-top: 24px; gap: 12px; }
-  .case-br { min-height: 0; margin-top: 0; padding: 100px 0; }
+  .case-br { min-height: 0; margin-top: 0; padding-block: 100px; }
+  .case-back__more { display: none; }
   .case-gallery { margin-top: 80px; gap: 8px; }
   .mood__labels { font-size: 13px; }
 }
 @media (min-width: 821px) and (max-width: 1366px) and (hover: none) {
   .case-title { font-size: 11vw; }
+  .case-br { min-height: 0; margin-top: 0; padding-block: 160px; }
 }
