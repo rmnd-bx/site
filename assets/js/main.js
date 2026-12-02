@@ -602,3 +602,16 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   items.forEach((el) => io.observe(el));
 })();
+
+/* Título do projeto: sempre em 1 linha — reduz a fonte se o nome não couber */
+(() => {
+  const t = document.querySelector('.case-title');
+  if (!t) return;
+  const fit = () => {
+    t.style.fontSize = '';
+    const w = t.parentElement.clientWidth;
+    if (t.scrollWidth > w) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * w / t.scrollWidth * .98) + 'px';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();

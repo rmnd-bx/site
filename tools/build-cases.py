@@ -71,8 +71,7 @@ def slider(left, right, v):
 
 def case_media(c, cls=''):
     slug, nome, _ent, img, logo_w = c
-    return (f'<img class="more-card__bg" src="../assets/img/projetos/{img}-bg.webp" alt="" loading="lazy" width="2200" height="1415">'
-            f'<img class="more-card__logo" src="../assets/img/projetos/{img}-logo.svg" alt="" loading="lazy" style="--w: {logo_w / 6.86 * .75:.1f}%">')
+    return (f'<img class="more-card__bg" src="../assets/img/projetos/{img}-bg.webp" alt="" loading="lazy" width="2200" height="1415">')
 
 
 def more_section(i):
@@ -105,8 +104,7 @@ def more_section(i):
           <span class="more-card__title">{e(other[1])}</span>
         </a>
       </div>
-      <a class="more-card more-card--img more-card--center more-card--case" href="../biblioteca/#projetos">
-        {case_media(big)}
+      <a class="more-card more-card--center more-card--all" href="../biblioteca/#projetos">
         <span class="more-card__body">
           <span class="more-card__big">#Projetos</span>
           <span class="more-card__by">Ver todos os projetos</span>
@@ -145,9 +143,6 @@ def build(i):
         <ul class="tags case-services" aria-label="Serviços realizados">{services}</ul>
       </header>
 
-      <figure class="art-cover case-cover">
-        <img src="../{c['cover']}" alt="{e(c['name'])} — painel da identidade da marca" width="1920" height="1349" fetchpriority="high">
-      </figure>
     </section>
 
     <section class="container case-cards" aria-label="DNA da marca">
@@ -167,6 +162,12 @@ def build(i):
       </article>
     </section>
 
+    <section class="container case-cover-wrap">
+      <figure class="art-cover case-cover">
+        <img src="../{c['cover']}" alt="{e(c['name'])} — painel da identidade da marca" width="1920" height="1349" fetchpriority="high">
+      </figure>
+    </section>
+
     <section class="container case-br" aria-labelledby="br-title">
       <p class="case-br__kicker">Brand Reminder <button type="button" class="case-br__info" data-dialog="br-dialog">(o que é?)</button></p>
       <h2 class="case-br__title" id="br-title">{e(br['title'])}</h2>
@@ -175,7 +176,7 @@ def build(i):
 
     <dialog class="modal" id="br-dialog" aria-labelledby="br-dialog-title">
       <form method="dialog" class="modal__box">
-        <button class="modal__close" aria-label="Fechar">&times;</button>
+        <button class="modal__close" aria-label="Fechar"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23"/></svg></button>
         <h2 class="modal__title" id="br-dialog-title">Brand Reminder</h2>
         <p class="modal__text">{e(BR_INFO)}</p>
       </form>
