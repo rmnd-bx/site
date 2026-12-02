@@ -25,17 +25,30 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 ## Status da migração
 
 - [x] Home
-- [x] Biblioteca (`biblioteca/`) — artigos + cases, com filtro Tudo / Projeto / Artigo
+- [x] Biblioteca (`biblioteca/`) — artigos, ferramentas e cases, com filtro Tudo / Projetos / Artigos / Ferramentas
+- [x] Página de cada artigo e ferramenta (`<slug>/`) — 15 posts
+- [ ] Página de cada projeto (case)
 - [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
 - [ ] Shop
 
 ## Biblioteca: como adicionar um artigo ou case
 
 1. Coloque a imagem em `assets/img/biblioteca/` (artigo) ou o fundo + logo em `assets/img/projetos/` (case).
-2. Inclua o item na lista `ARTIGOS` ou `CASES` em `tools/build-biblioteca.py`.
+2. Inclua o item na lista `ARTIGOS` (em `tools/posts_data.py`) ou `CASES` (em `tools/build-biblioteca.py`).
+   Posts da categoria Ferramentas também entram em `FERRAMENTAS`, no mesmo arquivo.
 3. Rode `python3 tools/build-biblioteca.py` para gerar `biblioteca/index.html`
    (o layout fica em `tools/biblioteca.template.html`).
 
 ## Rastreamento mantido do site original
 
 Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insight `8218225`.
+
+## Páginas dos posts (artigos e ferramentas)
+
+- O conteúdo de cada post fica em `content/posts/<slug>.json`: título para SEO, descrição, data,
+  capa, autores, tempo de leitura, o texto (`body_html`) e a chamada final (`cta`, opcional).
+- O layout fica em `tools/post.template.html` (cabeçalho/rodapé) e em `tools/build-posts.py` (corpo do post).
+- Para gerar/atualizar todas as páginas: `python3 tools/build-posts.py`
+- Os posts foram importados do site antigo com `python3 tools/import-posts.py [slug]`
+  (baixa texto e imagens; reimportar sobrescreve o JSON do post). O post
+  `branding-com-cadeira-cativa-na-mesa-das-decisoes` foi montado à mão e não é reimportado.
