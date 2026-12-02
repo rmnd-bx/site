@@ -544,6 +544,28 @@
     fromUrl();
   }
 
+  // Post: copiar link
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+    try { await navigator.clipboard.writeText(url); } catch (e) { return; }
+    btn.classList.add('is-copied');
+    setTimeout(() => btn.classList.remove('is-copied'), 1800);
+  }));
+
+  // Post: capa com parallax leve (a imagem desce mais devagar que a rolagem)
+  const artCover = document.querySelector('.art-cover img');
+  if (artCover && parallaxMQ.matches) {
+    let pending = false;
+    const move = () => {
+      pending = false;
+      const y = window.scrollY;
+      if (y > window.innerHeight * 1.2) return;
+      artCover.style.transform = `translate3d(0, ${y * 0.3}px, 0)`;
+    };
+    window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(move); } }, { passive: true });
+    move();
+  }
+
   // Biblioteca: o título some com fade conforme o conteúdo sobe por cima dele
   const libHero = document.querySelector('.lib-hero');
   if (libHero) {
