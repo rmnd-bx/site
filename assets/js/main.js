@@ -552,7 +552,7 @@
     setTimeout(() => btn.classList.remove('is-copied'), 1800);
   }));
 
-  // Post: capa com parallax leve dentro da moldura (a imagem tem 18% de sobra na altura)
+  // Post: capa com parallax dentro da moldura (a imagem tem 40% de sobra na altura)
   const artCover = document.querySelector('.art-cover img');
   if (artCover && parallaxMQ.matches) {
     let pending = false;
@@ -561,7 +561,7 @@
       const r = artCover.parentElement.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
       const k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));   // -1 (acima) … 1 (abaixo)
-      artCover.style.transform = `translate3d(0, ${(-k * r.height * 0.08).toFixed(1)}px, 0)`;
+      artCover.style.transform = `translate3d(0, ${(-k * r.height * 0.18).toFixed(1)}px, 0)`;
     };
     window.addEventListener('resize', move);
     window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(move); } }, { passive: true });
