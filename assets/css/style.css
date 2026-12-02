@@ -836,7 +836,7 @@ ul { list-style: none; }
 .case-page { --accent: #8a14ec; --card: #141414; }
 
 /* Abertura: título maior, texto e serviços já na primeira tela */
-.case-intro { min-height: 90vh; display: flex; flex-direction: column; padding-bottom: 32px; }
+.case-intro { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-bottom: 32px; }
 .case-head { max-width: none; margin: auto 0; padding: 40px 0; }
 .case-scroll { align-self: center; display: grid; place-items: center; width: 48px; height: 48px; color: var(--fg-soft); transition: color .2s; animation: case-bob 2.2s ease-in-out infinite; }
 .case-scroll:hover { color: var(--fg); }
