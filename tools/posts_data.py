@@ -23,3 +23,18 @@ ARTIGOS = [
 
 # Posts da categoria “Ferramentas” (materiais práticos); os demais são artigos
 FERRAMENTAS = {"jornada-do-cliente-do-zero-do-caos-a-conversao", "organizacao-planejamento-e-rotina-profissional"}
+
+# (slug, nome, entregas, imagem, largura do logo no Figma)
+CASES = [
+  ("case-home-xperts", "Home Xperts", "Estratégia Verbal Visual Pitch Site", "homexperts", 450),
+  ("case-dgenny", "Dgenny AI", "Estratégia Verbal Visual Site", "dgenny", 400),
+  ("case-feni", "FE/NI Consulting", "Estratégia Naming Verbal Visual Pitch Site", "feni", 237),
+  ("case-eqo", "EQO. Clínica de Saúde", "Estratégia Naming Verbal Visual Pitch Site Produtos", "eqo", 271),
+  ("case-enchanter", "Enchanter Seguros de Luxo", "Estratégia Verbal Visual Pitch Site", "enchanter", 460),
+  ("case-peti", "Péti Wellness", "Verbal Visual Site", "peti", 201),
+  ("case-zact", "Z-ACT® Cloud Solutions", "Estratégia Naming Verbal Visual Pitch Site", "zact", 296),
+  ("case-bria-saude", "Bria Saúde", "Estratégia Naming Verbal Visual Pitch Site Produtos", "bria", 250),
+  ("case-corx", "CORX", "Estratégia Naming Verbal Visual Pitch Site Produtos", "corx", 278),
+  ("nion", "Nion Network", "Estratégia Naming Verbal Visual Pitch Site", "nion", 253),
+  ("case-dr-gustavo-amarante", "Dr. Gustavo Amarante", "Estratégia Verbal Visual Site", "gustavo", 450),
+]

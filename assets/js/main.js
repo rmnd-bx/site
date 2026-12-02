@@ -544,6 +544,14 @@
     fromUrl();
   }
 
+  // Case: modal “o que é?” do Brand Reminder
+  document.querySelectorAll('[data-dialog]').forEach((btn) => {
+    const dlg = document.getElementById(btn.dataset.dialog);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    btn.addEventListener('click', () => dlg.showModal());
+    dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });   // clicar fora fecha
+  });
+
   // Post: copiar link
   document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
     const url = document.querySelector('link[rel="canonical"]')?.href || location.href;

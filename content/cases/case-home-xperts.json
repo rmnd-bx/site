@@ -1,0 +1,43 @@
+{
+  "slug": "case-home-xperts",
+  "name": "Home Xperts",
+  "description": "O cuidado com uma casa vai muito além de mantê-la organizada. Foi a partir dessa visão que construímos o posicionamento e a identidade da Home Xperts, traduzindo um modelo de negócio já existente em uma marca que valoriza a experiência de viver bem.",
+  "services": ["Estratégia", "Id. Verbal", "Id. Visual", "Pitch", "Site"],
+  "attributes": ["Dinamismo", "Proximidade", "Individualidade"],
+  "personality": {
+    "Credibilidade": 33.3,
+    "Diversão": 0,
+    "Audácia": 0,
+    "Sofisticação": 33.3,
+    "Sensibilidade": 33.3
+  },
+  "moodboard": [
+    ["Séria", "Dinâmica", 0.71],
+    ["Simples", "Impactante", 0.10],
+    ["Técnica", "Humana", 0.86],
+    ["Autoridade", "Lado a lado", 1.0],
+    ["Indivíduo", "Coletivo", 0.0]
+  ],
+  "brand_reminder": {
+    "title": "Viver bem mora nos detalhes.",
+    "text": "O lar só cumpre seu papel quando quem importa pode simplesmente vivê-lo. Da geladeira abastecida antes da chegada à rotina organizada desde o primeiro dia, cada detalhe carrega o cuidado que transforma uma casa em lar. Dessa essência surgiu o Brand Reminder da Home Xperts: uma síntese do posicionamento da marca, que orienta toda a sua comunicação e expressão."
+  },
+  "cover": "assets/img/projetos/homexperts/01.webp",
+  "images": [
+    "assets/img/projetos/homexperts/02.webp",
+    "assets/img/projetos/homexperts/03.webp",
+    "assets/img/projetos/homexperts/04.webp",
+    "assets/img/projetos/homexperts/05.webp",
+    "assets/img/projetos/homexperts/06.webp",
+    "assets/img/projetos/homexperts/07.webp",
+    "assets/img/projetos/homexperts/08.webp",
+    "assets/img/projetos/homexperts/09.webp",
+    "assets/img/projetos/homexperts/10.webp",
+    "assets/img/projetos/homexperts/11.webp",
+    "assets/img/projetos/homexperts/12.webp",
+    "assets/img/projetos/homexperts/13.webp",
+    "assets/img/projetos/homexperts/14.webp",
+    "assets/img/projetos/homexperts/15.webp",
+    "assets/img/projetos/homexperts/16.webp"
+  ]
+}
