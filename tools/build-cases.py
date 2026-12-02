@@ -5,7 +5,7 @@
 Estrutura da página: abertura (nome, texto, serviços) → capa → cards (atributos, personalidade, moodboard)
 → Brand Reminder → imagens da marca → outros projetos.
 """
-import html, json, math, pathlib, sys
+import html, json, math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -61,10 +61,10 @@ def radar(values):
 
 
 def slider(left, right, v):
-    side = 'r' if v > .5 else ('l' if v < .5 else '')
+    side = 'r' if v > .5 else ('l' if v < .5 else 'lr')          # no meio: os dois lados em destaque
     lo, hi = sorted((.5, v))
     return f'''          <li class="mood__row" style="--v: {v:.3f}; --lo: {lo:.3f}; --hi: {hi:.3f}">
-            <p class="mood__labels"><span class="{"is-on" if side == "l" else ""}">{e(left)}</span><span class="{"is-on" if side == "r" else ""}">{e(right)}</span></p>
+            <p class="mood__labels"><span class="{"is-on" if "l" in side else ""}">{e(left)}</span><span class="{"is-on" if "r" in side else ""}">{e(right)}</span></p>
             <span class="mood__track" aria-hidden="true"><span class="mood__bar"></span><span class="mood__knob"></span></span>
             <span class="visually-hidden">{round(v * 100)}% em direção a {e(right)}</span>
           </li>'''
@@ -205,6 +205,9 @@ def build(i):
               .replace('{{DESC}}', e(c['description'])).replace('{{SLUG}}', slug).replace('{{COVER}}', cover))
     out = out.replace('<a href="../biblioteca/" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
     out = out.replace('<a href="../biblioteca/#projetos">projetos</a>', '<a href="../biblioteca/#projetos" aria-current="page">projetos</a>')
+    # links para outros projetos sempre abrem em nova aba
+    slugs = '|'.join(re.escape(x[0]) for x in CASES)
+    out = re.sub(r'<a ([^>]*?)href="\.\./(' + slugs + r')/"(?![^>]*target=)', r'<a \1href="../\2/" target="_blank" rel="noopener"', out)
     dest = ROOT / slug / 'index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')

@@ -3,6 +3,7 @@ e baixa as imagens para assets/img/projetos/<img>/NN.webp.
 
     python3 tools/import-cases.py              # todos os cases da lista CASES (menos os de KEEP)
     python3 tools/import-cases.py case-corx    # só alguns
+    python3 tools/import-cases.py --imagens    # só rebaixa as imagens (mantém textos e moodboard)
 
 O moodboard não existe no Duda: quando houver, preencha "moodboard" no JSON à mão
 (lista de [esquerda, direita, valor 0–1]); sem ele, a página mostra só atributos e personalidade.
@@ -122,16 +123,22 @@ def fetch(url):
 
 
 def save_img(url, dest):
+    """Melhor qualidade possível: sem redimensionar abaixo do original (máx. 2560 px de largura);
+    WebP sem perda quando não fica muito maior que o WebP qualidade 95, senão qualidade 95."""
     data = fetch(url)
     im = Image.open(io.BytesIO(data))
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
-    if im.width > 1920: im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS)
     if im.mode == 'RGBA' and im.getextrema()[3][0] == 255: im = im.convert('RGB')
-    im.save(dest, 'WEBP', quality=82, method=6)
+    if im.width > 2560: im = im.resize((2560, round(im.height * 2560 / im.width)), Image.LANCZOS)
+    lossy, lossless = io.BytesIO(), io.BytesIO()
+    im.save(lossy, 'WEBP', quality=95, method=6)
+    im.save(lossless, 'WEBP', lossless=True, quality=100, method=6)
+    best = lossless if len(lossless.getvalue()) <= 2 * len(lossy.getvalue()) else lossy
+    dest.write_bytes(best.getvalue())
     return im.width, im.height
 
 
-def run(slug):
+def run(slug, only_images=False):
     case = next(c for c in CASES if c[0] == slug)
     _s, nome, _e, key, _w = case
     page = fetch(SITE + slug).decode('utf-8')
@@ -143,17 +150,26 @@ def run(slug):
         dest = folder / f'{n:02d}.webp'
         w, h = save_img(u, dest)
         files.append([str(dest.relative_to(ROOT)), w, h])
+    out = ROOT / 'content/cases' / f'{slug}.json'
+    if only_images:                                    # mantém o texto/moodboard do JSON e troca só as imagens
+        data = json.loads(out.read_text(encoding='utf-8'))
+        data['cover'], data['images'] = files[0], files[1:]
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f'{slug}: {len(files)} imagens atualizadas')
+        return
     data = {
         'slug': slug, 'name': nome, 'description': description, 'services': services,
         'attributes': attributes, 'personality': personality, 'moodboard': [],
         'brand_reminder': {'title': title, 'text': text},
         'cover': files[0], 'images': files[1:],
     }
-    out = ROOT / 'content/cases' / f'{slug}.json'
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'{slug}: {len(files)} imagens, serviços={services}, personalidade={personality}')
 
 
 if __name__ == '__main__':
-    slugs = sys.argv[1:] or [c[0] for c in CASES if c[0] not in KEEP]
-    for s in slugs: run(s)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--imagens' in sys.argv:                         # só rebaixa as imagens (todos os cases, inclusive os de KEEP)
+        for s in args or [c[0] for c in CASES]: run(s, only_images=True)
+    else:
+        for s in args or [c[0] for c in CASES if c[0] not in KEEP]: run(s)

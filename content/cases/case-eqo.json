@@ -20,7 +20,33 @@
     "Credibilidade": 70.0,
     "Sofisticação": 30.0
   },
-  "moodboard": [],
+  "moodboard": [
+    [
+      "Séria",
+      "Dinâmica",
+      0.5
+    ],
+    [
+      "Simples",
+      "Impactante",
+      0
+    ],
+    [
+      "Técnica",
+      "Humana",
+      1
+    ],
+    [
+      "Autoridade",
+      "Lado a lado",
+      1
+    ],
+    [
+      "Indivíduo",
+      "Coletivo",
+      0
+    ]
+  ],
   "brand_reminder": {
     "title": "O cuidado encontra seu ponto de equilíbrio.",
     "text": [

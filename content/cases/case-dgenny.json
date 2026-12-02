@@ -17,7 +17,33 @@
     "Credibilidade": 80.0,
     "Audácia": 20.0
   },
-  "moodboard": [],
+  "moodboard": [
+    [
+      "Séria",
+      "Dinâmica",
+      0.29
+    ],
+    [
+      "Simples",
+      "Impactante",
+      0.86
+    ],
+    [
+      "Técnica",
+      "Humana",
+      0.5
+    ],
+    [
+      "Autoridade",
+      "Lado a lado",
+      0.69
+    ],
+    [
+      "Indivíduo",
+      "Coletivo",
+      0
+    ]
+  ],
   "brand_reminder": {
     "title": "O crescimento deixa de ser acaso e passa a ser escolha.",
     "text": [

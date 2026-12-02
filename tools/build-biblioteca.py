@@ -24,10 +24,10 @@ def case(slug, nome, entregas, img, logo_w):
     tags = ''.join(f'<li>{escape(t)}</li>' for t in entregas.split())
     return f'''        <article class="post" data-cat="projeto">
           <div class="post__top"><span class="post__num" aria-hidden="true"></span><span class="pill">Projeto</span></div>
-          <a class="post__media post__media--case" href="../{slug}/" tabindex="-1" aria-hidden="true"><img class="post__bg" src="../assets/img/projetos/{img}-bg.webp" alt="" loading="lazy" width="2200" height="1415"><img class="post__logo" src="../assets/img/projetos/{img}-logo.svg" alt="" loading="lazy" style="--w: {logo_w / 6.86 * .75:.1f}%"></a>
-          <h2 class="post__title"><a href="../{slug}/">{escape(nome)}</a></h2>
+          <a class="post__media post__media--case" href="../{slug}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="post__bg" src="../assets/img/projetos/{img}-bg.webp" alt="" loading="lazy" width="2200" height="1415"><img class="post__logo" src="../assets/img/projetos/{img}-logo.svg" alt="" loading="lazy" style="--w: {logo_w / 6.86 * .75:.1f}%"></a>
+          <h2 class="post__title"><a href="../{slug}/" target="_blank" rel="noopener">{escape(nome)}</a></h2>
           <ul class="post__tags" aria-label="Entregas">{tags}</ul>
-          <a class="link-line post__more" href="../{slug}/" aria-label="Ver mais: {escape(nome)}"><span>VER MAIS</span></a>
+          <a class="link-line post__more" href="../{slug}/" target="_blank" rel="noopener" aria-label="Ver mais: {escape(nome)}"><span>VER MAIS</span></a>
         </article>'''
 
 # Ordem em “Tudo”: alterna artigo e case; os artigos restantes vão no fim

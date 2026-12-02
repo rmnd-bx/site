@@ -18,7 +18,33 @@
     "Sofisticação": 65.0,
     "Credibilidade": 35.0
   },
-  "moodboard": [],
+  "moodboard": [
+    [
+      "Séria",
+      "Dinâmica",
+      1
+    ],
+    [
+      "Simples",
+      "Impactante",
+      1
+    ],
+    [
+      "Técnica",
+      "Humana",
+      1
+    ],
+    [
+      "Autoridade",
+      "Lado a lado",
+      1
+    ],
+    [
+      "Indivíduo",
+      "Coletivo",
+      0
+    ]
+  ],
   "brand_reminder": {
     "title": "A arte de proteger o que é insubstituível.",
     "text": [

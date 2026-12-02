@@ -39,8 +39,10 @@
   // da figura, na mesma direção do borrão da foto; aparece onde o mouse passa
   // (mais forte quanto mais rápido) e some aos poucos. Só com mouse (hover) e sem
   // "menos movimento". A imagem do CSS continua por baixo; o canvas só pinta o borrão.
+  // Tablet e celular (sem mouse): o borrão passeia sozinho pela imagem, em trajetos aleatórios.
   const heroSec = document.querySelector('.hero');
-  if (heroBg && heroSec && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 821px)').matches && parallaxMQ.matches) {
+  if (heroBg && heroSec && parallaxMQ.matches) {
+    const auto = !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 821px)').matches;
     const cv = document.createElement('canvas');
     cv.className = 'hero__blur';
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
@@ -90,7 +92,7 @@
       let W = 0, H = 0;
       const resize = () => {
         W = heroBg.clientWidth; H = heroBg.clientHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const dpr = Math.min(window.devicePixelRatio || 1, auto ? 1 : 1.5);
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
         mk.width = 200; mk.height = Math.max(1, Math.round(200 * H / W));
         mc.fillStyle = '#000'; mc.fillRect(0, 0, mk.width, mk.height);
@@ -109,18 +111,42 @@
       };
       // Apaga em passos de tempo fixos (igual em 60 ou 144 Hz): ~3 s até sumir
       const FADE_STEP = 40, FADE_MS = 6000;
-      let lastFade = 0, lastMove = 0;
+      let lastFade = 0, lastMove = 0, visible = true, prevT = 0;
+      // Trajeto automático: um ponto que muda de rumo suavemente rumo a alvos sorteados
+      const wander = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+      const pick = () => { wander.tx = mk.width * (.12 + Math.random() * .76); wander.ty = mk.height * (.12 + Math.random() * .76); };
+      const step = (dt) => {
+        const dx = wander.tx - wander.x, dy = wander.ty - wander.y, d = Math.hypot(dx, dy);
+        if (d < 12) pick();
+        const k = Math.min(1, dt / 16.7);
+        wander.vx += (dx / (d || 1) * .16 - wander.vx * .035) * k;
+        wander.vy += (dy / (d || 1) * .16 - wander.vy * .035) * k;
+        const ox = wander.x, oy = wander.y;
+        wander.x += wander.vx * k; wander.y += wander.vy * k;
+        const dist = Math.hypot(wander.x - ox, wander.y - oy);
+        const n = Math.max(1, Math.ceil(dist / 3));
+        const a = Math.min(.5, dist * .07);
+        for (let i = 1; i <= n; i++) stamp(ox + (wander.x - ox) * i / n, oy + (wander.y - oy) * i / n, 30, a / Math.sqrt(n) * 1.6);
+      };
       const frame = (now) => {
+        if (auto) { step(prevT ? Math.min(now - prevT, 50) : 16.7); prevT = now; }
         if (now - lastFade >= FADE_STEP) {
           lastFade = now;
           mc.fillStyle = 'rgba(0,0,0,.022)'; mc.fillRect(0, 0, mk.width, mk.height);
         }
         gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mk);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        if (now - lastMove < FADE_MS) raf = requestAnimationFrame(frame);
+        if (auto ? visible : now - lastMove < FADE_MS) raf = requestAnimationFrame(frame);
         else { raf = 0; mc.fillStyle = '#000'; mc.fillRect(0, 0, mk.width, mk.height); gl.clear(gl.COLOR_BUFFER_BIT); }
       };
-      heroSec.addEventListener('pointermove', (e) => {
+      if (auto) {
+        wander.x = mk.width * Math.random(); wander.y = mk.height * (.2 + Math.random() * .6); pick();
+        // só anima com o hero na tela e a aba visível
+        const go = () => { if (visible && !document.hidden && !raf) { prevT = 0; raf = requestAnimationFrame(frame); } };
+        new IntersectionObserver((en) => { visible = en[0].isIntersecting; go(); }).observe(heroSec);
+        document.addEventListener('visibilitychange', go);
+        go();
+      } else heroSec.addEventListener('pointermove', (e) => {
         const r = heroBg.getBoundingClientRect();
         const k = mk.width / W;
         const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
@@ -134,7 +160,7 @@
         }
         last = { x, y };
       });
-      heroSec.addEventListener('pointerleave', () => { last = null; });
+      if (!auto) heroSec.addEventListener('pointerleave', () => { last = null; });
     };
   }
 
