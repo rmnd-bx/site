@@ -795,3 +795,9 @@ ul { list-style: none; }
   .art-share__list a, .art-share__copy { width: 54px; height: 54px; }
   .more-stack > .more-card { min-height: 170px; }
 }
+
+/* Tablet: título do post maior */
+@media (min-width: 821px) and (max-width: 1366px) and (hover: none) {
+  .art-title { font-size: 7.4vw; }
+  .art-head { max-width: 88vw; }
+}
