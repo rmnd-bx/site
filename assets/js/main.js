@@ -35,6 +35,104 @@
     updateParallax();
   }
 
+  // Hero: blur radial (zoom blur) que acompanha o mouse. Os rastros saem do centro
+  // da figura, na mesma direção do borrão da foto; aparece onde o mouse passa
+  // (mais forte quanto mais rápido) e some aos poucos. Só com mouse (hover) e sem
+  // "menos movimento". A imagem do CSS continua por baixo; o canvas só pinta o borrão.
+  const heroSec = document.querySelector('.hero');
+  if (heroBg && heroSec && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 821px)').matches && parallaxMQ.matches) {
+    const cv = document.createElement('canvas');
+    cv.className = 'hero__blur';
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    const img = new Image();
+    if (gl) img.src = getComputedStyle(heroBg).backgroundImage.slice(5, -2);
+    img.onload = () => {
+      heroBg.appendChild(cv);
+      const vs = 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }';
+      const fs = `precision mediump float;
+        varying vec2 v; uniform sampler2D img, mask; uniform vec2 scale, off, center;
+        float h(vec2 q){ return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){
+          float m = texture2D(mask, v).r;
+          m = smoothstep(.04, .9, m);
+          if (m < .002) { gl_FragColor = vec4(0.); return; }
+          vec2 uv = v * scale + off;                      // tela -> imagem (cover)
+          vec2 d = uv - center;                           // direção radial a partir do centro
+          float amt = .34 * m;                            // comprimento do rastro
+          float j = h(gl_FragCoord.xy);
+          vec3 c = vec3(0.);
+          for (int i = 0; i < 24; i++) {
+            float t = (float(i) + j) / 24.;
+            c += texture2D(img, center + d * (1. - amt * t)).rgb;
+          }
+          c /= 24.;
+          float a = clamp(m * 1.15, 0., 1.);
+          gl_FragColor = vec4(c * a, a);
+        }`;
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(pr); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const tex = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+      tex(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      tex(1);
+      gl.uniform1i(gl.getUniformLocation(pr, 'img'), 0); gl.uniform1i(gl.getUniformLocation(pr, 'mask'), 1);
+      gl.uniform2f(gl.getUniformLocation(pr, 'center'), .5, .4);   // centro da figura na foto
+      const uScale = gl.getUniformLocation(pr, 'scale'), uOff = gl.getUniformLocation(pr, 'off');
+
+      // Máscara em baixa resolução: pinceladas suaves onde o mouse passa, que vão apagando
+      const mk = document.createElement('canvas'); const mc = mk.getContext('2d');
+      let W = 0, H = 0;
+      const resize = () => {
+        W = heroBg.clientWidth; H = heroBg.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+        mk.width = 200; mk.height = Math.max(1, Math.round(200 * H / W));
+        mc.fillStyle = '#000'; mc.fillRect(0, 0, mk.width, mk.height);
+        // background-size: cover; background-position: center
+        const s = Math.max(W / img.width, H / img.height);
+        const sx = W / (img.width * s), sy = H / (img.height * s);
+        gl.uniform2f(uScale, sx, sy); gl.uniform2f(uOff, (1 - sx) / 2, (1 - sy) / 2);
+      };
+      resize(); window.addEventListener('resize', resize);
+
+      let last = null, energy = 0, raf = 0;
+      const stamp = (x, y, r, a) => {
+        const g = mc.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        mc.fillStyle = g; mc.beginPath(); mc.arc(x, y, r, 0, 6.2832); mc.fill();
+      };
+      const frame = () => {
+        mc.fillStyle = 'rgba(0,0,0,.045)'; mc.fillRect(0, 0, mk.width, mk.height);   // some aos poucos
+        gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mk);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        energy *= .955;
+        if (energy > .01) raf = requestAnimationFrame(frame);
+        else { raf = 0; mc.fillStyle = '#000'; mc.fillRect(0, 0, mk.width, mk.height); gl.clear(gl.COLOR_BUFFER_BIT); }
+      };
+      heroSec.addEventListener('pointermove', (e) => {
+        const r = heroBg.getBoundingClientRect();
+        const k = mk.width / W;
+        const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+        if (last) {
+          const dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy);
+          const a = Math.min(.7, dist * .07);                  // mais rápido = mais borrão
+          const n = Math.max(1, Math.ceil(dist / 3));
+          for (let i = 1; i <= n; i++) stamp(last.x + dx * i / n, last.y + dy * i / n, 26, a / Math.sqrt(n) * 1.6);
+          energy = 1;
+          if (!raf) raf = requestAnimationFrame(frame);
+        }
+        last = { x, y };
+      });
+      heroSec.addEventListener('pointerleave', () => { last = null; });
+    };
+  }
+
   // Desktop: um toque na roda do mouse no hero leva direto à 2ª seção (e volta).
   // Do manifesto para baixo a rolagem é normal.
   const snapMQ = window.matchMedia('(min-width: 821px)');
