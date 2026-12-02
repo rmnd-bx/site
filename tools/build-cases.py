@@ -143,9 +143,11 @@ def build(i):
         <ul class="tags case-services" aria-label="Serviços realizados">{services}</ul>
       </header>
 
+      <a class="case-scroll" href="#dna" aria-label="Rolar para o conteúdo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+
     </section>
 
-    <section class="container case-cards" aria-label="DNA da marca">
+    <section class="container case-cards" id="dna" aria-label="DNA da marca">
       <article class="case-card case-card--attrs">
         <h2 class="case-card__label">Atributos</h2>
         <ul class="tags">{attrs}</ul>
