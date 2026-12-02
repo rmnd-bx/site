@@ -886,6 +886,25 @@ ul { list-style: none; }
 .mood__row { padding: 0 11px; }
 .mood__labels { margin: 0 -11px; }
 
+/* Entrada dos gráficos (só com JS: .is-anim é posto pelo main.js) */
+.case-cards.is-anim .rd-area { transform-box: view-box; transform-origin: 300px 290px; transform: scale(0); transition: transform 1.6s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+.case-cards.is-anim .rd-pct { opacity: 0; transition: opacity .5s ease .3s; }
+.case-cards.is-anim .mood__bar { left: 50%; width: 0; transition: left 1.6s cubic-bezier(.2,.8,.2,1), width 1.6s cubic-bezier(.2,.8,.2,1); }
+.case-cards.is-anim .mood__knob { left: 50%; transition: left 1.6s cubic-bezier(.2,.8,.2,1); }
+.case-cards.is-anim .mood__row:nth-child(2) * { transition-delay: .1s; }
+.case-cards.is-anim .mood__row:nth-child(3) * { transition-delay: .2s; }
+.case-cards.is-anim .mood__row:nth-child(4) * { transition-delay: .3s; }
+.case-cards.is-anim .mood__row:nth-child(5) * { transition-delay: .4s; }
+.case-cards.is-anim .case-card--attrs .tag { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+.case-cards.is-anim .case-card--attrs .tag:nth-child(2) { transition-delay: .12s; }
+.case-cards.is-anim .case-card--attrs .tag:nth-child(3) { transition-delay: .24s; }
+.case-cards.is-anim .case-card--attrs .tag:nth-child(4) { transition-delay: .36s; }
+.case-cards.is-in .rd-area { transform: scale(1); }
+.case-cards.is-in .rd-pct { opacity: 1; }
+.case-cards.is-in .mood__bar { left: calc(var(--lo) * 100%); width: calc((var(--hi) - var(--lo)) * 100%); }
+.case-cards.is-in .mood__knob { left: calc(var(--v) * 100%); }
+.case-cards.is-in .case-card--attrs .tag { opacity: 1; transform: none; }
+
 /* Brand Reminder */
 .case-br { min-height: 90vh; margin-top: 40px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .case-br__kicker { font-family: var(--f-bold); font-size: 16px; color: var(--muted-2); }

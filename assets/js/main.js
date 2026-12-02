@@ -615,3 +615,26 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit);
 })();
+
+/* Case: gráficos crescem quando entram na tela (fatias, números e réguas) */
+(() => {
+  const box = document.querySelector('.case-cards');
+  if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pcts = [...box.querySelectorAll('.rd-pct[data-v]')];
+  const fmt = (v) => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '') + '%';
+  pcts.forEach((t) => { t.textContent = fmt(0); });
+  box.classList.add('is-anim');
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    io.disconnect();
+    requestAnimationFrame(() => box.classList.add('is-in'));
+    const t0 = performance.now(), DUR = 1800;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+      pcts.forEach((t) => { t.textContent = fmt(parseFloat(t.dataset.v) * e); });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.3 });
+  io.observe(box);
+})();

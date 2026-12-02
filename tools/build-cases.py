@@ -49,11 +49,11 @@ def radar(values):
         labels.append(f'<text class="rd-label{" is-on" if on else ""}" x="{lx:.1f}" y="{ly:.1f}" transform="rotate({ang:.1f} {lx:.1f} {ly:.1f})">{e(dim.upper())}</text>')
         if on:
             r = min(1, .2 + v / 100 * .9)
-            out.append(f'<polygon class="rd-area" points="{P([(cx, cy), sc(a, r), sc(b, r)])}"/>')
+            out.append(f'<polygon class="rd-area" style="--d: {len(labels) * 90}ms" points="{P([(cx, cy), sc(a, r), sc(b, r)])}"/>')
             d = n * r + 34
             px, py = cx + nx * d, cy + ny * d
             pct = f'{v:.1f}'.replace('.', ',').replace(',0', '') + '%'
-            labels.append(f'<text class="rd-pct" x="{px:.1f}" y="{py:.1f}" transform="rotate({ang:.1f} {px:.1f} {py:.1f})">{pct}</text>')
+            labels.append(f'<text class="rd-pct" data-v="{v}" x="{px:.1f}" y="{py:.1f}" transform="rotate({ang:.1f} {px:.1f} {py:.1f})">{pct}</text>')
     return (f'<svg class="radar" viewBox="44 36 512 492" role="img" aria-label="Personalidade da marca: '
             + e(', '.join(f'{d} {values.get(d, 0)}%' for d in DIMENSOES if values.get(d))) + '">'
             + ''.join(out) + ''.join(labels) + '</svg>')
