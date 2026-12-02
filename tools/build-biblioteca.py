@@ -29,9 +29,9 @@ def artigo(slug, titulo, resumo, img):
     resumo_html = f'\n          <p class="post__excerpt">{escape(resumo)}</p>' if resumo else ''
     return f'''        <article class="post" data-cat="{cat}">
           <div class="post__top"><span class="post__num" aria-hidden="true"></span><span class="pill">{rotulo}</span></div>
-          <a class="post__media" href="../{slug}/" tabindex="-1" aria-hidden="true"><img src="../assets/img/biblioteca/{img}.webp" alt="" loading="lazy" width="1200" height="675"></a>
-          <h2 class="post__title"><a href="../{slug}/">{escape(titulo)}</a></h2>{resumo_html}
-          <a class="link-line post__more" href="../{slug}/" aria-label="Ver mais: {escape(titulo)}"><span>VER MAIS</span></a>
+          <a class="post__media" href="../{slug}/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/biblioteca/{img}.webp" alt="" loading="lazy" width="1200" height="675"></a>
+          <h2 class="post__title"><a href="../{slug}/" target="_blank" rel="noopener">{escape(titulo)}</a></h2>{resumo_html}
+          <a class="link-line post__more" href="../{slug}/" target="_blank" rel="noopener" aria-label="Ver mais: {escape(titulo)}"><span>VER MAIS</span></a>
         </article>'''
 
 def case(slug, nome, entregas, img, logo_w):

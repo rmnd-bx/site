@@ -5,7 +5,7 @@ usando o layout aprovado (tools/post.template.html).
 
 Para editar um post: altere o JSON dele (body_html, cta, autor…) e rode o comando acima.
 """
-import datetime, html, json, pathlib, sys
+import datetime, html, json, pathlib, re, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -161,6 +161,9 @@ def build(i):
     out = (tpl.replace('{{MAIN}}', main).replace('{{TITLE}}', e(title.rstrip('.'))).replace('{{SEO_TITLE}}', e(p['seo_title']))
               .replace('{{DESC}}', e(p['description'])).replace('{{SLUG}}', slug).replace('{{PUBLISHED}}', p['published'])
               .replace('{{COVER}}', p['cover']))
+    # links para posts (artigos e ferramentas) sempre abrem em nova aba
+    slugs = '|'.join(re.escape(x[0]) for x in ARTIGOS)
+    out = re.sub(r'<a ([^>]*?)href="\.\./(' + slugs + r')/"(?![^>]*target=)', r'<a \1href="../\2/" target="_blank" rel="noopener"', out)
     dest = ROOT / slug / 'index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
