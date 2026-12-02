@@ -1,0 +1,85 @@
+{
+  "slug": "case-peti",
+  "name": "Péti Wellness",
+  "description": "Péti chegou para nós com o desafio de construir uma marca que se conecta pelo afeto e se firma pela credibilidade.",
+  "services": [
+    "Id. Verbal",
+    "Id. Visual",
+    "Site"
+  ],
+  "attributes": [
+    "Protetora",
+    "Afetuosa",
+    "Alegre"
+  ],
+  "personality": {
+    "Credibilidade": 75.0,
+    "Diversão": 25.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "É coisa de pet",
+    "text": [
+      "Quem convive com pet sabe: tem coisa que só eles fazem.",
+      "Ocupar o sofá inteiro, empacar no meio do passeio ou escolher justamente o teclado para descansar. São pequenos hábitos que fazem parte de um dia a dia cheio de amor.",
+      "Foi desse universo que nasceu o conceito “É coisa de pet”: pra mostrar que cuidar da saúde também precisa estar na rotina."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/peti/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/peti/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/10.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/peti/11.webp",
+      1920,
+      1080
+    ]
+  ]
+}

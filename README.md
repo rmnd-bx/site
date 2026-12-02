@@ -27,6 +27,7 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 - [x] Home
 - [x] Biblioteca (`biblioteca/`) — artigos, ferramentas e cases, com filtro Tudo / Projetos / Artigos / Ferramentas
 - [x] Página de cada artigo e ferramenta (`<slug>/`) — 15 posts
+- [x] Página de cada projeto (`case-<nome>/`, `nion/`) — 11 cases
 - [ ] Página de cada projeto (case)
 - [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
 - [ ] Shop
@@ -50,5 +51,12 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - O layout fica em `tools/post.template.html` (cabeçalho/rodapé) e em `tools/build-posts.py` (corpo do post).
 - Para gerar/atualizar todas as páginas: `python3 tools/build-posts.py`
 - Os posts foram importados do site antigo com `python3 tools/import-posts.py [slug]`
+
+### Projetos (cases)
+
+- Conteúdo de cada case em `content/cases/<slug>.json` (texto, serviços, atributos, personalidade, moodboard, Brand Reminder, imagens).
+- Para gerar/atualizar as páginas: `python3 tools/build-cases.py`
+- Importados do site antigo com `python3 tools/import-cases.py [slug]` (o Home Xperts foi montado à mão e não é reimportado).
+- O moodboard não existe no site antigo: para exibir o card, preencha `"moodboard"` no JSON com `[["Esquerda", "Direita", 0.0–1.0], …]` e rode o build.
   (baixa texto e imagens; reimportar sobrescreve o JSON do post). O post
   `branding-com-cadeira-cativa-na-mesa-das-decisoes` foi montado à mão e não é reimportado.

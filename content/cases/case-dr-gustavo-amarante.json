@@ -1,0 +1,81 @@
+{
+  "slug": "case-dr-gustavo-amarante",
+  "name": "Dr. Gustavo Amarante",
+  "description": "Em meio ao excesso de informações e tendências de saúde sem respaldo científico, o Dr. Gustavo Amarante buscava ampliar sua presença para além do consultório. Nosso desafio foi construir uma marca pessoal que expressasse sua autoridade médica e tornasse o conhecimento científico mais claro, próximo e acessível.",
+  "services": [
+    "Estratégia",
+    "Id. Verbal",
+    "Id. Visual",
+    "Site"
+  ],
+  "attributes": [
+    "Criteriosa",
+    "Didática",
+    "Confiável"
+  ],
+  "personality": {
+    "Credibilidade": 90.0,
+    "Audácia": 10.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "Medicina sem modismos, com ciência e clareza.",
+    "text": [
+      "Foi a partir dessa visão que construímos o posicionamento do Dr. Gustavo Amarante, valorizando uma atuação ética, com evidência científica e respeito absoluto pelo paciente.",
+      "“Cada pessoa tem sua singularidade. Minha função é compreendê-la antes de intervir.”",
+      "Dr. Gustavo Amarante"
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/gustavo/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/gustavo/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/gustavo/10.webp",
+      1920,
+      1080
+    ]
+  ]
+}

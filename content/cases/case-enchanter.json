@@ -1,0 +1,96 @@
+{
+  "slug": "case-enchanter",
+  "name": "Enchanter Seguros de Luxo",
+  "description": "Obras de arte, automóveis raros e coleções exigem uma proteção que vai além das apólices tradicionais. A Enchanter surgiu para atender esse mercado com seguros de luxo. Construímos seu posicionamento e identidade para expressar o valor de uma proteção exclusiva, com atenção a cada detalhe.",
+  "services": [
+    "Estratégia",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site"
+  ],
+  "attributes": [
+    "Singular",
+    "Atemporal",
+    "Consultiva"
+  ],
+  "personality": {
+    "Sofisticação": 65.0,
+    "Credibilidade": 35.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "A arte de proteger o que é insubstituível.",
+    "text": [
+      "Há bens inestimáveis, cujo valor vai além do mercado. Carregam tempo, intenção e legado. Patrimônios que refletem paixões, escolhas e o desejo de construir algo que permaneça.",
+      "Foi dessa percepção que criamos o Brand Reminder de Enchanter: proteger o que é insubstituível para viver o raro com liberdade."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/enchanter/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/enchanter/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/10.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/11.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/12.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/enchanter/13.webp",
+      1920,
+      1080
+    ]
+  ]
+}

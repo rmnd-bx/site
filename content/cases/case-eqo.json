@@ -1,0 +1,103 @@
+{
+  "slug": "case-eqo",
+  "name": "EQO. Clínica de Saúde",
+  "description": "EQO. é uma clínica de saúde multidisciplinar que conecta diferentes áreas da saúde às necessidades individuais de cada pessoa. Nossa missão foi dar cara, corpo e voz a essa proposta, construindo uma marca do zero, do nome à estratégia e do verbal ao visual.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site",
+    "Produtos"
+  ],
+  "attributes": [
+    "Acolhedora",
+    "Científica",
+    "Presente"
+  ],
+  "personality": {
+    "Credibilidade": 70.0,
+    "Sofisticação": 30.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "O cuidado encontra seu ponto de equilíbrio.",
+    "text": [
+      "Saúde não se resume a tratamentos isolados. Corpo, mente, vínculos e escolhas fazem parte de uma mesma jornada e precisam ser considerados em conjunto.",
+      "Foi dessa conexão que desenvolvemos o Brand Reminder da EQO., fazendo do equilíbrio o ponto de partida para um cuidado multidisciplinar, fundamentado na ciência e pensado para a vida real."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/eqo/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/eqo/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/10.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/11.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/12.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/13.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/eqo/14.webp",
+      1920,
+      1080
+    ]
+  ]
+}

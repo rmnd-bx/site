@@ -1,0 +1,104 @@
+{
+  "slug": "case-dgenny",
+  "name": "Dgenny AI",
+  "description": "Com a evolução do modelo de negócio, dgenny deixou de se reconhecer na própria identidade. O desafio foi reposicionar a marca para refletir sua maturidade, fortalecer sua credibilidade e traduzir o valor da tecnologia em uma presença à altura do mercado B2B.",
+  "services": [
+    "Estratégia",
+    "Id. Verbal",
+    "Id. Visual",
+    "Site"
+  ],
+  "attributes": [
+    "Precisa",
+    "Sagaz",
+    "Confiante"
+  ],
+  "personality": {
+    "Credibilidade": 80.0,
+    "Audácia": 20.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "O crescimento deixa de ser acaso e passa a ser escolha.",
+    "text": [
+      "O conceito parte de uma percepção simples: o crescimento de um negócio não depende apenas do que ele vende, mas também de como compra, negocia e decide. Foi nessa relação que encontramos o posicionamento da dgenny, fazendo da inteligência artificial uma aliada na revolução do setor de compras."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/dgenny/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/dgenny/02.webp",
+      1920,
+      925
+    ],
+    [
+      "assets/img/projetos/dgenny/03.webp",
+      1920,
+      925
+    ],
+    [
+      "assets/img/projetos/dgenny/04.webp",
+      1920,
+      925
+    ],
+    [
+      "assets/img/projetos/dgenny/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/10.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/11.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/12.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/13.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/dgenny/14.webp",
+      1920,
+      1664
+    ],
+    [
+      "assets/img/projetos/dgenny/15.webp",
+      1920,
+      1080
+    ]
+  ]
+}

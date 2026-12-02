@@ -1,0 +1,82 @@
+{
+  "slug": "nion",
+  "name": "Nion Network",
+  "description": "NION chegou como iiForum, uma marca que já não expressava o potencial de sua proposta: conectar empresas e profissionais do mercado de seguros para compartilhar conhecimento, impulsionar a inovação e construir novas possibilidades de futuro.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site"
+  ],
+  "attributes": [
+    "Conectora",
+    "Visionária",
+    "Mobilizadora"
+  ],
+  "personality": {
+    "Credibilidade": 60.0,
+    "Audácia": 40.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "Infinitas possibilidades para o futuro dos seguros.",
+    "text": [
+      "O futuro de um mercado não se constrói sozinho. Nasce do encontro entre pessoas, ideias e experiências capazes de abrir novos caminhos. Foi nessa troca que encontramos a essência da NION: uma rede global que amplia as possibilidades de evolução para profissionais e negócios do setor de seguros.",
+      "O próprio nome carrega essa ideia de transformação. Inspirado no universo dos átomos, em que um íon se forma a partir de uma mudança em sua carga elétrica, NION faz do movimento e da evolução parte da sua identidade."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/nion/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/nion/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/nion/10.webp",
+      1920,
+      1080
+    ]
+  ]
+}

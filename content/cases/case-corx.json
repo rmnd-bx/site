@@ -1,0 +1,98 @@
+{
+  "slug": "case-corx",
+  "name": "CORX",
+  "description": "Mais autonomia e oportunidades para quem trabalha com seguros. Antes chamada Broker Pro, a CORX reúne soluções digitais para simplificar a rotina dos corretores e impulsionar seus negócios.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Site",
+    "UX/UI"
+  ],
+  "attributes": [
+    "Ambiciosa",
+    "Ágil",
+    "Estratégica"
+  ],
+  "personality": {
+    "Credibilidade": 75.0,
+    "Audácia": 25.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "The digital elevation",
+    "text": [
+      "A tecnologia eleva a forma de trabalhar e fazer negócios.",
+      "É dessa visão que vem “The Digital Elevation”, conceito que posiciona a CORX como um eixo de elevação digital para os corretores de seguros.",
+      "Na identidade visual, formas geométricas e movimentos ascendentes expressam conexão, crescimento e novas oportunidades."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/corx/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/corx/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/09.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/10.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/11.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/12.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/corx/13.webp",
+      1920,
+      1080
+    ]
+  ]
+}

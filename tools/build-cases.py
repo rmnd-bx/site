@@ -50,10 +50,11 @@ def radar(values):
         if on:
             r = min(1, .2 + v / 100 * .9)
             out.append(f'<polygon class="rd-area" style="--d: {len(labels) * 90}ms" points="{P([(cx, cy), sc(a, r), sc(b, r)])}"/>')
-            d = n * r + 34
+            inside = r > .62                       # fatia grande: número dentro dela, em branco
+            d = n * r * .6 if inside else n * r + 34
             px, py = cx + nx * d, cy + ny * d
             pct = f'{v:.1f}'.replace('.', ',').replace(',0', '') + '%'
-            labels.append(f'<text class="rd-pct" data-v="{v}" x="{px:.1f}" y="{py:.1f}" transform="rotate({ang:.1f} {px:.1f} {py:.1f})">{pct}</text>')
+            labels.append(f'<text class="rd-pct{" rd-pct--in" if inside else ""}" data-v="{v}" x="{px:.1f}" y="{py:.1f}" transform="rotate({ang:.1f} {px:.1f} {py:.1f})">{pct}</text>')
     return (f'<svg class="radar" viewBox="44 36 512 492" role="img" aria-label="Personalidade da marca: '
             + e(', '.join(f'{d} {values.get(d, 0)}%' for d in DIMENSOES if values.get(d))) + '">'
             + ''.join(out) + ''.join(labels) + '</svg>')
@@ -125,10 +126,21 @@ def build(i):
     c = json.loads(src.read_text(encoding='utf-8'))
     services = ''.join(f'<li class="tag">{e(s)}</li>' for s in c['services'])
     attrs = ''.join(f'<li class="tag tag--lg">{e(s)}</li>' for s in c['attributes'])
-    mood = '\n'.join(slider(*m) for m in c['moodboard'])
-    gallery = '\n'.join(f'        <figure class="case-gallery__item"><img src="../{p}" alt="{e(c["name"])} — identidade da marca, imagem {k + 1}" width="1920" height="1080" loading="lazy"></figure>'
-                        for k, p in enumerate(c['images']))
+    mood = '\n'.join(slider(*m) for m in c.get('moodboard') or [])
+    img = lambda x: x if isinstance(x, list) else [x, 1920, 1080]
+    gallery = '\n'.join(f'        <figure class="case-gallery__item"><img src="../{p}" alt="{e(c["name"])} — identidade da marca, imagem {k + 1}" width="{w}" height="{h}" loading="lazy"></figure>'
+                        for k, (p, w, h) in enumerate(map(img, c['images'])))
+    cover, cw, ch = img(c['cover'])
     br = c['brand_reminder']
+    br_text = br['text'] if isinstance(br['text'], list) else [br['text']]
+    br_html = '\n'.join(f'      <p class="case-br__text">{e(t)}</p>' for t in br_text)
+    mood_card = f'''
+      <article class="case-card">
+        <h2 class="case-card__label">Moodboard</h2>
+        <ul class="mood">
+{mood}
+        </ul>
+      </article>''' if mood else ''
 
     main = f'''  <main class="article-page case-page">
     <section class="art container case-intro">
@@ -147,7 +159,7 @@ def build(i):
 
     </section>
 
-    <section class="container case-cards" id="dna" aria-label="DNA da marca">
+    <section class="container case-cards{"" if mood else " case-cards--2"}" id="dna" aria-label="DNA da marca">
       <article class="case-card case-card--attrs">
         <h2 class="case-card__label">Atributos</h2>
         <ul class="tags">{attrs}</ul>
@@ -156,24 +168,19 @@ def build(i):
         <h2 class="case-card__label">Personalidade</h2>
         {radar(c['personality'])}
       </article>
-      <article class="case-card">
-        <h2 class="case-card__label">Moodboard</h2>
-        <ul class="mood">
-{mood}
-        </ul>
-      </article>
+{mood_card}
     </section>
 
     <section class="container case-cover-wrap">
       <figure class="art-cover case-cover">
-        <img src="../{c['cover']}" alt="{e(c['name'])} — painel da identidade da marca" width="1920" height="1349" fetchpriority="high">
+        <img src="../{cover}" alt="{e(c['name'])} — painel da identidade da marca" width="{cw}" height="{ch}" fetchpriority="high">
       </figure>
     </section>
 
     <section class="container case-br" aria-labelledby="br-title">
       <p class="case-br__kicker">Brand Reminder <button type="button" class="case-br__info" data-dialog="br-dialog">(o que é?)</button></p>
       <h2 class="case-br__title" id="br-title">{e(br['title'])}</h2>
-      <p class="case-br__text">{e(br['text'])}</p>
+{br_html}
     </section>
 
     <dialog class="modal" id="br-dialog" aria-labelledby="br-dialog-title">
@@ -195,7 +202,7 @@ def build(i):
     tpl = tpl.replace('  <meta property="article:published_time" content="{{PUBLISHED}}">\n', '')
     tpl = tpl.replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">')
     out = (tpl.replace('{{MAIN}}', main).replace('{{TITLE}}', e(f'Case {c["name"]}')).replace('{{SEO_TITLE}}', e(f'Case {c["name"]} | REMIND®'))
-              .replace('{{DESC}}', e(c['description'])).replace('{{SLUG}}', slug).replace('{{COVER}}', c['cover']))
+              .replace('{{DESC}}', e(c['description'])).replace('{{SLUG}}', slug).replace('{{COVER}}', cover))
     out = out.replace('<a href="../biblioteca/" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
     out = out.replace('<a href="../biblioteca/#projetos">projetos</a>', '<a href="../biblioteca/#projetos" aria-current="page">projetos</a>')
     dest = ROOT / slug / 'index.html'

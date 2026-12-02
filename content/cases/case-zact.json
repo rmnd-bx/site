@@ -1,0 +1,76 @@
+{
+  "slug": "case-zact",
+  "name": "Z-ACT® Cloud Solutions",
+  "description": "Z-ACT chegou até nós como \"Kummos\", com uma identidade que já não acompanhava a evolução do negócio. Entre os desafios de crescimento e posicionamento digital, encontramos a oportunidade de repensar a marca, do nome à identidade, para refletir uma nova fase e fortalecer sua presença no mercado de tecnologia.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site"
+  ],
+  "attributes": [
+    "Disruptiva",
+    "Resolutiva",
+    "Dinâmica"
+  ],
+  "personality": {
+    "Audácia": 90.0,
+    "Credibilidade": 10.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "Simplificar o complexo",
+    "text": [
+      "Todo o conceito estratégico partiu da principal entrega da Z-ACT: simplificar ambientes complexos na nuvem. O naming também foi inspirado na lógica da simplificação, que envolve ordem, desordem e organização, além da ideia de movimento e transformação constante, representada pelo “act” no nome e na expressão da marca."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/zact/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/zact/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/zact/09.webp",
+      1920,
+      1080
+    ]
+  ]
+}

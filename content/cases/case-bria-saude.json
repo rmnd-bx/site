@@ -1,0 +1,77 @@
+{
+  "slug": "case-bria-saude",
+  "name": "Bria Saúde",
+  "description": "Bria chegou ainda sem nome, mas com um propósito claro: facilitar a vida das pessoas quando o assunto é seguros de saúde. A partir dessa ideia, construímos uma marca do zero, do nome aos produtos e soluções, trazendo mais inteligência, conveniência e vivacidade pro setor.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site",
+    "Produtos"
+  ],
+  "attributes": [
+    "Inteligente",
+    "Amigável",
+    "Descomplicada"
+  ],
+  "personality": {
+    "Credibilidade": 85.0,
+    "Diversão": 15.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "Seguros do nosso futuro",
+    "text": [
+      "O futuro dos seguros começa quando a tecnologia trabalha a favor das pessoas. Foi dessa visão que construímos uma marca que conecta inteligência de dados, cuidado e uma nova forma de proteção."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/bria/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/bria/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/bria/09.webp",
+      1920,
+      1080
+    ]
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "case-feni",
+  "name": "FE/NI Consulting",
+  "description": "FE/NI chegou como uma ideia e a marca foi criada do zero. O desafio aqui era mostrar a potência que essa consultoria especializada em SAP S/4HANA, com foco financeiro, traz pro mundo dos negócios.",
+  "services": [
+    "Estratégia",
+    "Naming",
+    "Id. Verbal",
+    "Id. Visual",
+    "Pitch",
+    "Site"
+  ],
+  "attributes": [
+    "Séria",
+    "Confiável",
+    "Inovadora"
+  ],
+  "personality": {
+    "Audácia": 90.0,
+    "Credibilidade": 10.0
+  },
+  "moodboard": [],
+  "brand_reminder": {
+    "title": "Propulsor de crescimento",
+    "text": [
+      "A verdade é que “potência” dá muito pano pra manga. Esse foi o insight criativo que direcionou todo o processo. O nome veio da união de dois elementos da tabela periódica: ferro (Fe) e níquel (Ni), que inspiraram uma referência à fusão nuclear e à energia capaz de impulsionar foguetes.",
+      "Dessa ideia surgiu o Brand Reminder “Propulsor de crescimento”, que passou a orientar a presença da marca em todos os pontos de contato. A identidade veio pra traduzir esse conceito em uma marca que chegou pra falar de futuro, resultado, oportunidade e evolução."
+    ]
+  },
+  "cover": [
+    "assets/img/projetos/feni/01.webp",
+    1920,
+    1080
+  ],
+  "images": [
+    [
+      "assets/img/projetos/feni/02.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/03.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/04.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/05.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/06.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/07.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/08.webp",
+      1920,
+      1080
+    ],
+    [
+      "assets/img/projetos/feni/09.webp",
+      1920,
+      1080
+    ]
+  ]
+}
