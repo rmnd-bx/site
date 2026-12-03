@@ -59,11 +59,11 @@ def build():
     <!-- título fixo no lugar: some com fade e os produtos sobem por cima dele -->
     <div class="lib-hero container">
       <h1 class="lib-hero__title shop-hero__title">Produtos</h1>
-      <p class="shop-hero__lead">Conheça nossos produtos:</p>
     </div>
 
     <div class="lib-content">
     <section class="container" aria-label="Produtos">
+      <p class="shop-hero__lead">Conheça nossos produtos:</p>
       <div class="prods">
 {chr(10).join(card(p) for p in PRODUTOS)}
       </div>
