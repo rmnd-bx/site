@@ -1,4 +1,4 @@
-"""Gera a página de Produtos (shop/index.html) com o mesmo cabeçalho, rodapé e título da Biblioteca.
+"""Gera a página de Produtos (produtos/index.html) com o mesmo cabeçalho, rodapé e título da Biblioteca.
 
     python3 tools/build-produtos.py
 
@@ -40,7 +40,7 @@ def build():
     head_old = tpl[tpl.index('  <title>'):tpl.index('  <link rel="preload"')]
     head_new = '''  <title>Produtos | REMIND®</title>
   <meta name="description" content="Produtos da REMIND®: ferramentas, guias e livros digitais para criar a estratégia da sua marca e vender mais.">
-  <link rel="canonical" href="https://www.rmnd.com.br/shop">
+  <link rel="canonical" href="https://www.rmnd.com.br/produtos">
   <link rel="icon" href="../favicon.ico">
   <meta name="theme-color" content="#000000">
 
@@ -48,7 +48,7 @@ def build():
   <meta property="og:site_name" content="REMIND®">
   <meta property="og:title" content="Produtos | REMIND®">
   <meta property="og:description" content="Ferramentas, guias e livros digitais da REMIND® para a estratégia da sua marca.">
-  <meta property="og:url" content="https://www.rmnd.com.br/shop">
+  <meta property="og:url" content="https://www.rmnd.com.br/produtos">
   <meta property="og:image" content="https://www.rmnd.com.br/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -74,12 +74,12 @@ def build():
     # menu: biblioteca e projetos apontam para a biblioteca; produtos é a página atual
     out = out.replace('<a href="./" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
     out = out.replace('<a href="#projetos">projetos</a>', '<a href="../biblioteca/#projetos">projetos</a>')
-    out = out.replace('<a href="../shop/">produtos</a>', '<a href="./" aria-current="page">produtos</a>', 1)
+    out = out.replace('<a href="../produtos/">produtos</a>', '<a href="./" aria-current="page">produtos</a>', 1)
     out = out.replace('<a href="./">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
-    dest = ROOT / 'shop/index.html'
+    dest = ROOT / "produtos/index.html"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
-    print(f'shop/index.html: {len(PRODUTOS)} produtos')
+    print(f'produtos/index.html: {len(PRODUTOS)} produtos')
 
 
 if __name__ == '__main__':
