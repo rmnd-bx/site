@@ -13,7 +13,7 @@ e = lambda s: html.escape(s, quote=True)
 PRODUTOS = [
     ('jornada', 'Jornada do Cliente: do Zero à Venda', 'Ferramenta',
      'O passo a passo pra criar a estratégia de comunicação da sua empresa e potencializar seus resultados.',
-     'https://rmnd.com.br/jornada_empreendedor'),
+     '../jornada_empreendedor/'),  # página de vendas própria (tools/build-jornada.py)
     ('hub', 'HUB de Gestão', 'Ferramenta',
      'Uma ferramenta que vai te ajudar a organizar toda a sua vida (e de quebra, a vida do cliente também).',
      'https://www.rmnd.com.br/HUBGESTAO'),
@@ -28,10 +28,11 @@ PRODUTOS = [
 
 def card(p):
     img, nome, cat, texto, url = p
+    alvo = '' if url.startswith('../') else ' target="_blank" rel="noopener"'   # página do site abre na mesma aba
     return f'''        <article class="prod reveal">
-          <a class="prod__media" href="{e(url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="../assets/img/produtos/{img}.webp" alt="" loading="lazy" width="500" height="700"></a>
-          <h2 class="prod__title"><a href="{e(url)}" target="_blank" rel="noopener"><span class="visually-hidden">{e(nome)} ({e(cat.lower())}): </span>{e(texto)}</a></h2>
-          <a class="link-line prod__more" href="{e(url)}" target="_blank" rel="noopener" aria-label="Conhecer: {e(nome)}"><span>CONHECER</span></a>
+          <a class="prod__media" href="{e(url)}"{alvo} tabindex="-1" aria-hidden="true"><img src="../assets/img/produtos/{img}.webp" alt="" loading="lazy" width="500" height="700"></a>
+          <h2 class="prod__title"><a href="{e(url)}"{alvo}><span class="visually-hidden">{e(nome)} ({e(cat.lower())}): </span>{e(texto)}</a></h2>
+          <a class="link-line prod__more" href="{e(url)}"{alvo} aria-label="Conhecer: {e(nome)}"><span>CONHECER</span></a>
         </article>'''
 
 
