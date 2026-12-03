@@ -853,7 +853,8 @@ ul { list-style: none; }
 .tag--lg { padding: 13px calc(24px - .06em) 10px 24px; font-size: 15px; }
 .case-services { justify-content: center; gap: 10px; margin-top: 36px; }
 .case-cover-wrap { margin-top: 140px; }
-.case-cover { aspect-ratio: 16 / 9; margin: 0; }
+.case-cover { aspect-ratio: auto; margin: 0; background: none; }
+.case-cover img { position: static; width: 100%; height: auto; transform: none !important; will-change: auto; }
 
 /* Cards: atributos (mais estreito), personalidade, moodboard */
 .case-cards { display: grid; grid-template-columns: .78fr 1fr 1fr; gap: 16px; margin-top: 40px; scroll-margin-top: calc(var(--header-h) + 24px); }
@@ -949,7 +950,6 @@ ul { list-style: none; }
   .case-title { font-size: clamp(36px, 13vw, 80px); }
   .case-lead, .case-br__text { font-size: 15px; }
   .modal__box { padding: 80px 28px 40px; }
-  .case-cover { aspect-ratio: 4 / 3; }
   .case-cover-wrap { margin-top: 72px; }
   .case-cards { grid-template-columns: 1fr; margin-top: 24px; gap: 12px; }
   .case-br { min-height: 0; margin-top: 0; padding-block: 100px; }

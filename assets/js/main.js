@@ -119,14 +119,14 @@
         const dx = wander.tx - wander.x, dy = wander.ty - wander.y, d = Math.hypot(dx, dy);
         if (d < 12) pick();
         const k = Math.min(1, dt / 16.7);
-        wander.vx += (dx / (d || 1) * .16 - wander.vx * .035) * k;
-        wander.vy += (dy / (d || 1) * .16 - wander.vy * .035) * k;
+        wander.vx += (dx / (d || 1) * .2 - wander.vx * .035) * k;
+        wander.vy += (dy / (d || 1) * .2 - wander.vy * .035) * k;
         const ox = wander.x, oy = wander.y;
         wander.x += wander.vx * k; wander.y += wander.vy * k;
         const dist = Math.hypot(wander.x - ox, wander.y - oy);
         const n = Math.max(1, Math.ceil(dist / 3));
-        const a = Math.min(.5, dist * .07);
-        for (let i = 1; i <= n; i++) stamp(ox + (wander.x - ox) * i / n, oy + (wander.y - oy) * i / n, 30, a / Math.sqrt(n) * 1.6);
+        const a = Math.min(.6, dist * .09);
+        for (let i = 1; i <= n; i++) stamp(ox + (wander.x - ox) * i / n, oy + (wander.y - oy) * i / n, 52, a / Math.sqrt(n) * 1.9);
       };
       const frame = (now) => {
         if (auto) { step(prevT ? Math.min(now - prevT, 50) : 16.7); prevT = now; }
@@ -587,7 +587,7 @@
   }));
 
   // Post: capa com parallax dentro da moldura (a imagem tem 40% de sobra na altura)
-  const artCover = document.querySelector('.art-cover img');
+  const artCover = document.querySelector('.art-cover:not(.case-cover) img');   // capa dos projetos fica estática
   if (artCover && parallaxMQ.matches) {
     let pending = false;
     const move = () => {
