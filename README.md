@@ -28,6 +28,7 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 - [x] Biblioteca (`biblioteca/`) — artigos, ferramentas e cases, com filtro Tudo / Projetos / Artigos / Ferramentas
 - [x] Página de cada artigo e ferramenta (`<slug>/`) — 15 posts
 - [x] Página de cada projeto (`case-<nome>/`, `nion/`) — 11 cases
+- [x] Produtos (`shop/`) — gerada com `python3 tools/build-produtos.py` (lista de produtos no próprio script)
 - [ ] Página de cada projeto (case)
 - [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
 - [ ] Shop
