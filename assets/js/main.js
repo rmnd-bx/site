@@ -56,7 +56,7 @@
         float h(vec2 q){ return fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); }
         void main(){
           float m = texture2D(mask, v).r;
-          m = smoothstep(.11, .9, m);
+          m = smoothstep(.02, 1., m); m *= m;                   // borda bem suave, sem degrau
           if (m < .002) { gl_FragColor = vec4(0.); return; }
           vec2 uv = v * scale + off;                      // tela -> imagem (cover)
           vec2 d = uv - center;                           // direção radial a partir do centro
@@ -68,7 +68,7 @@
             c += texture2D(img, center + d * (1. - amt * t)).rgb;
           }
           c /= 24.;
-          float a = clamp(m * 1.15, 0., 1.);
+          float a = clamp(m * 1.1, 0., 1.);
           gl_FragColor = vec4(c * a, a);
         }`;
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
@@ -106,7 +106,7 @@
       let last = null, raf = 0;
       const stamp = (x, y, r, a) => {
         const g = mc.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(.35, `rgba(255,255,255,${a * .7})`); g.addColorStop(.7, `rgba(255,255,255,${a * .22})`); g.addColorStop(1, 'rgba(255,255,255,0)');   // queda tipo gaussiana
         mc.fillStyle = g; mc.beginPath(); mc.arc(x, y, r, 0, 6.2832); mc.fill();
       };
       // Apaga em passos de tempo fixos (igual em 60 ou 144 Hz): ~3 s até sumir
@@ -126,7 +126,7 @@
         const dist = Math.hypot(wander.x - ox, wander.y - oy);
         const n = Math.max(1, Math.ceil(dist / 3));
         const a = Math.min(.6, dist * .09);
-        for (let i = 1; i <= n; i++) stamp(ox + (wander.x - ox) * i / n, oy + (wander.y - oy) * i / n, 52, a / Math.sqrt(n) * 1.9);
+        for (let i = 1; i <= n; i++) stamp(ox + (wander.x - ox) * i / n, oy + (wander.y - oy) * i / n, 62, a / Math.sqrt(n) * 2.3);
       };
       const frame = (now) => {
         if (auto) { step(prevT ? Math.min(now - prevT, 50) : 16.7); prevT = now; }
@@ -154,7 +154,7 @@
           const dx = x - last.x, dy = y - last.y, dist = Math.hypot(dx, dy);
           const a = Math.min(.7, dist * .07);                  // mais rápido = mais borrão
           const n = Math.max(1, Math.ceil(dist / 3));
-          for (let i = 1; i <= n; i++) stamp(last.x + dx * i / n, last.y + dy * i / n, 26, a / Math.sqrt(n) * 1.6);
+          for (let i = 1; i <= n; i++) stamp(last.x + dx * i / n, last.y + dy * i / n, 32, a / Math.sqrt(n) * 2);
           lastMove = performance.now();
           if (!raf) raf = requestAnimationFrame(frame);
         }
