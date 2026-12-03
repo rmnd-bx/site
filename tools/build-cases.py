@@ -76,45 +76,28 @@ def case_media(c, cls=''):
 
 
 def more_section(i):
+    """Faixa final: dois projetos com imagem (os seguintes na lista) + card “ver todos os projetos”."""
     n = len(CASES)
     order = [CASES[(i + k) % n] for k in range(1, n)]
-    prev, img, other, big = order[0], order[1], order[2], order[3]
-    also = order[4:6]
     tags = lambda c: ' · '.join(c[2].split())
-    leia = '\n'.join(f'''        <a class="more-related__item" href="../{c[0]}/">
-          <span class="more-card__title">{e(c[1])}</span>
-          <span class="more-card__by">{e(tags(c))}</span>
-        </a>''' for c in also)
-    return f'''    <section class="art-more container" aria-label="Outros projetos">
-      <div class="art-more__grid">
-      <a class="more-card more-card--img more-card--case" href="../{img[0]}/">
-        {case_media(img)}
+    card = lambda c: f'''      <a class="more-card more-card--img more-card--case" href="../{c[0]}/">
+        {case_media(c)}
         <span class="more-card__body">
           <span class="pill">Projeto</span>
-          <span class="more-card__title">{e(img[1])}</span>
-          <span class="more-card__by">{e(tags(img))}</span>
+          <span class="more-card__title">{e(c[1])}</span>
+          <span class="more-card__by">{e(tags(c))}</span>
         </span>
-      </a>
-      <div class="more-stack">
-        <a class="more-card more-card--text" href="../{prev[0]}/">
-          <span class="more-card__kicker">&larr; Projeto anterior</span>
-          <span class="more-card__title">{e(prev[1])}</span>
-        </a>
-        <a class="more-card more-card--text" href="../{other[0]}/">
-          <span class="more-card__kicker">Projeto</span>
-          <span class="more-card__title">{e(other[1])}</span>
-        </a>
-      </div>
+      </a>'''
+    return f'''    <section class="art-more container" aria-label="Outros projetos">
+      <div class="art-more__grid art-more__grid--3">
+{card(order[0])}
+{card(order[1])}
       <a class="more-card more-card--center more-card--all" href="../biblioteca/#projetos">
         <span class="more-card__body">
           <span class="more-card__big">#Projetos</span>
           <span class="more-card__by">Ver todos os projetos</span>
         </span>
       </a>
-      <div class="more-related">
-        <p class="more-related__label">Veja também</p>
-{leia}
-      </div>
       </div>
     </section>'''
 
