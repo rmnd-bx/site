@@ -30,6 +30,7 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 - [x] Página de cada projeto (`case-<nome>/`, `nion/`) — 11 cases
 - [x] Produtos (`produtos/`; `shop/` redireciona para lá) — gerada com `python3 tools/build-produtos.py` (lista de produtos no próprio script)
 - [x] Página de vendas do mapa Jornada do Cliente (`jornada_empreendedor/`) — `python3 tools/build-jornada.py` (textos, preço e link de checkout no próprio script; estilos em `assets/css/jornada.css`)
+- [x] Página de vendas do livro Branding & Vendas (`livrobrandingevendas/`) — `python3 tools/build-branding-vendas.py` (usa `jornada.css` + `branding-vendas.css`)
 - [ ] Página de cada projeto (case)
 - [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
 - [ ] Shop

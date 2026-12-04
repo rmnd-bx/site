@@ -19,7 +19,7 @@ PRODUTOS = [
      'https://www.rmnd.com.br/HUBGESTAO'),
     ('branding-vendas', 'Branding & Vendas', 'Livro digital interativo',
      'Eleve o nível de suas vendas com uma estratégia de marca potente e realmente personalizada.',
-     'https://rmnd.com.br/livrobrandingevendas'),
+     '../livrobrandingevendas/'),  # página de vendas própria (tools/build-branding-vendas.py)
     ('guia-vendas', 'Guia Estratégia de Vendas', 'Guia gratuito',
      'Aumente a eficácia da sua estratégia de vendas com um funil personalizado que encanta e converte clientes 🔥',
      'https://rmnd.com.br/guia_geral'),
