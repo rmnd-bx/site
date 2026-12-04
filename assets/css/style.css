@@ -779,7 +779,7 @@ ul { list-style: none; }
 
 /* Compartilhar (esquerda) + autor (direita) */
 .art-end { max-width: var(--col); margin: 0 auto; padding: 40px 0; border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }   /* círculos do autor e dos botões alinhados pela base */
 .art-share { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .art-share__label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-3); }
 .art-share__list { display: flex; gap: 12px; }
@@ -795,7 +795,7 @@ ul { list-style: none; }
   white-space: nowrap; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
 }
 .art-author { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 16px; align-items: center; text-align: left; }
-.art-author__avatar { grid-row: 1 / span 2; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line); }
+.art-author__avatar { grid-row: 1 / span 2; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--line); }
 .art-author__avatar img { width: 40px; }
 .art-author__name { align-self: end; font-family: var(--f-bold); font-size: 16px; }
 .art-author__role { align-self: start; margin-top: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-3); }
