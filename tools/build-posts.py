@@ -26,58 +26,28 @@ def fmt_date(iso):
     return d.isoformat(), f'{d.day} {MESES[d.month - 1]} {d.year}'
 
 
-def related(i):
-    """Escolhe os posts da faixa final: post anterior (mais antigo), um com imagem (de preferência
-    uma ferramenta), um artigo e dois em “Leia também”. Sem repetir e sem o próprio post."""
-    n = len(ARTIGOS)
-    order = [ARTIGOS[(i + k) % n] for k in range(1, n)]          # a partir do mais antigo seguinte
-    prev = order[0]
-    rest = [a for a in order[1:]]
-    img = next((a for a in rest if a[0] in FERRAMENTAS), rest[0]); rest.remove(img)
-    other, also = rest[0], rest[1:3]
-    return prev, img, other, also
-
-
 def more_section(i):
-    prev, img, other, also = related(i)
-    big = ARTIGOS[(i + 4) % len(ARTIGOS)]
-    if big[0] in (prev[0], img[0], other[0], also[0][0], also[1][0]) or big[0] == ARTIGOS[i][0]:
-        big = next(a for a in ARTIGOS if a[0] not in (prev[0], img[0], other[0], also[0][0], also[1][0], ARTIGOS[i][0]))
-    leia = '\n'.join(f'''        <a class="more-related__item" href="../{a[0]}/">
-          <span class="more-card__title">{e(a[1])}</span>
-          <span class="more-card__by">{cat(a[0])[1]}</span>
-        </a>''' for a in also)
-    return f'''    <section class="art-more container" aria-label="Outras postagens">
-      <div class="art-more__grid">
-      <a class="more-card more-card--img" href="../{img[0]}/">
-        <img src="../assets/img/biblioteca/{img[3]}.webp" alt="" loading="lazy" width="1200" height="675">
+    """Faixa final (igual à dos projetos): os dois próximos posts com imagem + card branco “ver todos os posts”."""
+    n = len(ARTIGOS)
+    order = [ARTIGOS[(i + k) % n] for k in range(1, n)]
+    card = lambda a: f'''      <a class="more-card more-card--img" href="../{a[0]}/">
+        <img src="../assets/img/biblioteca/{a[3]}.webp" alt="" loading="lazy" width="1200" height="675">
         <span class="more-card__body">
-          <span class="pill">{cat(img[0])[1]}</span>
-          <span class="more-card__title">{e(img[1])}</span>
+          <span class="pill">{cat(a[0])[1]}</span>
+          <span class="more-card__title">{e(a[1])}</span>
           <span class="more-card__by">REMIND®</span>
         </span>
-      </a>
-      <div class="more-stack">
-        <a class="more-card more-card--text" href="../{prev[0]}/">
-          <span class="more-card__kicker">&larr; Post anterior</span>
-          <span class="more-card__title">{e(prev[1])}</span>
-        </a>
-        <a class="more-card more-card--text" href="../{other[0]}/">
-          <span class="more-card__kicker">{cat(other[0])[1]}</span>
-          <span class="more-card__title">{e(other[1])}</span>
-        </a>
-      </div>
-      <a class="more-card more-card--img more-card--center" href="../biblioteca/">
-        <img src="../assets/img/biblioteca/{big[3]}.webp" alt="" loading="lazy" width="1200" height="675">
+      </a>'''
+    return f'''    <section class="art-more container" aria-label="Outras postagens">
+      <div class="art-more__grid art-more__grid--3">
+{card(order[0])}
+{card(order[1])}
+      <a class="more-card more-card--center more-card--all" href="../biblioteca/">
         <span class="more-card__body">
           <span class="more-card__big">#Biblioteca</span>
           <span class="more-card__by">Ver todos os posts</span>
         </span>
       </a>
-      <div class="more-related">
-        <p class="more-related__label">Leia também</p>
-{leia}
-      </div>
       </div>
     </section>'''
 
