@@ -234,3 +234,6 @@
 .bv-problem .jz-p { margin-inline: auto; max-width: 640px; }
 .bv-arrow { display: block; width: 24px; height: 120px; margin-top: 56px; fill: none; stroke: var(--accent-2); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 820px) { .bv-arrow { height: 96px; margin-top: 48px; } }
+
+/* títulos do problema e do método menores, sem o texto em cima */
+.bv-problem .jz-title, .bv-method__head .jz-title { font-size: clamp(26px, 2.6vw, 40px); }

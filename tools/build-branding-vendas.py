@@ -78,8 +78,9 @@ def cta(cls=''):
 
 
 def head_block(kicker, titulo, cls=''):
+    kick = f'<p class="jz-kicker">{kicker}</p>' if kicker else ''
     return f'''<header class="jz-head {cls}">
-          <p class="jz-kicker">{kicker}</p>
+          {kick}
           <h2 class="jz-title">{titulo}</h2>
         </header>'''
 
@@ -168,7 +169,6 @@ def main():
     <!-- 3. PROBLEMA -->
     <section class="jz-section container bv-problem">
       <div class="bv-problem__text reveal">
-        <p class="jz-kicker">O problema</p>
         <h2 class="jz-title">Quando todo mundo recebe a mesma mensagem</h2>
         <p class="jz-p">A semana pede post novo e um argumento pro comercial. Na pressa, quase tudo vira oferta de produto.</p>
         <p class="jz-p">Quem acabou de te conhecer recebe o mesmo convite de quem já está comparando preço. Uma pessoa ainda não sabe por que deveria prestar atenção; a outra queria entender por que escolher você. E fica difícil saber o que ajustar.</p>
@@ -179,7 +179,7 @@ def main():
     <!-- 4. MÉTODO -->
     <section class="jz-section bv-method">
       <div class="container">
-        {head_block('O método', 'Antes de escrever, olhe pra marca, pro público e pro momento')}
+        {head_block('', 'Antes de escrever, olhe pra marca, pro público e pro momento', 'bv-method__head')}
         <p class="jz-p bv-center-p reveal">O livro organiza a narrativa em três pilares: marca, público e comunicação. Você registra o que a marca promete, entende quem compra e decide como e por onde falar.</p>
         <div class="bv-pillars">
 {pilares}
