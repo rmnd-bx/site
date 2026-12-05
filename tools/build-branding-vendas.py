@@ -147,9 +147,9 @@ def main():
 '''
 
     main_html = f'''  <main class="jz bv">
-    <!-- 1. PRIMEIRA DOBRA -->
-    <section class="bv-hero" aria-labelledby="bv-h1">
-      <div class="container bv-hero__grid">
+    <!-- 1. PRIMEIRA DOBRA: retângulo arredondado com texto + imagem; prova rápida embaixo, fora dele -->
+    <section class="bv-hero container" aria-labelledby="bv-h1">
+      <div class="bv-hero__card">
         <div class="bv-hero__text">
           <p class="jz-badge">Livro digital interativo · Branding &amp; Vendas</p>
           <h1 id="bv-h1" class="bv-hero__title">O que sua marca diz pra quem <em>ainda não quer comprar?</em></h1>
@@ -157,15 +157,13 @@ def main():
           <div class="bv-hero__actions" id="jz-hero-cta">{cta()}</div>
           <p class="bv-hero__terms"><b>R$ {PRECO}</b> ou {PARCELAS} sem juros · 1 ano de acesso · reembolso em 7 dias</p>
         </div>
-        <div class="bv-hero__media">
-          <img src="{IMG}livro.webp" alt="Capa do livro Branding &amp; Vendas e páginas abertas de conteúdo e exercício" width="1500" height="1500" fetchpriority="high">
+        <!-- marcação provisória: trocar pela imagem da capa + duas páginas abertas (conteúdo e exercício) -->
+        <div class="bv-hero__media bv-hero__ph" role="img" aria-label="Capa do livro Branding &amp; Vendas e páginas abertas de conteúdo e exercício">
+          <span>Imagem<br><small>capa + página de conteúdo + página de exercício</small></span>
         </div>
       </div>
-    </section>
-
-    <!-- 2. PROVA RÁPIDA -->
-    <section class="bv-facts" aria-label="Resumo do livro">
-      <ul class="container">{prova}</ul>
+      <!-- 2. PROVA RÁPIDA -->
+      <ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul>
     </section>
 
     <!-- 3. PROBLEMA -->
