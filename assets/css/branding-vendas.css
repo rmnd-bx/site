@@ -226,3 +226,11 @@
   .bv-hero__sub { font-size: 15px; }
 }
 @media (max-width: 820px) { .bv .bv-hero .jz-badge { font-size: 9.5px; letter-spacing: .03em; padding-inline: 12px; white-space: nowrap; } }
+
+/* ---------- 3. problema: texto centralizado + seta fina apontando para o método ---------- */
+.bv .bv-problem { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; padding-bottom: 0; }
+.bv .bv-problem + .bv-method { padding-top: 56px; }
+.bv-problem__text { max-width: 760px; }
+.bv-problem .jz-p { margin-inline: auto; max-width: 640px; }
+.bv-arrow { display: block; width: 24px; height: 120px; margin-top: 56px; fill: none; stroke: var(--accent-2); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 820px) { .bv-arrow { height: 96px; margin-top: 48px; } }
