@@ -15,7 +15,7 @@
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px;
   min-height: min(720px, calc(100svh - var(--header-h) - 130px)); padding: 72px;
   border-radius: 40px; overflow: hidden;
-  background: radial-gradient(70% 90% at 85% 10%, #8c8c8c 0, #3d3d3d 35%, #161616 70%, #0b0b0b 100%);
+  background: radial-gradient(85% 110% at 85% 10%, #4e4e4e 0, #303030 30%, #1c1c1c 60%, #101010 100%);
 }
 .bv-hero__title {
   margin: 0; font-family: var(--f-bold); font-weight: normal; text-transform: uppercase;
