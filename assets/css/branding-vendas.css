@@ -19,7 +19,7 @@
 }
 .bv-hero__title {
   margin: 0; font-family: var(--f-bold); font-weight: normal; text-transform: uppercase;
-  font-size: clamp(34px, 3.4vw, 56px); line-height: 1; letter-spacing: -.015em; text-wrap: balance;
+  font-size: clamp(30px, 2.9vw, 46px); line-height: 1; letter-spacing: -.015em; text-wrap: balance;
 }
 .bv-hero__sub { margin: 24px 0 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: var(--fg-soft); }
 .bv-hero__actions { margin-top: 36px; }
@@ -199,3 +199,13 @@
 .bv-quotes .jz-quote figcaption::before { content: none; }
 .bv-pyramid li:first-child { min-width: 280px; }
 @media (max-width: 820px) { .bv-pyramid li:first-child { min-width: 0; } }
+
+/* ---------- cabeçalho da landing page: sem menu, logo alinhado ao retângulo, botão de compra ---------- */
+.page-bv .site-header .container { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
+.bv-head-cta { --accent: #8a14ec; padding: 12px calc(20px - .08em) 9px 20px; font-size: 11px; }
+.bv-head-cta:hover { box-shadow: 0 10px 30px -10px rgba(138, 20, 236, .9); }
+
+/* tag sem negrito */
+.bv-hero .jz-badge { font-family: var(--f-reg); }
+/* o botão do cabeçalho fica sempre visível: a barra de compra de baixo seria repetida */
+.page-bv .jz-bar { display: none; }

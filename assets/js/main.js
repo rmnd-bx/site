@@ -10,11 +10,12 @@
 
   // Menu mobile
   const setMenu = (open) => {
+    if (!toggle) return;                                   // páginas sem menu (landing pages)
     root.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   };
-  toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
+  if (toggle) toggle.addEventListener('click', () => setMenu(!root.classList.contains('nav-open')));
   document.querySelectorAll('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 

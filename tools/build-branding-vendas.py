@@ -313,7 +313,10 @@ def main():
     out = out.replace('<a href="#projetos">projetos</a>', '<a href="../biblioteca/#projetos">projetos</a>')
     out = out.replace('<a href="./" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
     out = out.replace('<a href="./">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
-    out = out.replace('<body class="page-inner">', '<body class="page-inner page-jornada">')
+    out = out.replace('<body class="page-inner">', '<body class="page-inner page-jornada page-bv">')
+    # landing page: sem menu; logo alinhado ao retângulo da primeira dobra e botão de compra à direita
+    h0 = out.index('      <button class="nav-toggle"'); h1 = out.index('      </nav>') + len('      </nav>')
+    out = out[:h0] + f'      <a class="jz-btn jz-btn--sm bv-head-cta" href="{CHECKOUT}" target="_blank" rel="noopener" data-cta>{BOTAO}</a>' + out[h1:]
     out = out.replace('<script src="../assets/js/main.js" defer></script>',
                       '<script src="../assets/js/main.js" defer></script>\n  <script src="../assets/js/jornada.js" defer></script>')
     dest = ROOT / 'livrobrandingevendas/index.html'
