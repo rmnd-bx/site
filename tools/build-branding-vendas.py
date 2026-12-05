@@ -155,7 +155,6 @@ def main():
           <h1 id="bv-h1" class="bv-hero__title">O que sua marca diz pra quem <em>ainda não quer comprar?</em></h1>
           <p class="bv-hero__sub">Aprenda a construir uma narrativa que muda conforme o momento do cliente e continua com a cara da sua marca. São 4 capítulos, com exemplos de marcas conhecidas e exercícios em PDF e Miro.</p>
           <div class="bv-hero__actions" id="jz-hero-cta">{cta()}</div>
-          <p class="bv-hero__terms"><b>R$ {PRECO}</b> ou {PARCELAS} sem juros · 1 ano de acesso · reembolso em 7 dias</p>
         </div>
         <!-- marcação provisória: trocar pela imagem da capa + duas páginas abertas (conteúdo e exercício) -->
         <div class="bv-hero__media bv-hero__ph" role="img" aria-label="Capa do livro Branding &amp; Vendas e páginas abertas de conteúdo e exercício">
