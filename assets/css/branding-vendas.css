@@ -543,3 +543,23 @@
   .bv-float__buy { padding: 14px 20px 12px; font-size: 12px; }
   .bv-final { padding-bottom: 150px; }
 }
+
+/* --- bônus: mesmo fundo dos outros cards, só borda e etiqueta roxas --- */
+.bv-inc--bonus { border-color: #8a14ec; background: #121212; }
+.bv-inc--bonus .bv-inc__ph { border-color: rgba(255,255,255,.3); background: transparent; }
+.bv-inc--bonus p { color: var(--soft); }
+.bv-inc--bonus .bv-inc__tag { background: #8a14ec; color: #fff !important; }
+
+/* --- card do preço mais alto --- */
+.bv .jz-offer__price { padding-block: 72px; }
+
+/* --- quem escreve: dois cards lado a lado (texto num box, foto solta) --- */
+.bv-author-row .bv-row.bv-author-card { padding: 0; border: 0; border-radius: 0; background: none; gap: 32px; align-items: stretch; }
+.bv-author-card .bv-row__text { display: flex; flex-direction: column; justify-content: center; padding: 64px; border: 1px solid #333; border-radius: 32px; background: #121212; }
+.bv-author-card .bv-row__photo { height: auto; min-height: 480px; border-radius: 32px; }
+@media (max-width: 820px) {
+  .bv .jz-offer__price { padding-block: 48px; }
+  .bv-author-row .bv-row.bv-author-card { gap: 12px; }
+  .bv-author-card .bv-row__text { padding: 24px 20px; border-radius: 24px; }
+  .bv-author-card .bv-row__photo { min-height: 0; border-radius: 24px; }
+}
