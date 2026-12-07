@@ -237,3 +237,9 @@
 
 /* títulos do problema e do método menores, sem o texto em cima */
 .bv-problem .jz-title, .bv-method__head .jz-title { font-size: clamp(26px, 2.6vw, 40px); }
+
+/* tag cinza claro (borda e texto), título principal maior, botão do topo maior */
+.bv-hero .jz-badge { border-color: #a6a6a6; color: #d0d0d0; }
+.bv .bv-hero__title { font-size: clamp(34px, 3.4vw, 56px); }
+.bv-head-cta { padding: 16px calc(26px - .08em) 13px 26px; font-size: 13px; }
+@media (max-width: 820px) { .bv-head-cta { padding: 13px calc(20px - .08em) 10px 20px; font-size: 12px; } }
