@@ -6,14 +6,16 @@ Cada LP é um script curto que define os textos e chama gerar(globals()):
 
 Campos (os marcados com * são opcionais):
   DESTINO, CHECKOUT, WHATSAPP, BOTAO, PRECO, PARCELAS, PRECO_DE*, TITLE*, DESCRIPTION*, INDEXAR* (False)
+  GRATIS* (True: preço vira "Grátis", sem formas de pagamento; com GARANTIA = None some o selo de 7 dias)
   1 HERO        TAG, TITULO (aceita <em>), SUBTITULO, FEATURES
-  2 ARGUMENTOS  [(título, texto), ...] — alterna texto|imagem e imagem|texto
+  2 ARGUMENTOS  [(título, texto ou lista de parágrafos), ...] — alterna texto|imagem e imagem|texto
   3 PRODUTO     PRODUTO_TITULO, PRODUTO_TEXTO
   4 NÚMEROS     NUMEROS_TITULO, NUMEROS [(número, texto)]
   5 RECEBE      RECEBE_TITULO, ITENS [(título, texto)], BONUS* (título, texto)
   6 OFERTA      OFERTA_TITULO, OFERTA [itens], GARANTIA*, ENTREGA*
-  7 DEPOIMENTOS DEPOIMENTOS [(texto, nome)], DEPO_TITULO*
+  7 DEPOIMENTOS DEPOIMENTOS [(texto, nome)], DEPO_TITULO* — lista vazia tira a sessão
   8 AUTOR       AUTOR_KICKER* ('Quem escreve'), AUTOR, AUTOR_BIO (texto ou lista de parágrafos)
+                ou AUTORES [(kicker, nome, bio)] pra mais de uma pessoa (um card por pessoa, alternando o lado da foto)
   9 FAQ         FAQ [(pergunta, resposta)] — resposta: texto, ou lista de partes (texto | lista de itens em HTML)
   10 FECHAMENTO LOGO_HTML* (senão, marcação "Logo do produto"), FINAL_TITULO, FINAL_TEXTO
 Visual: jornada.css + branding-vendas.css (classes bv-*), os mesmos da página do Branding & Vendas.
@@ -59,9 +61,9 @@ def gerar(c):
     rows = []
     for i, (t, d) in enumerate(c['ARGUMENTOS']):
         media = ph('bv-row__media', 'Imagem da seção')
+        paras = ''.join(f'\n          <p class="jz-p">{e(x)}</p>' for x in ([d] if isinstance(d, str) else d))
         texto = f'''<div class="bv-row__text">
-          <h2 class="jz-title">{e(t)}</h2>
-          <p class="jz-p">{e(d)}</p>
+          <h2 class="jz-title">{e(t)}</h2>{paras}
         </div>'''
         a, b = (media, texto) if i % 2 else (texto, media)
         rows.append(f'''      <div class="bv-row{' bv-row--rev' if i % 2 else ''} reveal">
@@ -94,9 +96,47 @@ def gerar(c):
             <summary><span class="jz-faq__n">{i:02d}</span><span class="jz-faq__q">{e(q)}</span><span class="jz-faq__icon" aria-hidden="true"></span></summary>
             <div class="jz-faq__a">{resposta(a)}</div>
           </details>''' for i, (q, a) in enumerate(c['FAQ'], 1))
-    bio = c['AUTOR_BIO']
-    bio = ''.join(f'\n          <p class="jz-p">{e(p)}</p>' for p in ([bio] if isinstance(bio, str) else bio))
-    de = f'De <s>R$ {c["PRECO_DE"]}</s> por' if g('PRECO_DE') else 'Pagamento único'
+    autores = g('AUTORES') or [(g('AUTOR_KICKER', 'Quem escreve'), c['AUTOR'], c['AUTOR_BIO'])]
+    cards = []
+    for i, (kick, nome, bio) in enumerate(autores):
+        bio = ''.join(f'\n          <p class="jz-p">{e(p)}</p>' for p in ([bio] if isinstance(bio, str) else bio))
+        texto = f'''<div class="bv-row__text">
+          <p class="jz-kicker">{e(kick)}</p>
+          <h2 class="jz-title">{e(nome)}</h2>{bio}
+        </div>'''
+        foto = ph('bv-row__media bv-row__photo', 'Foto' if len(autores) == 1 else f'Foto de {e(nome)}')
+        x, y = (foto, texto) if i % 2 else (texto, foto)
+        cards.append(f'''      <div class="bv-row bv-author-card{' bv-row--rev' if i % 2 else ''} reveal">
+        {x}
+        {y}
+      </div>''')
+    autores_html = '\n'.join(cards)
+    garantia = g('GARANTIA', GARANTIA)
+    garantia_html = f'''
+          <div class="bv-guarantee">
+            <span class="jz-guarantee__seal" aria-hidden="true">7<small>dias</small></span>
+            <div>
+              <h3>7 dias pra decidir</h3>
+              <p>{e(garantia)}</p>
+            </div>
+          </div>''' if garantia else ''
+    if g('GRATIS', False):
+        de, valor, pay = '100% gratuito', 'Grátis', ''
+    else:
+        de = f'De <s>R$ {c["PRECO_DE"]}</s> por' if g('PRECO_DE') else 'Pagamento único'
+        valor = f'<span class="jz-offer__cur">R$</span>{c["PRECO"]}'
+        pay = '\n          <p class="jz-offer__pay">Pix · Boleto · Débito · Crédito</p>'
+    depo_html = f'''    <!-- SESSÃO 7 - DEPOIMENTOS (carrossel em loop; a lista é repetida pra emendar sem salto) -->
+    <section class="jz-section bv-depo">
+      <div class="container">{head_block('Depoimentos', e(g('DEPO_TITULO', 'O que os clientes disseram')))}</div>
+      <div class="container"><div class="bv-marquee" role="region" aria-label="Depoimentos">
+        <div class="bv-marquee__track">
+{depo}
+        </div>
+      </div></div>
+      <p class="container jz-center bv-mt">{cta()}</p>
+    </section>
+''' if c['DEPOIMENTOS'] else ''
     logo = g('LOGO_HTML') or '<div class="bv-ph bv-final__logo" role="img" aria-label="Logo do produto"><span>Logo do produto</span></div>'
 
     title = g('TITLE', 'Landing page | REMIND®')
@@ -157,46 +197,22 @@ def gerar(c):
       <div class="jz-offer reveal">
         <div class="jz-offer__list">
           <h2 class="jz-title" id="bv-offer-title">{e(c['OFERTA_TITULO'])}</h2>
-          <ul class="jz-list jz-list--offer bv-offer-list">{oferta}</ul>
-          <div class="bv-guarantee">
-            <span class="jz-guarantee__seal" aria-hidden="true">7<small>dias</small></span>
-            <div>
-              <h3>7 dias pra decidir</h3>
-              <p>{e(g('GARANTIA', GARANTIA))}</p>
-            </div>
-          </div>
+          <ul class="jz-list jz-list--offer bv-offer-list">{oferta}</ul>{garantia_html}
         </div>
         <div class="jz-offer__price">
           <p class="jz-offer__from">{de}</p>
-          <p class="jz-offer__value"><span class="jz-offer__cur">R$</span>{c['PRECO']}</p>
+          <p class="jz-offer__value">{valor}</p>
           <p class="jz-offer__terms">{e(c['PARCELAS'])}</p>
-          {cta('jz-btn--light jz-btn--block')}
-          <p class="jz-offer__pay">Pix · Boleto · Débito · Crédito</p>
+          {cta('jz-btn--light jz-btn--block')}{pay}
           <p class="bv-delivery">{e(g('ENTREGA', ENTREGA))}</p>
         </div>
       </div>
     </section>
 
-    <!-- SESSÃO 7 - DEPOIMENTOS (carrossel em loop; a lista é repetida pra emendar sem salto) -->
-    <section class="jz-section bv-depo">
-      <div class="container">{head_block('Depoimentos', e(g('DEPO_TITULO', 'O que os clientes disseram')))}</div>
-      <div class="container"><div class="bv-marquee" role="region" aria-label="Depoimentos">
-        <div class="bv-marquee__track">
-{depo}
-        </div>
-      </div></div>
-      <p class="container jz-center bv-mt">{cta()}</p>
-    </section>
-
+{depo_html}
     <!-- SESSÃO 8 - QUEM ESCREVE -->
     <section class="container bv-split bv-author-row">
-      <div class="bv-row bv-author-card reveal">
-        <div class="bv-row__text">
-          <p class="jz-kicker">{e(g('AUTOR_KICKER', 'Quem escreve'))}</p>
-          <h2 class="jz-title">{e(c['AUTOR'])}</h2>{bio}
-        </div>
-        {ph('bv-row__media bv-row__photo', 'Foto')}
-      </div>
+{autores_html}
     </section>
 
     <!-- SESSÃO 9 - FAQ -->
