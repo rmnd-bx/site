@@ -309,3 +309,17 @@
 .bv-hero__inner { margin-block: auto; }
 .bv-hero .bv-facts { padding-top: 48px; }
 @media (max-width: 820px) { .bv-hero .bv-facts { padding-top: 40px; } .bv-hero { padding-bottom: 32px; } }
+
+/* problema e método: texto sem o box cinza e mais espaço entre as duas seções */
+.bv-row__text { padding: 0; border: 0; border-radius: 0; background: none; }
+.bv-row { gap: 80px; align-items: center; }
+.bv-split { gap: 140px; }
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
+  .bv-row { gap: 48px; }
+  .bv-split { gap: 112px; }
+}
+@media (max-width: 820px) {
+  .bv-row { gap: 32px; }
+  .bv-split { gap: 88px; }
+  .bv-row__text { padding: 0; }
+}
