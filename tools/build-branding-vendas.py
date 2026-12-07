@@ -22,12 +22,6 @@ BOTAO = 'Quero o livro'
 
 PROVA = ['Livro da REMIND®', '4 capítulos', 'Exercícios no PDF e Miro', 'Checklist bônus']
 
-PILARES = [
-    ('marca', 'Marca', 'Registre o que a marca promete.'),
-    ('publico', 'Público', 'Entenda quem compra.'),
-    ('comunicacao', 'Comunicação', 'Decida como e por onde falar.'),
-]
-
 # pirâmide de Chet Holmes (do topo, mais estreito, para a base)
 PIRAMIDE = [('3%', 'Prontos pra comprar agora'), ('7%', 'Abertos à ideia'), ('30%', 'Não estão pensando nisso'),
             ('30%', 'Acham que não têm interesse'), ('30%', 'Sabem que não têm interesse')]
@@ -93,10 +87,6 @@ def logo(cls=''):
 
 def main():
     prova = ''.join(f'<li>{e(p)}</li>' for p in PROVA)
-    pilares = '\n'.join(f'''          <article class="bv-pillar reveal">
-            <img src="{IMG}pilar-{k}.webp" alt="" width="386" height="474" loading="lazy">
-            <div><p class="bv-pillar__n">0{i}</p><h3>{e(t)}</h3><p>{e(d)}</p></div>
-          </article>''' for i, (k, t, d) in enumerate(PILARES, 1))
     piramide = ''.join(f'<li style="--w:{40 + 15 * i}%"><b>{p}</b><span>{e(t)}</span></li>' for i, (p, t) in enumerate(PIRAMIDE))
     capitulos = '\n'.join(f'''          <li class="bv-chap reveal">
             <span class="bv-chap__n">{i:02d}</span>
@@ -185,12 +175,18 @@ def main():
       </div>
     </section>
 
-    <!-- 4b. PILARES e níveis de interesse -->
+    <!-- 4b. O PRODUTO: título, texto rápido e botão de compra, centralizados num bloco -->
+    <section class="container bv-product" aria-labelledby="bv-product-title">
+      <div class="bv-product__box reveal">
+        <h2 class="bv-product__title" id="bv-product-title">Uma narrativa pra cada momento do cliente.<br>Com a cara da sua marca.</h2>
+        <p class="bv-product__text">Branding &amp; Vendas é o livro digital interativo da REMIND®: 4 capítulos com exemplos de marcas conhecidas e exercícios em PDF e Miro pra aplicar no seu negócio.</p>
+        {cta()}
+      </div>
+    </section>
+
+    <!-- 4c. NÍVEIS DE INTERESSE -->
     <section class="jz-section bv-method">
       <div class="container">
-        <div class="bv-pillars">
-{pilares}
-        </div>
         <div class="bv-holmes">
           <div class="bv-holmes__text reveal">
             <p class="jz-kicker">Níveis de interesse</p>
