@@ -13,22 +13,22 @@ e = lambda s: html.escape(s, quote=True)
 PRODUTOS = [
     ('jornada', 'Jornada do Cliente: do Zero à Venda', 'Ferramenta',
      'O passo a passo pra criar a estratégia de comunicação da sua empresa e potencializar seus resultados.',
-     '../jornada_empreendedor/'),  # página de vendas própria (tools/build-jornada.py)
+     '../lp-mapa/'),  # LP no template (tools/build-lp-mapa.py)
     ('hub', 'HUB de Gestão', 'Ferramenta',
-     'Uma ferramenta que vai te ajudar a organizar toda a sua vida (e de quebra, a vida do cliente também).',
+     'Uma ferramenta que vai te ajudar a organizar toda a sua vida.',
      'https://www.rmnd.com.br/HUBGESTAO'),
     ('branding-vendas', 'Branding & Vendas', 'Livro digital interativo',
      'Eleve o nível de suas vendas com uma estratégia de marca potente e realmente personalizada.',
-     '../livrobrandingevendas/'),  # página de vendas própria (tools/build-branding-vendas.py)
+     '../livrobrandingevendas/'),  # LP própria (tools/build-branding-vendas.py)
     ('guia-vendas', 'Guia Estratégia de Vendas', 'Guia gratuito',
      'Aumente a eficácia da sua estratégia de vendas com um funil personalizado que encanta e converte clientes 🔥',
-     'https://rmnd.com.br/guia_geral'),
+     '../lp-guia/'),  # LP no template (tools/build-lp-guia.py)
 ]
 
 
 def card(p):
     img, nome, cat, texto, url = p
-    alvo = '' if url.startswith('../') else ' target="_blank" rel="noopener"'   # página do site abre na mesma aba
+    alvo = ' target="_blank" rel="noopener"'   # todas as LPs de produto abrem em nova aba
     return f'''        <article class="prod reveal">
           <a class="prod__media" href="{e(url)}"{alvo} tabindex="-1" aria-hidden="true"><img src="../assets/img/produtos/{img}.webp" alt="" loading="lazy" width="500" height="700"></a>
           <h2 class="prod__title"><a href="{e(url)}"{alvo}><span class="visually-hidden">{e(nome)} ({e(cat.lower())}): </span>{e(texto)}</a></h2>
