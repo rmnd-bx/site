@@ -28,10 +28,10 @@ PIRAMIDE = [('3%', 'Prontos pra comprar agora'), ('7%', 'Abertos à ideia'), ('3
 
 # benefícios em números (faixa depois do bloco do produto)
 NUMEROS = [
-    ('4', 'Capítulos do conceito ao exercício, cada um com o exemplo de uma marca conhecida.'),
-    ('3', 'Pilares pra organizar a narrativa antes de escrever: marca, público e comunicação.'),
-    ('5', 'Níveis de interesse pra saber o que dizer a quem ainda não te conhece, a quem compara e a quem já quer comprar.'),
-    ('1 ano', 'De acesso ao PDF, aos exercícios no Miro e ao checklist bônus na área de membros.'),
+    ('04', 'Capítulos do conceito ao exercício, cada um com o exemplo de uma marca conhecida.'),
+    ('03', 'Pilares pra organizar a narrativa antes de escrever: marca, público e comunicação.'),
+    ('05', 'Níveis de interesse pra saber o que dizer a quem ainda não te conhece, a quem compara e a quem já quer comprar.'),
+    ('01', 'Ano de acesso ao PDF, aos exercícios no Miro e ao checklist bônus na área de membros.'),
 ]
 
 CAPITULOS = [
@@ -41,11 +41,12 @@ CAPITULOS = [
     ('O que é identidade verbal e como aplicá-la na prática?', 'Tom de voz, vocabulário, estilo e leitura de concorrentes, com o exemplo da Havaianas.'),
 ]
 
-# (imagem, largura, altura, legenda) — trocar por páginas reais do livro quando houver
+# (imagem, largura, altura, texto alternativo) — trocar por páginas reais do livro quando houver
 TRECHOS = [
-    ('sumario', 800, 800, 'Sumário e abertura de capítulo'),
     ('livro', 1500, 1500, 'Capa e páginas de conteúdo e exercício'),
+    ('sumario', 800, 800, 'Sumário e abertura de capítulo'),
     ('area-membros', 800, 800, 'Área de membros: livro, exercícios no Miro e checklist'),
+    ('banner', 1600, 750, 'Livro Branding & Vendas aberto'),
 ]
 
 DEPOIMENTOS = [
@@ -95,16 +96,15 @@ def logo(cls=''):
 
 def main():
     prova = ''.join(f'<li>{e(p)}</li>' for p in PROVA)
-    piramide = ''.join(f'<li style="--w:{40 + 15 * i}%"><b>{p}</b><span>{e(t)}</span></li>' for i, (p, t) in enumerate(PIRAMIDE))
     numeros = '\n'.join(f'''        <li class="reveal"><b>{e(n)}</b><span>{e(t)}</span></li>''' for n, t in NUMEROS)
-    capitulos = '\n'.join(f'''          <li class="bv-chap reveal">
-            <span class="bv-chap__n">{i:02d}</span>
-            <h3 class="bv-chap__t">{e(t)}</h3>
-            <p class="bv-chap__d">{e(d)}</p>
-          </li>''' for i, (t, d) in enumerate(CAPITULOS, 1))
+    # cards no formato do "O que está incluso?" da Jornada (imagem em cima, título e texto)
+    capitulos = '\n'.join(f'''        <article class="jz-inc bv-inc reveal">
+          <div class="bv-ph bv-inc__ph" role="img" aria-label="Imagem do capítulo {i}"><span>Imagem</span></div>
+          <div><p class="bv-inc__n">Capítulo {i:02d}</p><h3>{e(t)}</h3><p>{e(d)}</p></div>
+        </article>''' for i, (t, d) in enumerate(CAPITULOS, 1))
     trechos = '\n'.join(f'''          <figure class="bv-peek__item reveal">
             <img src="{IMG}{f}.webp" alt="{e(c)}" width="{w}" height="{h}" loading="lazy">
-            <figcaption>{e(c)}</figcaption>
+            <button class="bv-peek__zoom" type="button" data-zoom="{IMG}{f}.webp" data-alt="{e(c)}" aria-label="Ver imagem maior: {e(c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Ver maior</button>
           </figure>''' for f, w, h, c in TRECHOS)
     depo = '\n'.join(f'''          <figure class="jz-quote reveal">
             <blockquote><p>{e(q)}</p></blockquote>
@@ -165,7 +165,7 @@ def main():
       <div class="container"><ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul></div>
     </section>
 
-    <!-- 3. PROBLEMA (texto à esquerda, imagem à direita) e 4. MÉTODO (imagem à esquerda, texto à direita) -->
+    <!-- 3. PROBLEMA (texto | imagem), 4. MÉTODO (imagem | texto) e NÍVEIS DE INTERESSE (texto | imagem) -->
     <section class="container bv-split">
       <div class="bv-row reveal">
         <div class="bv-row__text">
@@ -182,6 +182,13 @@ def main():
           <p class="jz-p">O livro organiza a narrativa em três pilares: marca, público e comunicação. Você registra o que a marca promete, entende quem compra e decide como e por onde falar.</p>
         </div>
       </div>
+      <div class="bv-row reveal">
+        <div class="bv-row__text">
+          <h2 class="jz-title">Só 3% das pessoas estão prontas pra comprar agora</h2>
+          <p class="jz-p">Pra comunicação, o livro usa os cinco níveis de interesse descritos por Chet Holmes. Nesse modelo de abordagem, só 3% das pessoas estão prontas pra comprar agora. As demais pedem outras conversas, que você planeja no topo, no meio e no fundo do funil.</p>
+        </div>
+        <div class="bv-ph bv-row__media" role="img" aria-label="Imagem da seção"><span>Imagem<br><small>pirâmide dos níveis de interesse</small></span></div>
+      </div>
     </section>
 
     <!-- 4b. O PRODUTO: título, texto rápido e botão de compra, centralizados num bloco -->
@@ -194,43 +201,59 @@ def main():
     </section>
 
     <!-- 4b2. BENEFÍCIOS EM NÚMEROS -->
-    <section class="container bv-stats" aria-label="Benefícios">
+    <section class="container bv-stats" aria-labelledby="bv-stats-title">
+      {head_block('Em números', 'O livro por dentro').replace('<h2 class="jz-title">', '<h2 class="jz-title" id="bv-stats-title">')}
       <ul>
 {numeros}
       </ul>
     </section>
 
-    <!-- 4c. NÍVEIS DE INTERESSE -->
-    <section class="jz-section bv-method">
-      <div class="container">
-        <div class="bv-holmes">
-          <div class="bv-holmes__text reveal">
-            <p class="jz-kicker">Níveis de interesse</p>
-            <h3 class="bv-holmes__title">Só <em>3%</em> das pessoas estão prontas pra comprar agora</h3>
-            <p class="jz-p">Pra comunicação, o livro usa os cinco níveis de interesse descritos por Chet Holmes. Nesse modelo de abordagem, só 3% das pessoas estão prontas pra comprar agora. As demais pedem outras conversas, que você planeja no topo, no meio e no fundo do funil.</p>
-          </div>
-          <ol class="bv-pyramid reveal" aria-label="Os cinco níveis de interesse de Chet Holmes">{piramide}</ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. O QUE VOCÊ RECEBE -->
+    <!-- 5. O QUE VOCÊ RECEBE (formato do "O que está incluso?" da Jornada) -->
     <section class="jz-section container" id="capitulos">
       {head_block('O que você recebe', 'Do conceito ao exercício, em 4 capítulos')}
-      <div class="bv-chaps__head" aria-hidden="true"><span>Capítulo</span><span>O que você leva</span></div>
-      <ol class="bv-chaps">
+      <div class="jz-incs">
 {capitulos}
-      </ol>
+      </div>
       <p class="bv-note">Os exemplos são análises de campanhas e marcas conhecidas, usadas pra ensinar.</p>
       <div class="bv-bonus reveal">
         <span class="bv-bonus__tag">Bônus</span>
         <p><b>Checklist de planejamento de narrativa.</b> Cinco etapas pra revisar cliente, marca e comunicação, funil, identidade verbal e resultados.</p>
       </div>
+    </section>
 
-      <div class="bv-peek">
-        <p class="jz-kicker">Espie um trecho</p>
-        <div class="bv-peek__grid">
+    <!-- 5b. IMAGENS DO PRODUTO (abrem maiores num popup) -->
+    <section class="container bv-peek" aria-label="Imagens do livro">
+      <div class="bv-peek__grid">
 {trechos}
+      </div>
+    </section>
+    <dialog class="bv-lightbox" aria-label="Imagem ampliada">
+      <button class="bv-lightbox__close" type="button" aria-label="Fechar">×</button>
+      <img src="" alt="">
+    </dialog>
+
+    <!-- 8. OFERTA + 9. GARANTIA -->
+    <section class="jz-section container jz-offer-wrap" id="oferta" aria-labelledby="bv-offer-title">
+      <div class="jz-offer reveal">
+        <div class="jz-offer__list">
+          <p class="jz-kicker">Oferta</p>
+          <h2 class="jz-title" id="bv-offer-title">Tudo o que vem com o Branding &amp; Vendas</h2>
+          <ul class="jz-list jz-list--offer bv-offer-list">{oferta}</ul>
+          <div class="bv-guarantee">
+            <span class="jz-guarantee__seal" aria-hidden="true">7<small>dias</small></span>
+            <div>
+              <h3>7 dias pra decidir</h3>
+              <p>Abra o material e faça os primeiros exercícios. Se não servir pra você, peça o reembolso em até 7 dias pelo <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:contato@rmnd.com.br">contato@rmnd.com.br</a>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="jz-offer__price">
+          <p class="jz-offer__from">Pagamento único</p>
+          <p class="jz-offer__value"><span class="jz-offer__cur">R$</span>{PRECO}</p>
+          <p class="jz-offer__terms">ou {PARCELAS} sem juros no cartão</p>
+          {cta('jz-btn--light jz-btn--block')}
+          <p class="jz-offer__pay">Pix · Boleto · Débito · Crédito</p>
+          <p class="bv-delivery">O acesso chega por e-mail, com o link da área de membros, depois da confirmação do pagamento.</p>
         </div>
       </div>
     </section>
@@ -260,32 +283,6 @@ def main():
           <p class="bv-author__bio">Mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®. Ao longo da carreira, contribuiu pra construção de produtos e experiências em empresas como RD Station, Microsoft e Magalu.</p>
         </figcaption>
       </figure>
-    </section>
-
-    <!-- 8. OFERTA + 9. GARANTIA -->
-    <section class="jz-section container jz-offer-wrap" id="oferta" aria-labelledby="bv-offer-title">
-      <div class="jz-offer reveal">
-        <div class="jz-offer__list">
-          <p class="jz-kicker">Oferta</p>
-          <h2 class="jz-title" id="bv-offer-title">Tudo o que vem com o Branding &amp; Vendas</h2>
-          <ul class="jz-list jz-list--offer bv-offer-list">{oferta}</ul>
-          <div class="bv-guarantee">
-            <span class="jz-guarantee__seal" aria-hidden="true">7<small>dias</small></span>
-            <div>
-              <h3>7 dias pra decidir</h3>
-              <p>Abra o material e faça os primeiros exercícios. Se não servir pra você, peça o reembolso em até 7 dias pelo <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:contato@rmnd.com.br">contato@rmnd.com.br</a>.</p>
-            </div>
-          </div>
-        </div>
-        <div class="jz-offer__price">
-          <p class="jz-offer__from">Pagamento único</p>
-          <p class="jz-offer__value"><span class="jz-offer__cur">R$</span>{PRECO}</p>
-          <p class="jz-offer__terms">ou {PARCELAS} sem juros no cartão</p>
-          {cta('jz-btn--light jz-btn--block')}
-          <p class="jz-offer__pay">Pix · Boleto · Débito · Crédito</p>
-          <p class="bv-delivery">O acesso chega por e-mail, com o link da área de membros, depois da confirmação do pagamento.</p>
-        </div>
-      </div>
     </section>
 
     <!-- 10. PERGUNTAS FREQUENTES -->
@@ -329,7 +326,8 @@ def main():
     h0 = out.index('      <button class="nav-toggle"'); h1 = out.index('      </nav>') + len('      </nav>')
     out = out[:h0] + f'      <a class="jz-btn jz-btn--sm bv-head-cta" href="{CHECKOUT}" target="_blank" rel="noopener" data-cta>{BOTAO}</a>' + out[h1:]
     out = out.replace('<script src="../assets/js/main.js" defer></script>',
-                      '<script src="../assets/js/main.js" defer></script>\n  <script src="../assets/js/jornada.js" defer></script>')
+                      '<script src="../assets/js/main.js" defer></script>\n  <script src="../assets/js/jornada.js" defer></script>'
+                      '\n  <script src="../assets/js/branding-vendas.js" defer></script>')
     dest = ROOT / 'livrobrandingevendas/index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')

@@ -375,3 +375,56 @@
   .bv-stats span { font-size: 14px; }
   .bv-stats + .bv-method { padding-top: 88px; }
 }
+
+/* --- números: título, cards com borda e mais respiro --- */
+.bv-stats { padding-block: 180px; }
+.bv-stats .jz-head { margin-bottom: 56px; }
+.bv-stats ul { gap: 24px; }
+.bv-stats li { padding: 40px 32px; border: 1px solid #333; border-radius: 24px; }
+.bv-stats span { max-width: none; }
+.bv-stats + .jz-section { padding-top: 0; }
+
+/* --- O que você recebe: cards como o "O que está incluso?" da Jornada --- */
+.bv-inc .bv-inc__ph { aspect-ratio: 1; min-height: 0; border-radius: 0; border-width: 0 0 1.5px; }
+.bv-inc div.bv-ph { padding: 0; }
+.bv-inc__n { margin: 0 0 10px !important; font-size: 12px !important; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2) !important; }
+#capitulos .bv-note { margin-top: 32px; }
+
+/* --- imagens do produto: 4, sem título e sem legenda, com botão "Ver maior" --- */
+.bv-peek { margin-top: 0; padding-block: 0 140px; }
+.bv-peek__grid { grid-template-columns: repeat(4, 1fr); }
+.bv-peek__item { position: relative; }
+.bv-peek__zoom {
+  position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px 9px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+  background: rgba(16,16,16,.72); backdrop-filter: blur(6px); color: #fff; font: 12px/1 var(--f-reg);
+  letter-spacing: .04em; cursor: pointer; transition: background .2s, border-color .2s;
+}
+.bv-peek__zoom:hover, .bv-peek__zoom:focus-visible { background: #8a14ec; border-color: #8a14ec; }
+.bv-peek__zoom svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bv-lightbox { max-width: min(1200px, 92vw); max-height: 92vh; padding: 0; border: 0; border-radius: 20px; background: #111; overflow: visible; }
+.bv-lightbox::backdrop { background: rgba(0,0,0,.85); }
+.bv-lightbox img { display: block; max-width: min(1200px, 92vw); max-height: 92vh; width: auto; height: auto; border-radius: 20px; }
+.bv-lightbox__close {
+  position: absolute; top: -18px; right: -18px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: #fff; color: #111; font-size: 26px; line-height: 1; cursor: pointer;
+}
+
+/* --- oferta sem sombra nesta página --- */
+.bv .jz-offer { box-shadow: none; }
+
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
+  .bv-peek__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 820px) {
+  .bv-stats { padding-block: 112px; }
+  .bv-stats .jz-head { margin-bottom: 32px; }
+  .bv-stats ul { gap: 12px; }
+  .bv-stats li { padding: 24px 18px; border-radius: 18px; }
+  .bv-peek { padding-bottom: 88px; }
+  .bv-peek__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bv-peek__zoom { right: 8px; bottom: 8px; padding: 8px 10px 7px; font-size: 11px; }
+  .bv-lightbox__close { top: 8px; right: 8px; }
+}
+#capitulos { padding-bottom: 64px; }
+@media (max-width: 820px) { #capitulos { padding-bottom: 40px; } }
