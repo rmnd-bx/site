@@ -87,40 +87,11 @@ AUTOR = 'REMIND® | The BX Agency'
 AUTOR_BIO = ['A REMIND® constrói marcas, produtos e experiências que resolvem problemas reais. São mais de 10 anos e 50+ marcas construídas.',
              'O mapa reúne o método que o time usa na imersão estratégica, no onboarding de novos clientes e na construção de jornadas de vendas.']
 
-# SESSÃO 9 - FAQ
-FAQ = [
-    ('O que é o Mapa – Jornada do Cliente?',
-     'É uma ferramenta que transforma confusão em clareza e ideias em vendas. Com matrizes práticas, um eBook educativo e tutoriais em vídeo, o Mapa guia você na criação de funis de vendas estratégicos e personalizados.'),
-    ('Para quem o Mapa é indicado?', [
-        'Ele foi desenhado para quem entende que vendas não acontecem por acaso:',
-        ['<b>Empreendedores digitais:</b> que buscam funis eficientes para escalar vendas online.',
-         '<b>Profissionais de marketing e comunicação:</b> que precisam de estratégias personalizadas e eficazes para encantar clientes.',
-         '<b>Pequenas e médias agências:</b> que querem estruturar funis claros e organizados para multiplicar os resultados dos seus projetos.']]),
-    ('Preciso ter experiência em vendas ou marketing para usar o Mapa?',
-     'Não. O Mapa explica tudo de forma prática e passo a passo, para que qualquer pessoa ou equipe consiga aplicar.'),
-    ('O que diferencia o Mapa de outros métodos?', [
-        'O método vai do estratégico ao operacional e soma duas frentes:',
-        ['<b>Inteligência humana:</b> começa com um processo estratégico baseado em insights do dono do negócio, sócios e colaboradores que conhecem o cliente de perto.',
-         '<b>Apoio de inteligência artificial:</b> depois, você pode usar ferramentas como o ChatGPT para transformar tudo o que foi mapeado em campanhas alinhadas ao público certo.'],
-        'É uma metodologia testada e validada em diferentes mercados, que equilibra visão estratégica com execução prática.']),
-    ('O que está incluído no Mapa?', [
-        'Ao adquirir o Mapa, você leva:',
-        ['9 frameworks exclusivos para planejar cada etapa do funil de vendas (em PDF e na versão digital, que pode ser aplicada diretamente no Miro).',
-         'Um eBook educativo que transforma teoria em prática.',
-         'Tutoriais em vídeo mostrando como aplicar cada estratégia.',
-         'Bônus especial: um template no Notion para organizar e gerir tudo.',
-         '3PAC™: chatbot criativo treinado pelo time REMIND® para ser seu copiloto estratégico.',
-         'Banco de prompts: mais de 30 prompts para trabalhar em conjunto com diferentes IAs.',
-         '1 ano de acesso à área de membros.']]),
-    ('Preciso de ferramentas pagas para usar o Mapa?',
-     'Não. O Mapa funciona de forma independente e pode ser complementado por ferramentas gratuitas, como ChatGPT, Miro e Notion. As versões premium são opcionais.'),
-    ('Como posso ter certeza de que o Mapa é para mim?',
-     'Se você quer parar de improvisar e planejar campanhas, organizar o funil e criar conteúdos com método, o Mapa é para você.'),
-    ('Qual o investimento no Mapa? Ele tem garantia?',
-     f'O Mapa sai de R$ {PRECO_DE} por R$ {PRECO}, em até 12x no cartão ou com 5% de desconto à vista no Pix, e tem garantia de 7 dias. Se ele não atender às suas expectativas, devolvemos seu dinheiro.'),
-    ('Posso reutilizar o Mapa em mais de um projeto ou cliente?',
-     'Pode. Você aplica o método em diferentes negócios, projetos e clientes, ajustando às necessidades de cada um. Aqui na REMIND®, usamos o Mapa na imersão estratégica, no onboarding de novos clientes, na construção de jornadas de vendas e na criação de campanhas.'),
-]
+# SESSÃO 9 - FAQ: texto exato da LP atual, lido de tools/build-jornada.py (uma fonte só)
+import importlib.util, pathlib
+_spec = importlib.util.spec_from_file_location('jornada', pathlib.Path(__file__).with_name('build-jornada.py'))
+_jornada = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_jornada)
+FAQ = _jornada.FAQ
 
 # SESSÃO 10 - SOBRE (fechamento) — selo do mapa em HTML (classes jz-logo, de jornada.css)
 LOGO_HTML = '''<div class="jz-logo" role="img" aria-label="Jornada do Cliente: do Zero à Venda">
