@@ -162,10 +162,9 @@ def main():
           <span>Imagem<br><small>capa + página de conteúdo + página de exercício</small></span>
         </div>
       </div>
+      <!-- 2. PROVA RÁPIDA (no pé do hero, sobre o fundo cinza) -->
+      <div class="container"><ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul></div>
     </section>
-
-    <!-- 2. PROVA RÁPIDA (embaixo do hero) -->
-    <div class="container"><ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul></div>
 
     <!-- 3. PROBLEMA (texto à esquerda, imagem à direita) e 4. MÉTODO (imagem à esquerda, texto à direita) -->
     <section class="container bv-split">
