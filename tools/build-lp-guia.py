@@ -103,7 +103,7 @@ FAQ = [
     ('O download é gratuito?', 'Sim, o download do guia é 100% gratuito.'),
     ('Como receberei o material?', 'Após preencher o formulário, você receberá um link de acesso diretamente no seu e-mail.'),
     ('Posso aplicar as dicas rapidamente?',
-     'Sim! O infográfico foi feito para ser prático e direto ao ponto. Você pode começar a aplicá-lo assim que fizer o download.'),
+     'Sim! O guia foi feito para ser prático e direto ao ponto. Você pode começar a aplicá-lo assim que fizer o download.'),
 ]
 
 # SESSÃO 10 - SOBRE (fechamento)
