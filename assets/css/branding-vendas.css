@@ -483,3 +483,37 @@
   .bv-quote p { font-size: 16px; }
   .bv-row__photo { height: auto; aspect-ratio: 4 / 3; border-radius: 16px; }
 }
+
+/* --- títulos padronizados em 40px (menos o do hero) --- */
+.bv .jz-title, .bv .bv-row__text .jz-title, .bv .jz-offer .jz-title, .bv .bv-product__title, .bv .jz-final__title { font-size: 40px; line-height: 1.08; }
+@media (max-width: 820px) {
+  .bv .jz-title, .bv .bv-row__text .jz-title, .bv .jz-offer .jz-title, .bv .bv-product__title, .bv .jz-final__title { font-size: 28px; }
+}
+
+/* --- cards mais altos (números e depoimentos) --- */
+.bv-stats li, .bv-quote.jz-quote { min-height: 440px; }
+
+/* --- oferta mais alta --- */
+.bv .jz-offer { padding-block: 120px; }
+
+/* --- depoimentos na largura da página --- */
+.bv-depo { --q-w: calc((min(1320px, 100vw - 2 * var(--gutter)) - 72px) / 4); }
+.bv-marquee { -webkit-mask-image: none; mask-image: none; }
+.bv-marquee__track { padding-left: 0; }
+.bv-marquee__track > figure:last-child { margin-right: 24px; }
+
+/* --- quem escreve: dentro de um retângulo como os cards de "O que você recebe" --- */
+.bv-author-row .bv-row.bv-author-card { padding: 64px; border: 1px solid #333; border-radius: 32px; background: #121212; }
+.bv-author-card .jz-kicker { margin-bottom: 16px; text-align: left; }
+
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
+  .bv .jz-offer { padding-block: 88px; }
+}
+@media (max-width: 820px) {
+  .bv-stats li, .bv-quote.jz-quote { min-height: 300px; }
+  .bv .jz-offer { padding-block: 56px 20px; }
+  .bv-marquee__track > figure:last-child { margin-right: 12px; }
+  .bv-author-row .bv-row.bv-author-card { padding: 24px 20px; border-radius: 24px; }
+}
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) { .bv-depo { --q-w: 320px; } }
+@media (max-width: 820px) { .bv-depo { --q-w: 260px; } }

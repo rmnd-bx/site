@@ -258,20 +258,21 @@ def main():
     <!-- 6. DEPOIMENTOS -->
     <section class="jz-section bv-depo">
       <div class="container">{head_block('Depoimentos', 'O que os leitores disseram')}</div>
-      <div class="bv-marquee" role="region" aria-label="Depoimentos dos leitores">
+      <div class="container"><div class="bv-marquee" role="region" aria-label="Depoimentos dos leitores">
         <div class="bv-marquee__track">
 {depo}
         </div>
-      </div>
+      </div></div>
       <p class="container jz-center bv-mt">{cta()}</p>
     </section>
 
     <!-- 7. QUEM ESCREVE (mesmo formato da seção 2: texto à esquerda, foto à direita) -->
     <section class="container bv-split bv-author-row">
-      <div class="bv-row reveal">
+      <div class="bv-row bv-author-card reveal">
         <div class="bv-row__text">
-          <h2 class="jz-title">Quem escreve</h2>
-          <p class="jz-p"><b>Victória Monteiro</b> é mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®.</p>
+          <p class="jz-kicker">Quem escreve</p>
+          <h2 class="jz-title">Victória Monteiro</h2>
+          <p class="jz-p">Mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®.</p>
           <p class="jz-p">Ao longo da carreira, contribuiu pra construção de produtos e experiências em empresas como RD Station, Microsoft e Magalu.</p>
         </div>
         <img class="bv-row__media bv-row__photo" src="../assets/img/autores/victoria-monteiro.webp" alt="Victória Monteiro" width="400" height="340" loading="lazy">
