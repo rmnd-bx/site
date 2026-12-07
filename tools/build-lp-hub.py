@@ -108,7 +108,7 @@ FAQ = [
      'Ao template, sim. Afinal: você copia e cola ele direto em sua conta do Notion. Aos conteúdos disponibilizados em '
      'nossa área de membros e atualizações do template, você terá acesso por 1 ano a partir da compra.'),
     ('Quanto custa?',
-     'R$ 137. O pagamento é único e te dá acesso por um ano. A partir desse 1 ano, você poderá renová-lo se quiser '
+     'R$ 97, em até 3x sem juros. O pagamento é único e te dá acesso por um ano. A partir desse 1 ano, você poderá renová-lo se quiser '
      '(com um desconto exclusivo para clientes, é claro).'),
     ('A plataforma é paga?',
      'O Notion é uma plataforma que funciona muito bem na versão gratuita. Todas as funcionalidades disponibilizadas no '
