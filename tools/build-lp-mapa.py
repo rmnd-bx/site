@@ -78,7 +78,7 @@ DEPOIMENTOS = [(t, 'Cliente do Mapa') for t in [
     'Ótimo. Parabéns. Vender algo relevante onde todos ganham. Além do produto ser isso, ele ensina a fazer isso.',
     'Ainda estamos em processo de absorção, mas já de antemão: é MUITO bom o material. Parabéns para a equipe!',
     'Bom, eu gosto muito da proposta de vocês. Gosto dos conteúdos práticos e objetivos. Mas essa atualização superou expectativas. 3PAC e banco de prompts elevaram o mapa pra outro nível.',
-    'Tirem as crianças da sala: puta que pariu, que material rico esse!',
+    'Tirem as crianças da sala: p#@% que p@&!#, que material rico esse!',
 ]]
 
 # SESSÃO 8 - QUEM CRIOU
