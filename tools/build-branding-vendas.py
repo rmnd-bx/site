@@ -148,9 +148,9 @@ def main():
 '''
 
     main_html = f'''  <main class="jz bv">
-    <!-- 1. PRIMEIRA DOBRA: retângulo arredondado com texto + imagem; prova rápida embaixo, fora dele -->
-    <section class="bv-hero container" aria-labelledby="bv-h1">
-      <div class="bv-hero__card">
+    <!-- 1. PRIMEIRA DOBRA: fundo cinza em degradê ocupando a tela inteira; texto + espaço da imagem -->
+    <section class="bv-hero" aria-labelledby="bv-h1">
+      <div class="container bv-hero__inner">
         <div class="bv-hero__text">
           <p class="jz-badge">Livro digital interativo · Branding &amp; Vendas</p>
           <h1 id="bv-h1" class="bv-hero__title">O que sua marca diz pra quem <em>ainda não quer comprar?</em></h1>
@@ -158,29 +158,37 @@ def main():
           <div class="bv-hero__actions" id="jz-hero-cta">{cta()}</div>
         </div>
         <!-- marcação provisória: trocar pela imagem da capa + duas páginas abertas (conteúdo e exercício) -->
-        <div class="bv-hero__media bv-hero__ph" role="img" aria-label="Capa do livro Branding &amp; Vendas e páginas abertas de conteúdo e exercício">
+        <div class="bv-ph" role="img" aria-label="Capa do livro Branding &amp; Vendas e páginas abertas de conteúdo e exercício">
           <span>Imagem<br><small>capa + página de conteúdo + página de exercício</small></span>
         </div>
       </div>
-      <!-- 2. PROVA RÁPIDA -->
-      <ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul>
     </section>
 
-    <!-- 3. PROBLEMA -->
-    <section class="jz-section container bv-problem">
-      <div class="bv-problem__text reveal">
-        <h2 class="jz-title">Quando todo mundo recebe a mesma mensagem</h2>
-        <p class="jz-p">A semana pede post novo e um argumento pro comercial.<br><b>Na pressa, quase tudo vira oferta de produto.</b></p>
-        <p class="jz-p">Quem acabou de te conhecer recebe o mesmo convite de quem já está comparando preço. Uma pessoa ainda não sabe por que deveria prestar atenção; a outra queria entender por que escolher você. E fica difícil saber o que ajustar.</p>
+    <!-- 2. PROVA RÁPIDA (embaixo do hero) -->
+    <div class="container"><ul class="bv-facts" aria-label="Resumo do livro">{prova}</ul></div>
+
+    <!-- 3. PROBLEMA (texto à esquerda, imagem à direita) e 4. MÉTODO (imagem à esquerda, texto à direita) -->
+    <section class="container bv-split">
+      <div class="bv-row reveal">
+        <div class="bv-row__text">
+          <h2 class="jz-title">Quando todo mundo recebe a mesma mensagem</h2>
+          <p class="jz-p">A semana pede post novo e um argumento pro comercial.<br><b>Na pressa, quase tudo vira oferta de produto.</b></p>
+          <p class="jz-p">Quem acabou de te conhecer recebe o mesmo convite de quem já está comparando preço. Uma pessoa ainda não sabe por que deveria prestar atenção; a outra queria entender por que escolher você. E fica difícil saber o que ajustar.</p>
+        </div>
+        <div class="bv-ph bv-row__media" role="img" aria-label="Imagem da seção"><span>Imagem</span></div>
       </div>
-      <svg class="bv-arrow" viewBox="0 0 24 120" aria-hidden="true"><path d="M12 0v118M4 110l8 9 8-9"/></svg>
+      <div class="bv-row bv-row--rev reveal">
+        <div class="bv-ph bv-row__media" role="img" aria-label="Imagem da seção"><span>Imagem</span></div>
+        <div class="bv-row__text">
+          <h2 class="jz-title">Antes de escrever, olhe pra marca, pro público e pro momento</h2>
+          <p class="jz-p">O livro organiza a narrativa em três pilares: marca, público e comunicação. Você registra o que a marca promete, entende quem compra e decide como e por onde falar.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. MÉTODO -->
+    <!-- 4b. PILARES e níveis de interesse -->
     <section class="jz-section bv-method">
       <div class="container">
-        {head_block('', 'Antes de escrever, olhe pra marca, pro público e pro momento', 'bv-method__head')}
-        <p class="jz-p bv-center-p reveal">O livro organiza a narrativa em três pilares: marca, público e comunicação. Você registra o que a marca promete, entende quem compra e decide como e por onde falar.</p>
         <div class="bv-pillars">
 {pilares}
         </div>
