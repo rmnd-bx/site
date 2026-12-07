@@ -251,3 +251,4 @@
 /* espaço em cima igual ao da seta embaixo, para o texto ficar no meio exato da tela */
 .bv .bv-problem { padding-top: 176px; }
 @media (max-width: 820px) { .bv .bv-problem { padding-top: 152px; } }
+.bv-problem .jz-p b { font-family: var(--f-bold); font-weight: normal; color: #fff; }
