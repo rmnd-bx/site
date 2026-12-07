@@ -323,3 +323,14 @@
   .bv-split { gap: 88px; }
   .bv-row__text { padding: 0; }
 }
+
+/* problema e método: cada um com a altura da tela e o conteúdo no centro */
+.bv-split { gap: 0; padding-block: 0; }
+.bv-row { min-height: 100vh; min-height: 100svh; align-content: center; padding-block: 64px; }
+.bv-split + .bv-method { padding-top: 64px; }
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) { .bv-split { gap: 0; } }
+@media (max-width: 820px) {
+  .bv-split { gap: 0; padding-top: 0; }
+  .bv-row { padding-block: 56px; }
+  .bv-split + .bv-method { padding-top: 56px; }
+}
