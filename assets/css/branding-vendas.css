@@ -563,3 +563,5 @@
   .bv-author-card .bv-row__text { padding: 24px 20px; border-radius: 24px; }
   .bv-author-card .bv-row__photo { min-height: 0; border-radius: 24px; }
 }
+.bv-author-card .bv-ph.bv-row__photo { filter: none; }
+.bv-author-card .bv-ph.bv-row__photo { display: grid; place-items: center; }

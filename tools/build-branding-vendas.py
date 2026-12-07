@@ -275,7 +275,7 @@ def main():
           <p class="jz-p">Mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®.</p>
           <p class="jz-p">Ao longo da carreira, contribuiu pra construção de produtos e experiências em empresas como RD Station, Microsoft e Magalu.</p>
         </div>
-        <img class="bv-row__media bv-row__photo" src="../assets/img/autores/victoria-monteiro.webp" alt="Victória Monteiro" width="400" height="340" loading="lazy">
+        <div class="bv-ph bv-row__media bv-row__photo" role="img" aria-label="Foto de Victória Monteiro"><span>Imagem</span></div>
       </div>
     </section>
 
