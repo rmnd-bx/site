@@ -14,9 +14,6 @@ PRODUTOS = [
     ('jornada', 'Jornada do Cliente: do Zero à Venda', 'Ferramenta',
      'O passo a passo pra criar a estratégia de comunicação da sua empresa e potencializar seus resultados.',
      '../lp-mapa/'),  # LP no template (tools/build-lp-mapa.py)
-    ('hub', 'HUB de Gestão', 'Ferramenta',
-     'Uma ferramenta que vai te ajudar a organizar toda a sua vida.',
-     'https://www.rmnd.com.br/HUBGESTAO'),
     ('branding-vendas', 'Branding & Vendas', 'Livro digital interativo',
      'Eleve o nível de suas vendas com uma estratégia de marca potente e realmente personalizada.',
      '../livrobrandingevendas/'),  # LP própria (tools/build-branding-vendas.py)
