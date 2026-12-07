@@ -353,3 +353,7 @@
   .bv-product .jz-btn { width: 100%; }
   .bv-product + .bv-method { padding-top: 88px; }
 }
+
+/* menos espaço entre problema e método: cada bloco com 70% da altura da tela, conteúdo ainda no centro */
+.bv-row { min-height: 70vh; min-height: 70svh; }
+@media (max-width: 820px) { .bv-row { padding-block: 40px; } }
