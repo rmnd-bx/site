@@ -357,3 +357,21 @@
 /* menos espaço entre problema e método: cada bloco com 70% da altura da tela, conteúdo ainda no centro */
 .bv-row { min-height: 70vh; min-height: 70svh; }
 @media (max-width: 820px) { .bv-row { padding-block: 40px; } }
+
+/* ---------- benefícios em números ---------- */
+.bv-stats { padding-top: 140px; }
+.bv-stats ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; margin: 0; padding: 0; list-style: none; }
+.bv-stats li { display: flex; flex-direction: column; gap: 20px; }
+.bv-stats b { font-family: var(--f-light); font-weight: 300; font-size: clamp(56px, 5.6vw, 88px); line-height: 1; letter-spacing: -.02em; color: #fff; }
+.bv-stats span { max-width: 280px; font-size: 16px; line-height: 1.55; color: var(--soft); }
+.bv-stats + .bv-method { padding-top: 140px; }
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
+  .bv-stats ul { grid-template-columns: 1fr 1fr; gap: 56px 40px; }
+}
+@media (max-width: 820px) {
+  .bv-stats { padding-top: 88px; }
+  .bv-stats ul { gap: 40px 20px; }
+  .bv-stats li { gap: 12px; }
+  .bv-stats span { font-size: 14px; }
+  .bv-stats + .bv-method { padding-top: 88px; }
+}

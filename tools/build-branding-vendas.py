@@ -26,6 +26,14 @@ PROVA = ['Livro da REMIND®', '4 capítulos', 'Exercícios no PDF e Miro', 'Chec
 PIRAMIDE = [('3%', 'Prontos pra comprar agora'), ('7%', 'Abertos à ideia'), ('30%', 'Não estão pensando nisso'),
             ('30%', 'Acham que não têm interesse'), ('30%', 'Sabem que não têm interesse')]
 
+# benefícios em números (faixa depois do bloco do produto)
+NUMEROS = [
+    ('4', 'Capítulos do conceito ao exercício, cada um com o exemplo de uma marca conhecida.'),
+    ('3', 'Pilares pra organizar a narrativa antes de escrever: marca, público e comunicação.'),
+    ('5', 'Níveis de interesse pra saber o que dizer a quem ainda não te conhece, a quem compara e a quem já quer comprar.'),
+    ('1 ano', 'De acesso ao PDF, aos exercícios no Miro e ao checklist bônus na área de membros.'),
+]
+
 CAPITULOS = [
     ('O que é uma boa história?', 'Como colocar o cliente no centro da narrativa, com o exemplo do Airbnb.'),
     ('Marca, público e comunicação: qual o impacto disso na minha narrativa?', 'Perguntas pra mapear promessa, público e canais, com o exemplo da Nike.'),
@@ -88,6 +96,7 @@ def logo(cls=''):
 def main():
     prova = ''.join(f'<li>{e(p)}</li>' for p in PROVA)
     piramide = ''.join(f'<li style="--w:{40 + 15 * i}%"><b>{p}</b><span>{e(t)}</span></li>' for i, (p, t) in enumerate(PIRAMIDE))
+    numeros = '\n'.join(f'''        <li class="reveal"><b>{e(n)}</b><span>{e(t)}</span></li>''' for n, t in NUMEROS)
     capitulos = '\n'.join(f'''          <li class="bv-chap reveal">
             <span class="bv-chap__n">{i:02d}</span>
             <h3 class="bv-chap__t">{e(t)}</h3>
@@ -182,6 +191,13 @@ def main():
         <p class="bv-product__text">Branding &amp; Vendas é o livro digital interativo da REMIND®: 4 capítulos com exemplos de marcas conhecidas e exercícios em PDF e Miro pra aplicar no seu negócio.</p>
         {cta()}
       </div>
+    </section>
+
+    <!-- 4b2. BENEFÍCIOS EM NÚMEROS -->
+    <section class="container bv-stats" aria-label="Benefícios">
+      <ul>
+{numeros}
+      </ul>
     </section>
 
     <!-- 4c. NÍVEIS DE INTERESSE -->
