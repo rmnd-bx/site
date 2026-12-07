@@ -52,7 +52,7 @@ def build():
     <!-- 1. TÍTULO + CANAIS -->
     <section class="ct-hero container" aria-labelledby="ct-title">
       <div class="ct-hero__left">
-        <h1 class="ct-title" id="ct-title">Manda<br>um alô.</h1>
+        <h1 class="ct-title" id="ct-title">Manda<br>um <em class="morph">alô.</em></h1>
         <div class="ct-dots" aria-hidden="true"></div>
       </div>
       <ul class="ct-list">
