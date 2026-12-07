@@ -7,7 +7,7 @@
 .bv .jz-btn--ghost { margin-top: 0; }
 
 /* ---------- largura geral menor ---------- */
-.bv .container { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
+.bv .container { max-width: calc(1320px + 2 * var(--gutter)); margin-inline: auto; }
 
 /* ---------- 1. primeira dobra ---------- */
 .bv-hero { padding-top: 24px; }
@@ -201,7 +201,7 @@
 @media (max-width: 820px) { .bv-pyramid li:first-child { min-width: 0; } }
 
 /* ---------- cabeçalho da landing page: sem menu, logo alinhado ao retângulo, botão de compra ---------- */
-.page-bv .site-header .container { max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; }
+.page-bv .site-header .container { max-width: calc(1320px + 2 * var(--gutter)); margin-inline: auto; }
 .bv-head-cta { --accent: #8a14ec; padding: 12px calc(20px - .08em) 9px 20px; font-size: 11px; }
 .bv-head-cta:hover { box-shadow: 0 10px 30px -10px rgba(138, 20, 236, .9); }
 
