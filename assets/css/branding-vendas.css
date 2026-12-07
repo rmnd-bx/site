@@ -583,3 +583,13 @@
   .bv .bv-row__text .jz-p, .bv .bv-hero__sub { margin-inline: auto; }
   .bv .bv-offer-list { gap: 4px; }
 }
+@media (max-width: 820px) {
+  /* quadro da oferta centralizado no mobile: lista de itens e garantia de 7 dias */
+  .bv .bv-offer-list { justify-items: center; }
+  .bv .bv-offer-list li { justify-content: center; text-align: center; }
+  .bv .bv-guarantee { align-items: center; text-align: center; }
+}
+@media (max-width: 820px) {
+  .bv .bv-offer-list li { display: block; }
+  .bv .bv-offer-list .jz-check { display: inline-block; vertical-align: -5px; margin: 0 8px 0 0; }
+}
