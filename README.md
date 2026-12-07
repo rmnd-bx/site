@@ -72,3 +72,8 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - Gerada por `python3 tools/build-contato.py` (estilos `.ct-*` no fim de `assets/css/style.css`).
 - Canais (local, WhatsApp, e-mail, redes).
 - O link "contato" do menu e do rodapé, em todo o site, aponta pra essa página.
+
+### LP do HUB de Gestão (`lp-hub/`)
+- Gerada por `python3 tools/build-lp-hub.py` no template de LP (`tools/lp_template.py`), com textos da página atual (rmnd.com.br/HUBGESTAO).
+- Sem depoimentos e sem garantia (a página atual não tem). Imagens ainda são marcações. Fica fora do Google (noindex).
+- Voltou pra página de Produtos (4 produtos: 4 colunas no desktop, 2 no tablet, 1 no celular).

@@ -662,7 +662,7 @@ ul { list-style: none; }
 .shop-hero__title { font-size: calc((100vw - 2 * var(--gutter)) / 5.36); margin-left: -.09em; }   /* “PRODUTOS” mede ~5,36x a fonte */
 .shop-hero__lead { margin: 0 0 28px; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-soft); }   /* rola junto com os cards, por cima do título */
 .prods {
-  display: grid; grid-template-columns: repeat(3, 1fr);   /* 3 produtos ocupando a largura toda */
+  display: grid; grid-template-columns: repeat(4, 1fr);   /* 4 produtos ocupando a largura toda */
   border-top: 1px solid var(--line); border-left: 1px solid var(--line);
   background: var(--bg);   /* o fundo preto começa na linha dos produtos e cobre o título */
 }
@@ -675,7 +675,7 @@ ul { list-style: none; }
 .prod__title a:hover { color: var(--fg); }
 .prod__more { margin-top: auto; padding-top: 24px; align-self: flex-start; }
 @media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
-  .prods { grid-template-columns: repeat(3, 1fr); }
+  .prods { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 820px) {
   .shop-hero__lead { margin: 0 0 20px; }
