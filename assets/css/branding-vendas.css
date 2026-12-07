@@ -428,3 +428,28 @@
 }
 #capitulos { padding-bottom: 64px; }
 @media (max-width: 820px) { #capitulos { padding-bottom: 40px; } }
+
+/* --- números: cards mais altos, número em cima e texto embaixo --- */
+.bv-stats li { min-height: 340px; justify-content: space-between; padding: 40px 32px 36px; }
+
+/* --- O que você recebe: 2 colunas, imagem quadrada à esquerda e texto à direita --- */
+.jz-incs.bv-incs { grid-template-columns: 1fr 1fr; gap: 32px; }
+.bv-inc { display: grid; grid-template-columns: 277px 1fr; align-items: center; gap: 44px; padding: 52px; border-radius: 32px; border-color: #333; background: #121212; }
+.bv-inc .bv-inc__ph { aspect-ratio: 1; min-height: 0; border-radius: 16px; border-width: 1.5px; }
+.jz-inc.bv-inc .bv-inc__body { padding: 0; }
+.bv-inc h3 { margin: 0 0 18px; font-size: 26px; line-height: 1.2; }
+.bv-inc p { font-size: 16px; }
+@media (max-width: 1100px), (hover: none) and (max-width: 1366px) {
+  .jz-incs.bv-incs { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .bv-stats li { min-height: 220px; padding: 22px 18px 20px; }
+  .jz-incs.bv-incs { gap: 12px; }
+  .bv-inc { grid-template-columns: 1fr; gap: 20px; padding: 20px; border-radius: 24px; }
+  .bv-inc h3 { font-size: 18px; margin-bottom: 10px; }
+  .bv-inc p { font-size: 15px; }
+}
+@media (min-width: 821px) {
+  .bv-inc { grid-template-columns: 240px 1fr; gap: 40px; padding: 48px; }
+  .bv-inc h3 { font-size: 22px; }
+}

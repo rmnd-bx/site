@@ -100,7 +100,7 @@ def main():
     # cards no formato do "O que está incluso?" da Jornada (imagem em cima, título e texto)
     capitulos = '\n'.join(f'''        <article class="jz-inc bv-inc reveal">
           <div class="bv-ph bv-inc__ph" role="img" aria-label="Imagem do capítulo {i}"><span>Imagem</span></div>
-          <div><p class="bv-inc__n">Capítulo {i:02d}</p><h3>{e(t)}</h3><p>{e(d)}</p></div>
+          <div class="bv-inc__body"><h3>{e(t)}</h3><p>{e(d)}</p></div>
         </article>''' for i, (t, d) in enumerate(CAPITULOS, 1))
     trechos = '\n'.join(f'''          <figure class="bv-peek__item reveal">
             <img src="{IMG}{f}.webp" alt="{e(c)}" width="{w}" height="{h}" loading="lazy">
@@ -211,7 +211,7 @@ def main():
     <!-- 5. O QUE VOCÊ RECEBE (formato do "O que está incluso?" da Jornada) -->
     <section class="jz-section container" id="capitulos">
       {head_block('O que você recebe', 'Do conceito ao exercício, em 4 capítulos')}
-      <div class="jz-incs">
+      <div class="jz-incs bv-incs">
 {capitulos}
       </div>
       <p class="bv-note">Os exemplos são análises de campanhas e marcas conhecidas, usadas pra ensinar.</p>
@@ -221,29 +221,19 @@ def main():
       </div>
     </section>
 
-    <!-- 5b. IMAGENS DO PRODUTO (abrem maiores num popup) -->
-    <section class="container bv-peek" aria-label="Imagens do livro">
-      <div class="bv-peek__grid">
-{trechos}
-      </div>
-    </section>
-    <dialog class="bv-lightbox" aria-label="Imagem ampliada">
-      <button class="bv-lightbox__close" type="button" aria-label="Fechar">×</button>
-      <img src="" alt="">
-    </dialog>
+    <!-- 5b. IMAGENS DO PRODUTO: fora da página por enquanto (TRECHOS + branding-vendas.js continuam prontos) -->
 
     <!-- 8. OFERTA + 9. GARANTIA -->
     <section class="jz-section container jz-offer-wrap" id="oferta" aria-labelledby="bv-offer-title">
       <div class="jz-offer reveal">
         <div class="jz-offer__list">
-          <p class="jz-kicker">Oferta</p>
           <h2 class="jz-title" id="bv-offer-title">Tudo o que vem com o Branding &amp; Vendas</h2>
           <ul class="jz-list jz-list--offer bv-offer-list">{oferta}</ul>
           <div class="bv-guarantee">
             <span class="jz-guarantee__seal" aria-hidden="true">7<small>dias</small></span>
             <div>
               <h3>7 dias pra decidir</h3>
-              <p>Abra o material e faça os primeiros exercícios. Se não servir pra você, peça o reembolso em até 7 dias pelo <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> ou pelo e-mail <a href="mailto:contato@rmnd.com.br">contato@rmnd.com.br</a>.</p>
+              <p>Abra o material e faça os primeiros exercícios. Se não servir pra você, peça o reembolso em até 7 dias.</p>
             </div>
           </div>
         </div>
