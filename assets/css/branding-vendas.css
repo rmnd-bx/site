@@ -565,3 +565,6 @@
 }
 .bv-author-card .bv-ph.bv-row__photo { filter: none; }
 .bv-author-card .bv-ph.bv-row__photo { display: grid; place-items: center; }
+
+/* --- modelo de LP: marcação do logo do produto no fechamento --- */
+.bv-final__logo { width: 220px; aspect-ratio: 2 / 1; font-size: 13px; border-radius: 16px; }
