@@ -53,6 +53,10 @@ DEPOIMENTOS = [
     ('Muito bom o material! Estou em transição de carreira e esse material será de grande valia no meu caso.', 'José F.'),
     ('Conteúdo didático, direto e bem elaborado. Parabéns.', 'Isabela'),
     ('Ótimo conteúdo, doida pra colocar em prática o que aprendi.', 'Bruna N.'),
+    # marcações provisórias: trocar por depoimentos reais
+    ('[Depoimento 4: texto do leitor]', '[Nome]'),
+    ('[Depoimento 5: texto do leitor]', '[Nome]'),
+    ('[Depoimento 6: texto do leitor]', '[Nome]'),
 ]
 
 PARA_QUEM = ['Trabalha com marketing ou vendas e quer decidir a pauta com critério.',
@@ -106,10 +110,14 @@ def main():
             <img src="{IMG}{f}.webp" alt="{e(c)}" width="{w}" height="{h}" loading="lazy">
             <button class="bv-peek__zoom" type="button" data-zoom="{IMG}{f}.webp" data-alt="{e(c)}" aria-label="Ver imagem maior: {e(c)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Ver maior</button>
           </figure>''' for f, w, h, c in TRECHOS)
-    depo = '\n'.join(f'''          <figure class="jz-quote reveal">
+    # carrossel em loop: a lista é repetida uma vez (cópia escondida de leitores de tela) pra emendar sem salto
+    def _depo(oculto):
+        extra = ' aria-hidden="true"' if oculto else ''
+        return '\n'.join(f'''          <figure class="jz-quote bv-quote"{extra}>
             <blockquote><p>{e(q)}</p></blockquote>
             <figcaption>{e(a)}</figcaption>
           </figure>''' for q, a in DEPOIMENTOS)
+    depo = _depo(False) + '\n' + _depo(True)
     para_quem = ''.join(f'<li>{CHECK}<span>{e(t)}</span></li>' for t in PARA_QUEM)
     oferta = ''.join(f'<li>{CHECK}<span>{e(t)}</span></li>' for t in OFERTA)
     faq = '\n'.join(f'''          <details class="jz-faq__item">
@@ -214,7 +222,6 @@ def main():
       <div class="jz-incs bv-incs">
 {capitulos}
       </div>
-      <p class="bv-note">Os exemplos são análises de campanhas e marcas conhecidas, usadas pra ensinar.</p>
       <div class="bv-bonus reveal">
         <span class="bv-bonus__tag">Bônus</span>
         <p><b>Checklist de planejamento de narrativa.</b> Cinco etapas pra revisar cliente, marca e comunicação, funil, identidade verbal e resultados.</p>
@@ -249,30 +256,26 @@ def main():
     </section>
 
     <!-- 6. DEPOIMENTOS -->
-    <section class="jz-section container">
-      {head_block('Depoimentos', 'O que os leitores disseram')}
-      <div class="bv-quotes">
+    <section class="jz-section bv-depo">
+      <div class="container">{head_block('Depoimentos', 'O que os leitores disseram')}</div>
+      <div class="bv-marquee" role="region" aria-label="Depoimentos dos leitores">
+        <div class="bv-marquee__track">
 {depo}
+        </div>
       </div>
-      <p class="jz-center bv-mt">{cta()}</p>
+      <p class="container jz-center bv-mt">{cta()}</p>
     </section>
 
-    <!-- 7. PARA QUEM É E QUEM ESCREVE -->
-    <section class="jz-section container bv-who">
-      <div class="bv-who__for reveal">
-        <p class="jz-kicker">Para quem é</p>
-        <h2 class="jz-title">Faz sentido pra você se</h2>
-        <ul class="jz-list">{para_quem}</ul>
-        <p class="bv-who__note">Não precisa ter conhecimento prévio em branding ou vendas. Se você procura textos prontos pra copiar, este livro não é o caminho.</p>
+    <!-- 7. QUEM ESCREVE (mesmo formato da seção 2: texto à esquerda, foto à direita) -->
+    <section class="container bv-split bv-author-row">
+      <div class="bv-row reveal">
+        <div class="bv-row__text">
+          <h2 class="jz-title">Quem escreve</h2>
+          <p class="jz-p"><b>Victória Monteiro</b> é mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®.</p>
+          <p class="jz-p">Ao longo da carreira, contribuiu pra construção de produtos e experiências em empresas como RD Station, Microsoft e Magalu.</p>
+        </div>
+        <img class="bv-row__media bv-row__photo" src="../assets/img/autores/victoria-monteiro.webp" alt="Victória Monteiro" width="400" height="340" loading="lazy">
       </div>
-      <figure class="bv-author reveal">
-        <img src="../assets/img/autores/victoria-monteiro.webp" alt="Victória Monteiro" width="400" height="340" loading="lazy">
-        <figcaption>
-          <p class="jz-kicker">Quem escreve</p>
-          <p class="bv-author__name">Victória Monteiro</p>
-          <p class="bv-author__bio">Mercadóloga, especialista em Brand Experience e sócia-fundadora da REMIND®. Ao longo da carreira, contribuiu pra construção de produtos e experiências em empresas como RD Station, Microsoft e Magalu.</p>
-        </figcaption>
-      </figure>
     </section>
 
     <!-- 10. PERGUNTAS FREQUENTES -->
