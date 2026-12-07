@@ -162,7 +162,7 @@ def main():
       <div class="container bv-hero__inner">
         <div class="bv-hero__text">
           <p class="jz-badge">Livro digital interativo · Branding &amp; Vendas</p>
-          <h1 id="bv-h1" class="bv-hero__title">A narrativa da sua marca planejada <em>pra cada momento do cliente</em></h1>
+          <h1 id="bv-h1" class="bv-hero__title">O que sua marca diz pra quem <em>ainda não quer comprar?</em></h1>
           <p class="bv-hero__sub">Aprenda a construir uma narrativa que muda conforme o momento do cliente e continua com a cara da sua marca. São 4 capítulos, com exemplos de marcas conhecidas e exercícios em PDF e Miro.</p>
           <div class="bv-hero__actions" id="jz-hero-cta">{cta()}</div>
         </div>
