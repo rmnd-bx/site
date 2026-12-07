@@ -10,6 +10,8 @@ A página do modelo não é indexada (noindex) e não aparece em nenhum menu.
 """
 import html, pathlib
 
+from lp_perf import otimizar
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(s, quote=True)
 
@@ -261,6 +263,7 @@ def main():
     out = out[:h0] + f'      <a class="jz-btn jz-btn--sm bv-head-cta" href="{CHECKOUT}" data-cta>{BOTAO}</a>' + out[h1:]
     dest = ROOT / DESTINO
     dest.parent.mkdir(exist_ok=True)
+    out = otimizar(out)  # CSS inline, fontes WOFF2, sem Google Fonts, rastreadores adiados
     dest.write_text(out, encoding='utf-8')
     print(DESTINO)
 

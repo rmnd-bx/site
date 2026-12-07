@@ -32,6 +32,7 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 - [x] Página de vendas do mapa Jornada do Cliente (`jornada_empreendedor/`) — `python3 tools/build-jornada.py` (textos, preço e link de checkout no próprio script; estilos em `assets/css/jornada.css`)
 - [x] Página de vendas do livro Branding & Vendas (`livrobrandingevendas/`) — `python3 tools/build-branding-vendas.py` (usa `jornada.css` + `branding-vendas.css`)
 - [x] Modelo de landing page de vendas (`lp-modelo/`, noindex) — `python3 tools/build-lp-modelo.py`; cada texto explica o que vai ali. Pra uma LP nova, copie o script, troque textos/preço/checkout/destino e rode
+- [x] Velocidade das LPs de vendas (`tools/lp_perf.py`, chamado pelos dois scripts): CSS inline e minificado, sem Google Fonts, preload só das fontes da 1ª dobra, GTM/Meta/LinkedIn adiados até a 1ª interação (ou 3,5 s). Fontes Firs em WOFF2 (recorte latino, ~26 KB cada; OTF fica de reserva) em todo o site
 - [ ] Página de cada projeto (case)
 - [ ] Páginas de cada artigo e de cada case (os botões “Ver mais” já apontam para `/<slug>/`)
 - [ ] Shop

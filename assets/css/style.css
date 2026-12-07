@@ -2,9 +2,9 @@
    REMIND® — estilos globais
    ========================================================================== */
 
-@font-face { font-family: "Firs Light";   src: url("../fonts/TTFirsNeue-Light.otf") format("opentype");   font-weight: 300; font-display: swap; }
-@font-face { font-family: "Firs";         src: url("../fonts/TTFirsNeue-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Firs Bold";    src: url("../fonts/TTFirsNeue-Bold.otf") format("opentype");    font-weight: 700; font-display: swap; }
+@font-face { font-family: "Firs Light";   src: url("../fonts/TTFirsNeue-Light.woff2") format("woff2"), url("../fonts/TTFirsNeue-Light.otf") format("opentype");   font-weight: 300; font-display: swap; }
+@font-face { font-family: "Firs";         src: url("../fonts/TTFirsNeue-Regular.woff2") format("woff2"), url("../fonts/TTFirsNeue-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Firs Bold";    src: url("../fonts/TTFirsNeue-Bold.woff2") format("woff2"), url("../fonts/TTFirsNeue-Bold.otf") format("opentype");    font-weight: 700; font-display: swap; }
 @font-face { font-family: "Rock Salt";    src: url("../fonts/RockSalt.woff2") format("woff2");             font-weight: 400; font-display: swap; }
 
 :root {
