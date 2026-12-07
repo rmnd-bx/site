@@ -20,7 +20,7 @@ IMG = '../assets/img/produtos/branding-vendas/'
 URL = 'https://www.rmnd.com.br/livrobrandingevendas'
 BOTAO = 'Quero o livro'
 
-PROVA = ['Livro da REMIND®', '4 capítulos', 'PDF + exercícios no Miro', 'Checklist bônus']
+PROVA = ['Livro da REMIND®', '4 capítulos', 'Exercícios no PDF e Miro', 'Checklist bônus']
 
 PILARES = [
     ('marca', 'Marca', 'Registre o que a marca promete.'),
