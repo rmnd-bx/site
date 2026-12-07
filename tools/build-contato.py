@@ -74,31 +74,7 @@ def build():
         </li>
       </ul>
     </section>
-
-    <!-- 2. CONVERSA: formulário que abre o WhatsApp com a mensagem pronta -->
-    <section class="ct-talk container" aria-labelledby="ct-talk-title">
-      <h2 class="ct-title ct-title--sm" id="ct-talk-title">Vamos conversar sobre o seu desafio.</h2>
-      <form class="ct-form reveal" action="{wa}" method="get" target="_blank" data-wa="{wa}">
-        <label class="ct-field"><span>Nome</span><input name="nome" autocomplete="name" required></label>
-        <label class="ct-field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
-        <label class="ct-field ct-field--full"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
-        <label class="ct-field ct-field--full"><span>Conta pra gente o seu desafio</span><textarea name="text" rows="4" required></textarea></label>
-        <div class="ct-form__foot">
-          <button class="btn-pill" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
-          <p>Prefere e-mail? Escreve pra <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        </div>
-      </form>
-    </section>
-  </main>
-  <script>
-  // junta os campos numa mensagem só e abre o WhatsApp
-  document.querySelector('.ct-form').addEventListener('submit', function (ev) {{
-    ev.preventDefault();
-    var f = ev.target, v = function (n) {{ return (f.elements[n].value || '').trim(); }};
-    var msg = 'Olá! Sou ' + v('nome') + (v('empresa') ? ', da ' + v('empresa') : '') + ' (' + v('email') + ').\\n\\n' + v('text');
-    window.open(f.dataset.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  }});
-  </script>'''
+  </main>'''
     out = out.replace(main_old, main_new)
     # menu: contato é a página atual; biblioteca e projetos apontam para a biblioteca
     out = out.replace('<a href="./" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')

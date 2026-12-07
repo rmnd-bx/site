@@ -70,5 +70,5 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 
 ### Página de Contato (`contato/`)
 - Gerada por `python3 tools/build-contato.py` (estilos `.ct-*` no fim de `assets/css/style.css`).
-- Canais (local, WhatsApp, e-mail, redes) + formulário que abre o WhatsApp com a mensagem preenchida (site estático, sem backend).
+- Canais (local, WhatsApp, e-mail, redes).
 - O link "contato" do menu e do rodapé, em todo o site, aponta pra essa página.
