@@ -67,3 +67,8 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - O moodboard não existe no site antigo: para exibir o card, preencha `"moodboard"` no JSON com `[["Esquerda", "Direita", 0.0–1.0], …]` e rode o build.
   (baixa texto e imagens; reimportar sobrescreve o JSON do post). O post
   `branding-com-cadeira-cativa-na-mesa-das-decisoes` foi montado à mão e não é reimportado.
+
+### Página de Contato (`contato/`)
+- Gerada por `python3 tools/build-contato.py` (estilos `.ct-*` no fim de `assets/css/style.css`).
+- Canais (local, WhatsApp, e-mail, redes) + formulário que abre o WhatsApp com a mensagem preenchida (site estático, sem backend).
+- O link "contato" do menu e do rodapé, em todo o site, aponta pra essa página.
