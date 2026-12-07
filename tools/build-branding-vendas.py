@@ -221,10 +221,10 @@ def main():
       {head_block('O que você recebe', 'Do conceito ao exercício, em 4 capítulos')}
       <div class="jz-incs bv-incs">
 {capitulos}
-      </div>
-      <div class="bv-bonus reveal">
-        <span class="bv-bonus__tag">Bônus</span>
-        <p><b>Checklist de planejamento de narrativa.</b> Cinco etapas pra revisar cliente, marca e comunicação, funil, identidade verbal e resultados.</p>
+        <article class="jz-inc bv-inc bv-inc--bonus reveal">
+          <div class="bv-ph bv-inc__ph" role="img" aria-label="Imagem do bônus"><span>Imagem</span></div>
+          <div class="bv-inc__body"><p class="bv-inc__tag">Bônus</p><h3>Checklist de planejamento de narrativa</h3><p>Cinco etapas pra revisar cliente, marca e comunicação, funil, identidade verbal e resultados.</p></div>
+        </article>
       </div>
     </section>
 
@@ -299,10 +299,10 @@ def main():
       </div>
     </section>
 
-    <!-- barra de compra fixa (aparece depois da primeira dobra, some na oferta e no fechamento) -->
-    <div class="jz-bar" aria-hidden="true">
-      <div class="jz-bar__price"><b>R$ {PRECO}</b><span>ou {PARCELAS}</span></div>
-      <a class="jz-btn jz-btn--sm" href="{CHECKOUT}" target="_blank" rel="noopener" tabindex="-1" data-cta>{BOTAO}</a>
+    <!-- botões flutuantes: comprar e WhatsApp -->
+    <div class="bv-float">
+      <a class="bv-float__zap" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      <a class="jz-btn bv-float__buy" href="{CHECKOUT}" target="_blank" rel="noopener" data-cta>{BOTAO}<span class="jz-btn__arrow" aria-hidden="true">→</span></a>
     </div>
   </main>'''
 

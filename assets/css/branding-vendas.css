@@ -517,3 +517,29 @@
 }
 @media (max-width: 1100px), (hover: none) and (max-width: 1366px) { .bv-depo { --q-w: 320px; } }
 @media (max-width: 820px) { .bv-depo { --q-w: 260px; } }
+
+/* --- mais respiro antes de "Quando todo mundo recebe a mesma mensagem" --- */
+.bv-hero + .bv-split { padding-top: 120px; }
+
+/* --- bônus: card igual aos dos capítulos, em roxo, na coluna da esquerda --- */
+.bv-inc--bonus { border-color: #8a14ec; background: radial-gradient(90% 120% at 0 0, #b14dff 0, #8a14ec 40%, #4a0a8c 100%); }
+.bv-inc--bonus .bv-inc__ph { border-color: rgba(255,255,255,.45); background: rgba(0,0,0,.18); }
+.bv-inc--bonus p { color: rgba(255,255,255,.85); }
+.bv-inc__tag { display: inline-block; margin: 0 0 16px !important; padding: 7px 14px 6px; border-radius: 999px; background: #fff; color: #8a14ec !important; font: 11px/1 var(--f-bold) !important; letter-spacing: .14em; text-transform: uppercase; }
+
+/* --- preço menor no quadro da oferta --- */
+.bv .jz-offer__value { font-size: clamp(48px, 4.4vw, 68px); }
+
+/* --- botões flutuantes (canto inferior direito) --- */
+.bv-float { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.bv-float__zap { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); transition: transform .2s; }
+.bv-float__zap svg { width: 28px; height: 28px; }
+.bv-float__zap:hover { transform: scale(1.06); }
+.bv-float__buy { box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
+@media (max-width: 820px) {
+  .bv-hero + .bv-split { padding-top: 64px; }
+  .bv-float { right: 12px; bottom: 12px; gap: 10px; }
+  .bv-float__zap { width: 50px; height: 50px; }
+  .bv-float__buy { padding: 14px 20px 12px; font-size: 12px; }
+  .bv-final { padding-bottom: 150px; }
+}
