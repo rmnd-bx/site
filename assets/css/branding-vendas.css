@@ -568,3 +568,18 @@
 
 /* --- modelo de LP: marcação do logo do produto no fechamento --- */
 .bv-final__logo { width: 220px; aspect-ratio: 2 / 1; font-size: 13px; border-radius: 16px; }
+
+/* --- oferta: lista de itens mais compacta (vale pra LP do livro e pro modelo) --- */
+.bv .bv-offer-list { gap: 6px; }
+.bv .bv-offer-list li { line-height: 1.35; }
+
+@media (max-width: 820px) {
+  /* títulos menores no mobile */
+  .bv .jz-title, .bv .bv-row__text .jz-title, .bv .jz-offer .jz-title, .bv .bv-product__title, .bv .jz-final__title { font-size: 24px; }
+  /* títulos e textos de apoio centralizados no mobile */
+  .bv .bv-hero__text, .bv .bv-row__text, .bv .bv-row__text .jz-title, .bv .jz-offer__list > .jz-title, .bv .jz-head, .bv .jz-kicker, .bv .bv-author-card .jz-kicker { text-align: center; }
+  .bv .bv-hero__text .jz-badge { margin-inline: auto; }
+  .bv .bv-hero__actions { justify-content: center; }
+  .bv .bv-row__text .jz-p, .bv .bv-hero__sub { margin-inline: auto; }
+  .bv .bv-offer-list { gap: 4px; }
+}
