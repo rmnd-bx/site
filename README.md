@@ -77,3 +77,15 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - Gerada por `python3 tools/build-lp-hub.py` no template de LP (`tools/lp_template.py`), com textos da página atual (rmnd.com.br/HUBGESTAO).
 - Sem depoimentos e sem garantia (a página atual não tem). Imagens ainda são marcações. Fica fora do Google (noindex).
 - Voltou pra página de Produtos (4 produtos: 4 colunas no desktop, 2 no tablet, 1 no celular).
+
+## Desempenho, acessibilidade e SEO (`tools/site_perf.py`)
+- Todo gerador (`build-*.py` e o template de LP) chama o otimizador no fim; depois de editar uma página à mão
+  ou mudar `assets/css/*.css`, rode `python3 tools/site_perf.py` (pode rodar quantas vezes quiser).
+- O que ele faz: CSS minificado inline (sem bloqueio de renderização); Open Sans e Poppins servidas pelo site
+  (sem Google Fonts); GTM, Meta Pixel e LinkedIn carregam na 1ª interação ou 3,5 s após o load; versões menores
+  das imagens (`-480w`, `-800w`, `-1200w`, `-1600w`) com `srcset`/`sizes`; pré-carregamento da imagem principal;
+  `alt` descritivo em todas as imagens; dados estruturados (Organization na home, Article nos artigos);
+  `sitemap.xml` e `robots.txt` na raiz.
+- Indexação: tudo indexado, menos `lp-modelo` (modelo com textos-guia) e `shop` (redireciona pra Produtos).
+  `jornada_empreendedor` (LP antiga do Mapa) aponta o canonical pra `lp-mapa`.
+- Efeitos em WebGL da home ficam desligados em navegadores sem aceleração de vídeo (robôs de teste do Google).

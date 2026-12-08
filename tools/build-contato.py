@@ -84,6 +84,7 @@ def build():
     dest = ROOT / 'contato/index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
+    __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
     print('contato/index.html')
 
 

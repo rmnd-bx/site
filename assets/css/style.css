@@ -6,6 +6,12 @@
 @font-face { font-family: "Firs";         src: url("../fonts/TTFirsNeue-Regular.woff2") format("woff2"), url("../fonts/TTFirsNeue-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Firs Bold";    src: url("../fonts/TTFirsNeue-Bold.woff2") format("woff2"), url("../fonts/TTFirsNeue-Bold.otf") format("opentype");    font-weight: 700; font-display: swap; }
 @font-face { font-family: "Rock Salt";    src: url("../fonts/RockSalt.woff2") format("woff2");             font-weight: 400; font-display: swap; }
+/* Open Sans (texto dos artigos) e Poppins (rótulo dos números da home): servidas pelo próprio site, só o subconjunto latino */
+@font-face { font-family: "Open Sans"; src: url("../fonts/open-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../fonts/open-sans-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../fonts/open-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../fonts/open-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --bg: #000;
@@ -910,7 +916,7 @@ ul { list-style: none; }
 
 /* Moodboard: réguas entre dois extremos */
 .mood { list-style: none; padding: 0; margin: auto 0; display: flex; flex-direction: column; gap: 30px; }
-.mood__labels { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; text-transform: uppercase; color: #6f6f6f; }
+.mood__labels { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; text-transform: uppercase; color: #7a7a7a; }
 .mood__labels .is-on { font-family: var(--f-bold); font-weight: 700; color: var(--fg); }
 .mood__track {
   position: relative; display: block; height: 20px; margin-top: 12px;

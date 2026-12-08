@@ -4,10 +4,11 @@
 
 Textos extraídos da LP atual (rmnd.com.br/HUBGESTAO), encaixados nas sessões do template
 (tools/lp_template.py). A página atual não tem depoimentos nem garantia, então essas partes ficam de fora.
-Imagens ainda são marcações. Enquanto não substitui a página oficial, fica fora do Google (INDEXAR = False).
+Imagens ainda são marcações. Indexada no Google (INDEXAR = True).
 """
 from lp_template import gerar
 
+INDEXAR = True
 DESTINO = 'lp-hub/index.html'
 CHECKOUT = 'https://seguro.rmnd.com.br/r/TH4GZS2VAN'
 WHATSAPP = ('https://wa.me/5511944439673?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20o%20'

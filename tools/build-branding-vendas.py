@@ -328,6 +328,7 @@ def main():
     dest.parent.mkdir(exist_ok=True)
     out = otimizar(out)  # CSS inline, fontes WOFF2, sem Google Fonts, rastreadores adiados
     dest.write_text(out, encoding='utf-8')
+    __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
     print('livrobrandingevendas/index.html')
 
 

@@ -145,6 +145,15 @@ def gerar(c):
         head += f'  <meta name="description" content="{e(c["DESCRIPTION"])}">\n'
     if not g('INDEXAR', False):
         head += '  <meta name="robots" content="noindex, nofollow">\n'
+    else:   # página pública: endereço oficial e prévia de compartilhamento
+        url = 'https://www.rmnd.com.br/' + c['DESTINO'].split('/')[0]
+        head += (f'  <link rel="canonical" href="{url}">\n'
+                 '  <meta property="og:type" content="product">\n  <meta property="og:site_name" content="REMIND®">\n'
+                 f'  <meta property="og:title" content="{e(title)}">\n'
+                 + (f'  <meta property="og:description" content="{e(c["DESCRIPTION"])}">\n' if g('DESCRIPTION') else '')
+                 + f'  <meta property="og:url" content="{url}">\n'
+                 '  <meta property="og:image" content="https://www.rmnd.com.br/assets/img/og-image.jpg">\n'
+                 '  <meta name="twitter:card" content="summary_large_image">\n')
     head += '  <link rel="icon" href="../favicon.ico">\n  <meta name="theme-color" content="#000000">\n\n'
 
     main_html = f'''  <main class="jz bv">
@@ -256,4 +265,5 @@ def gerar(c):
     dest = ROOT / c['DESTINO']
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
+    __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
     print(c['DESTINO'])

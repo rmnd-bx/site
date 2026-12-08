@@ -4,10 +4,11 @@
 
 Textos extraídos da LP atual (rmnd.com.br/guia_geral), encaixados nas sessões do template
 (tools/lp_template.py). Produto gratuito: sem preço, sem garantia e sem depoimentos (a página atual não tem).
-Imagens ainda são marcações. Enquanto não substitui a página oficial, fica fora do Google (INDEXAR = False).
+Imagens ainda são marcações. Indexada no Google (INDEXAR = True).
 """
 from lp_template import gerar
 
+INDEXAR = True
 DESTINO = 'lp-guia/index.html'
 CHECKOUT = 'https://rmnd.memberkit.com.br/invites/xEKe8b/join'  # cadastro na área de membros (acesso ao guia)
 WHATSAPP = ('https://wa.me/5511944439673?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20o%20'

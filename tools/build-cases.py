@@ -194,6 +194,7 @@ def build(i):
     dest = ROOT / slug / 'index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
+    __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
     return slug
 
 

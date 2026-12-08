@@ -40,4 +40,5 @@ root = pathlib.Path(__file__).resolve().parent.parent
 tpl = (root / 'tools' / 'biblioteca.template.html').read_text(encoding='utf-8')
 out = tpl.replace('<!-- POSTS -->', '\n'.join(itens))
 (root / 'biblioteca' / 'index.html').write_text(out, encoding='utf-8')
+__import__('site_perf').otimizar_pagina((root / 'biblioteca' / 'index.html'))   # CSS inline, imagens responsivas, alts etc.
 print(f'biblioteca/index.html: {len(ARTIGOS)} artigos + {len(CASES)} cases')

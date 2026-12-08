@@ -2,6 +2,14 @@
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.nav-toggle');
+  // WebGL sem placa de vídeo (SwiftShader/llvmpipe: robôs de teste e máquinas sem aceleração)
+  // trava a CPU; nesses casos os efeitos em WebGL ficam desligados e a imagem segue como fundo CSS.
+  const softGL = (gl) => {
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    return /swiftshader|llvmpipe|softpipe|software/i.test(r);
+  };
 
   // Header fica preto (com logo) depois que o usuário rola a página
   const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
@@ -48,7 +56,7 @@
     cv.className = 'hero__blur';
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     const img = new Image();
-    if (gl) img.src = getComputedStyle(heroBg).backgroundImage.slice(5, -2);
+    if (!softGL(gl)) img.src = getComputedStyle(heroBg).backgroundImage.slice(5, -2);
     img.onload = () => {
       heroBg.appendChild(cv);
       const vs = 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }';
@@ -225,8 +233,12 @@
   document.querySelectorAll('.morph').forEach((morph) => {
     if (reduceMQ.matches) return;
     const word = morph.textContent;
-    morph.setAttribute('aria-label', word);
     morph.textContent = '';
+    // leitor de tela lê a palavra inteira; as letras animadas ficam escondidas dele
+    const sr = document.createElement('span');
+    sr.className = 'visually-hidden';
+    sr.textContent = word;
+    morph.append(sr);
     const letters = [...word].map((ch) => {
       const span = document.createElement('span');
       span.textContent = ch;
@@ -388,7 +400,7 @@
     cv.className = 'experience__warp';
     const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true });
     const src = getComputedStyle(expBg).backgroundImage.slice(5, -2).replace(/^"|"$/g, '');
-    if (gl && src) {
+    if (!softGL(gl) && src) {
       const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
       const fs = `precision mediump float;
         uniform sampler2D t; uniform vec2 res, mouse, off, size; uniform float dpr, k, R;

@@ -42,7 +42,7 @@ def otimizar(out):
     # 3. CSS inline
     links = ''.join(f'  <link rel="stylesheet" href="../assets/css/{f}">\n' for f in CSS)
     assert links in out, 'links de CSS fora do esperado'
-    out = out.replace(links, f'  <style>{inline_css()}</style>\n')
+    out = out.replace(links, f'  <style data-css="{",".join(CSS)}">{inline_css()}</style>\n')
     # 4. rastreadores adiados
     a = out.index('  <!-- Google Tag Manager -->'); b = out.index('</head>')
     corpos = re.findall(r'<script>(.*?)</script>', out[a:b], flags=re.S)

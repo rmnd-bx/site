@@ -80,6 +80,7 @@ def build():
     dest = ROOT / "produtos/index.html"
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')
+    __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
     print(f'produtos/index.html: {len(PRODUTOS)} produtos')
 
 

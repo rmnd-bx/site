@@ -4,10 +4,11 @@
 
 Textos extraídos da LP atual (rmnd.com.br/jornada_empreendedor, também em tools/build-jornada.py),
 encaixados nas 10 sessões do template (tools/lp_template.py). Imagens ainda são marcações.
-Enquanto não substitui a página oficial, fica fora do Google (INDEXAR = False).
+Indexada no Google (INDEXAR = True).
 """
 from lp_template import gerar
 
+INDEXAR = True
 DESTINO = 'lp-mapa/index.html'
 CHECKOUT = 'https://seguro.rmnd.com.br/r/81F0PFD609'
 WHATSAPP = ('https://wa.me/5511944439673?text=Ol%C3%A1,%20gostaria%20de%20saber%20mais%20sobre%20o%20mapa%20'
