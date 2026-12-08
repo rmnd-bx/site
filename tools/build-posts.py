@@ -129,7 +129,7 @@ def build(i):
 '''
     tpl = (ROOT / 'tools/post.template.html').read_text(encoding='utf-8')
     out = (tpl.replace('{{MAIN}}', main).replace('{{TITLE}}', e(title.rstrip('.'))).replace('{{SEO_TITLE}}', e(p['seo_title']))
-              .replace('{{DESC}}', e(p['description'])).replace('{{SLUG}}', slug).replace('{{PUBLISHED}}', p['published'])
+              .replace('{{DESC}}', e(p.get('meta_description') or p['description'])).replace('{{SLUG}}', slug).replace('{{PUBLISHED}}', p['published'])
               .replace('{{COVER}}', p['cover']))
     # links para posts (artigos e ferramentas) sempre abrem em nova aba
     slugs = '|'.join(re.escape(x[0]) for x in ARTIGOS)

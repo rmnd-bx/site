@@ -140,7 +140,7 @@ def main():
     ld_html = '\n'.join(f'  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
 
     head = f'''  <title>Branding &amp; Vendas: livro digital interativo | REMIND®</title>
-  <meta name="description" content="Aprenda a construir uma narrativa que muda conforme o momento do cliente e continua com a cara da sua marca. 4 capítulos, exemplos de marcas conhecidas e exercícios em PDF e Miro. R$ {PRECO}.">
+  <meta name="description" content="Livro digital interativo da REMIND®: como criar uma narrativa de marca pra cada momento do cliente. 4 capítulos, exemplos e exercícios. R$ 27,90.">
   <link rel="canonical" href="{URL}">
   <link rel="icon" href="../favicon.ico">
   <meta name="theme-color" content="#000000">

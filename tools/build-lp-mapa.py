@@ -17,8 +17,8 @@ PRECO_DE, PRECO = '367', '197'
 PARCELAS = 'em até 12x no cartão ou 5% de desconto à vista no Pix'
 BOTAO = 'Quero o mapa'
 TITLE = 'Mapa Jornada do Cliente: do Zero à Venda | REMIND®'
-DESCRIPTION = ('A metodologia para criar funis de vendas que convertem: 9 frameworks, eBook, tutoriais em vídeo, '
-               f'+30 prompts e o robô 3PAC™. De R$ {PRECO_DE} por R$ {PRECO}, com 7 dias de garantia.')
+DESCRIPTION = ('Metodologia pra criar funis de vendas que convertem: 9 frameworks, eBook, vídeos, +30 prompts e o '
+               f'robô 3PAC™. R$ {PRECO}, com 7 dias de garantia.')
 
 # SESSÃO 1 - HERO
 TAG = 'Mapa · Jornada do Cliente: do Zero à Venda'

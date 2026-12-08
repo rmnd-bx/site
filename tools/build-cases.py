@@ -185,7 +185,7 @@ def build(i):
     tpl = tpl.replace('  <meta property="article:published_time" content="{{PUBLISHED}}">\n', '')
     tpl = tpl.replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">')
     out = (tpl.replace('{{MAIN}}', main).replace('{{TITLE}}', e(f'Case {c["name"]}')).replace('{{SEO_TITLE}}', e(f'Case {c["name"]} | REMIND®'))
-              .replace('{{DESC}}', e(c['description'])).replace('{{SLUG}}', slug).replace('{{COVER}}', cover))
+              .replace('{{DESC}}', e(c.get('meta_description') or c['description'])).replace('{{SLUG}}', slug).replace('{{COVER}}', cover))
     out = out.replace('<a href="../biblioteca/" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
     out = out.replace('<a href="../biblioteca/#projetos">projetos</a>', '<a href="../biblioteca/#projetos" aria-current="page">projetos</a>')
     # links para outros projetos sempre abrem em nova aba

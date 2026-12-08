@@ -195,7 +195,7 @@ def main():
     ld_html = '\n'.join(f'  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
 
     head = f'''  <title>Mapa Jornada do Cliente: do Zero à Venda | REMIND®</title>
-  <meta name="description" content="A metodologia definitiva para criar funis de vendas que convertem: 9 frameworks, eBook, tutoriais em vídeo, +30 prompts e o robô 3PAC™. De R$ {PRECO_DE} por R$ {PRECO}, com 7 dias de garantia.">
+  <meta name="description" content="Metodologia pra criar funis de vendas que convertem: 9 frameworks, eBook, vídeos, +30 prompts e o robô 3PAC™. R$ 197, com 7 dias de garantia.">
   <link rel="canonical" href="{URL}">
   <link rel="icon" href="../favicon.ico">
   <meta name="theme-color" content="#000000">
