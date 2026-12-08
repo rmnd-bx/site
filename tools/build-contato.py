@@ -58,7 +58,7 @@ def build():
       <ul class="ct-list">
         <li class="ct-item reveal">
           {PIN}
-          <div><h2>Onde estamos</h2><p>São Paulo, Brasil</p></div>
+          <div><h2>Onde estamos</h2><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Paulista,+302,+S%C3%A3o+Paulo" target="_blank" rel="noopener">Avenida Paulista, 302</a><br>São Paulo, Brasil</p></div>
         </li>
         <li class="ct-item reveal">
           {ICON('i-whatsapp')}
