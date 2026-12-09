@@ -798,7 +798,7 @@ ul { list-style: none; }
   border: 1px solid rgba(255,255,255,.45); background: none; color: var(--fg); cursor: pointer;
   transition: background-color .2s, color .2s, border-color .2s, transform .2s;
 }
-.art-share__list a:hover, .art-share__copy:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-2px); }
+.art-share__list a:hover, .art-share__copy:hover { background: var(--fg); color: var(--bg); --sp-lines: var(--fg); border-color: var(--fg); transform: translateY(-2px); }
 .art-share__list svg { width: 25px; height: 25px; }
 .art-share__copy.is-copied::after {
   content: "Link copiado"; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
@@ -1052,9 +1052,9 @@ ul { list-style: none; }
 .ct-item a { text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .2s; }
 .ct-item a:hover { color: var(--fg); }
 .ct-social { display: flex; gap: 12px; margin-top: 14px; }
-.ct-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; transition: background .2s, color .2s; }
-.ct-social a:hover { background: var(--fg); color: var(--bg); }
-.ct-social svg { width: 20px; height: 20px; }
+.ct-social a { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--line); border-radius: 50%; transition: background .2s, color .2s; }
+.ct-social a:hover { background: var(--fg); color: var(--bg); --sp-lines: var(--fg); }   /* linhas do Spotify ficam brancas no hover */
+.ct-social svg { width: 25px; height: 25px; }
 
 /* ==========================================================================
    Página Linktree (linktree/): lista de links pra bio
