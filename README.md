@@ -90,6 +90,12 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
   `jornada_empreendedor` (LP antiga do Mapa) aponta o canonical pra `lp-mapa`.
 - Efeitos em WebGL da home ficam desligados em navegadores sem aceleração de vídeo (robôs de teste do Google).
 
+## Linktree (`tools/build-linktree.py`)
+
+`linktree/` é a página de links da bio, migrada de rmnd.com.br/linktree: produtos (Mapa, HUB, Livro, Guia),
+Biblioteca, Projetos, site, playlist e contato. Para mudar os links, edite a lista `LINKS` e rode
+`python3 tools/build-linktree.py`. O link "Memorable Brand Journey" (/mbj) não foi migrado.
+
 ## Redirecionamentos do site antigo (`tools/build-redirects.py`)
 - Endereços antigos que mudaram ganham uma página que leva pro novo (fora do Google):
   `shop` → produtos, `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
