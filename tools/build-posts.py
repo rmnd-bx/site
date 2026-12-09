@@ -131,7 +131,7 @@ def build(i):
     out = (tpl.replace('{{MAIN}}', main).replace('{{TITLE}}', e(title.rstrip('.'))).replace('{{SEO_TITLE}}', e(p['seo_title']))
               .replace('{{DESC}}', e(p.get('meta_description') or p['description'])).replace('{{SLUG}}', slug).replace('{{PUBLISHED}}', p['published'])
               .replace('{{COVER}}', p['cover']))
-    if p.get('tema') == 'claro':   # teste de fundo branco: "tema": "claro" no JSON do post
+    if p.get('tema', 'claro') == 'claro':   # posts têm fundo branco; "tema": "escuro" no JSON volta pro preto
         out = out.replace('<body class="page-inner page-article">', '<body class="page-inner page-article tema-claro">', 1)
     # links para posts (artigos e ferramentas) sempre abrem em nova aba
     slugs = '|'.join(re.escape(x[0]) for x in ARTIGOS)

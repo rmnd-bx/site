@@ -836,7 +836,7 @@ ul { list-style: none; }
 .more-related__item + .more-related__item { border-top: 1px solid var(--line); }
 .article-page + .site-footer { margin-top: 120px; }
 
-/* Tema claro dos posts (teste): "tema": "claro" no JSON do post. Rodapé continua preto. */
+/* Tema claro: padrão dos posts (tools/build-posts.py). Cases continuam pretos. Rodapé continua preto. */
 .tema-claro {
   --bg: #fff; --fg: #000; --fg-soft: #1a1a1a;
   --muted: #555; --muted-2: #5c5c5c; --muted-3: #666;

@@ -57,6 +57,7 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
   capa, autores, tempo de leitura, o texto (`body_html`) e a chamada final (`cta`, opcional).
 - O layout fica em `tools/post.template.html` (cabeçalho/rodapé) e em `tools/build-posts.py` (corpo do post).
 - Para gerar/atualizar todas as páginas: `python3 tools/build-posts.py`
+- Os posts saem com fundo branco (classe `tema-claro` no body; rodapé continua preto). Pra deixar um post preto, coloque `"tema": "escuro"` no JSON dele. Os cases não mudam.
 - Os posts foram importados do site antigo com `python3 tools/import-posts.py [slug]`
 
 ### Projetos (cases)
