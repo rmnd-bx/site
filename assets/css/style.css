@@ -942,7 +942,7 @@ ul { list-style: none; }
 .rd-label { font-family: var(--f-reg); font-size: 22px; letter-spacing: .02em; fill: #3a3a3a; text-anchor: middle; dominant-baseline: middle; }
 .rd-label.is-on { font-family: var(--f-bold); font-weight: 700; fill: var(--fg); }
 .rd-pct--in { fill: #fff !important; }
-.rd-pct { font-family: var(--f-bold); font-weight: 700; font-size: 34px; fill: var(--accent); text-anchor: middle; dominant-baseline: middle; }
+.rd-pct { font-family: var(--f-bold); font-weight: 700; font-size: 34px; fill: #fff;   /* porcentagens sempre brancas */ text-anchor: middle; dominant-baseline: middle; }
 
 /* Moodboard: réguas entre dois extremos */
 .mood { list-style: none; padding: 0; margin: auto 0; display: flex; flex-direction: column; gap: 30px; }
