@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.rmnd.com.br'
-NOINDEX = {'lp-modelo', 'area-do-cliente'}   # redirecionamentos (tools/build-redirects.py) já saem sozinhos
+NOINDEX = {'lp-modelo'}   # redirecionamentos (tools/build-redirects.py) já saem sozinhos
 # páginas que repetem outra: apontam o canonical para a versão principal e saem do sitemap
 CANONICAL = {}   # ex.: {'pagina-repetida': 'pagina-principal'}
 WIDTHS = (480, 800, 1200, 1600)

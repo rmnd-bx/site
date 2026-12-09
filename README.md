@@ -97,20 +97,6 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 Biblioteca, Projetos, site, Instagram, LinkedIn, playlist e contato. A página não tem barra de navegação nem rodapé. Para mudar os links, edite a lista `LINKS` e rode
 `python3 tools/build-linktree.py`. O link "Memorable Brand Journey" (/mbj) não foi migrado.
 
-## Área do cliente (`tools/build-area-cliente.py`)
-
-`area-do-cliente/` tem um login (usuário + senha) que leva cada cliente ao job board dele. O link do rodapé
-"área do cliente" aponta pra lá. Como o site é estático, cada link fica **criptografado** em
-`content/clientes.json` com a senha do cliente; sem a senha certa o navegador não descobre o link.
-
-```
-python3 tools/build-area-cliente.py add <usuario> <link-do-job-board> [senha]   # sem senha: gera uma
-python3 tools/build-area-cliente.py remove <usuario>
-```
-
-A senha não fica salva em lugar nenhum: anote na hora. Pra trocar, rode `add` de novo. O job board também
-precisa ter acesso restrito (ou link não listado). A página não entra no Google (noindex) nem no sitemap.
-
 ## Redirecionamentos do site antigo (`tools/build-redirects.py`)
 - Endereços antigos que mudaram ganham uma página que leva pro novo (fora do Google):
   `shop` → produtos, `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
