@@ -762,7 +762,7 @@ ul { list-style: none; }
 .art-list--icons li { padding: 10px 0 10px 48px; }
 .art-list--icons li::before { content: none; }
 .art-list__icon { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; }   /* centralizado no parágrafo */
-.art-list--num { counter-reset: n; }
+.art-list--num { counter-reset: n; list-style: none; padding: 0; }   /* só a numeração 01, 02… (sem a do <ol>) */
 .art-list--num li { counter-increment: n; }
 .art-list--num li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-reg); font-size: 14px; top: 21px; }
 .art-body .art-list { margin: 1.4em 0; }
