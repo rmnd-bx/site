@@ -12,7 +12,7 @@
   };
 
   // Header fica preto (com logo) depois que o usuário rola a página
-  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
+  const onScroll = () => header && header.classList.toggle('is-solid', window.scrollY > 40);   // linktree não tem header
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

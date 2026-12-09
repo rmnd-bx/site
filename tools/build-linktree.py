@@ -1,5 +1,5 @@
 """Gera a página Linktree (linktree/index.html): a lista de links da bio do Instagram,
-com o cabeçalho e o rodapé da Biblioteca.
+sem barra de navegação e sem rodapé.
 
     python3 tools/build-linktree.py
 
@@ -28,12 +28,11 @@ LINKS = [
     (LIVRO, 'Conteúdo', 'Biblioteca REMIND®', '../biblioteca/', False),
     (GRADE, 'Cases', 'Projetos', '../biblioteca/#projetos', False),
     (GLOBO, 'Agência', 'Site REMIND®', '../', False),
+    (ICON('i-instagram'), 'Rede social', 'Instagram', 'https://www.instagram.com/remind.bx/', True),
+    (ICON('i-linkedin'), 'Rede social', 'LinkedIn', 'https://www.linkedin.com/company/remindbx/', True),
     (ICON('i-spotify'), 'Pra ouvir', 'Playlist REMIND®', 'https://open.spotify.com/playlist/3WauMzS51lKrFX09kxdNVT', True),
     (ICON('i-whatsapp'), 'Contato', 'Manda um alô', '../contato/', False),
 ]
-REDES = [('Instagram', 'https://www.instagram.com/remind.bx/', 'i-instagram'),
-         ('LinkedIn', 'https://www.linkedin.com/company/remindbx/', 'i-linkedin'),
-         ('Spotify', 'https://open.spotify.com/playlist/3WauMzS51lKrFX09kxdNVT', 'i-spotify')]
 
 
 def item(link):
@@ -70,7 +69,6 @@ def build():
     out = tpl.replace(head_old, head_new)
     main_old = out[out.index('  <main class="library-page">'):out.index('  </main>') + len('  </main>')]
     itens = '\n'.join(item(l) for l in LINKS)
-    redes = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="{n}">{ICON(i)}</a></li>' for n, u, i in REDES)
     main_new = f'''  <main class="lt-page">
     <div class="lt-wrap container">
       <h1 class="lt-title">O que deseja <em class="morph">acessar?</em></h1>
@@ -78,13 +76,12 @@ def build():
       <ul class="lt-list">
 {itens}
       </ul>
-      <ul class="lt-social">{redes}</ul>
     </div>
   </main>'''
     out = out.replace(main_old, main_new)
-    out = out.replace('<a href="./" aria-current="page">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
-    out = out.replace('<a href="#projetos">projetos</a>', '<a href="../biblioteca/#projetos">projetos</a>')
-    out = out.replace('<a href="./">biblioteca</a>', '<a href="../biblioteca/">biblioteca</a>')
+    # página de bio: sem barra de navegação e sem rodapé (o sprite de ícones fica)
+    for a, b in (('  <header class="site-header"', '  </header>\n'), ('  <footer class="site-footer"', '  </footer>\n')):
+        i = out.index(a); out = out[:i] + out[out.index(b, i) + len(b):]
     dest = ROOT / 'linktree/index.html'
     dest.parent.mkdir(exist_ok=True)
     dest.write_text(out, encoding='utf-8')

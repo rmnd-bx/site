@@ -93,7 +93,7 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 ## Linktree (`tools/build-linktree.py`)
 
 `linktree/` é a página de links da bio, migrada de rmnd.com.br/linktree: produtos (Mapa, HUB, Livro, Guia),
-Biblioteca, Projetos, site, playlist e contato. Para mudar os links, edite a lista `LINKS` e rode
+Biblioteca, Projetos, site, Instagram, LinkedIn, playlist e contato. A página não tem barra de navegação nem rodapé. Para mudar os links, edite a lista `LINKS` e rode
 `python3 tools/build-linktree.py`. O link "Memorable Brand Journey" (/mbj) não foi migrado.
 
 ## Redirecionamentos do site antigo (`tools/build-redirects.py`)
