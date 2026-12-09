@@ -847,12 +847,7 @@ ul { list-style: none; }
 .tema-claro .art-share__list a:hover, .tema-claro .art-share__copy:hover { border-color: var(--fg); }
 .tema-claro .art-fig--icon img { filter: none; }
 .tema-claro .more-card--text:hover, .tema-claro .more-related__item:hover { background: #f2f2f2; }
-.tema-claro .more-card--img { color: #000; --fg-soft: #1a1a1a; }   /* imagem com véu branco, texto preto */
-.tema-claro .more-card--img img { filter: grayscale(1); }
-.tema-claro .more-card--img::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.78); transition: background-color .4s; }
-.tema-claro .more-card--img:hover img { filter: grayscale(1); }
-.tema-claro .more-card--img:hover::after { background: rgba(255,255,255,.68); }
-.tema-claro .more-card--img .pill { border-color: rgba(0,0,0,.45); }
+.tema-claro .more-card--img { color: #fff; --fg: #fff; --fg-soft: #e9e9e9; }
 .tema-claro .more-card--all { background: #000; color: #fff; }
 .tema-claro .more-card--all:hover { background: #1a1a1a; }
 .tema-claro .more-card--all .more-card__by { color: #fff; }
