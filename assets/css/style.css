@@ -758,6 +758,10 @@ ul { list-style: none; }
 .art-video iframe { width: 100%; height: 100%; border: 0; }
 .art-btn { margin: 2em 0; }
 .art-btn .btn-pill { margin-top: 0; text-decoration: none; color: var(--bg); }
+.art-list--icons, .art-list--icons li { border: 0; }   /* tópicos com ícone, sem linhas */
+.art-list--icons li { padding: 10px 0 10px 48px; }
+.art-list--icons li::before { content: none; }
+.art-list__icon { position: absolute; left: 0; top: 10px; width: 28px; height: 28px; }
 .art-list--num { counter-reset: n; }
 .art-list--num li { counter-increment: n; }
 .art-list--num li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-reg); font-size: 14px; top: 21px; }
@@ -873,6 +877,8 @@ ul { list-style: none; }
   .art-quote { padding-left: 52px; }
   .art-quote::before { font-size: 80px; }
   .art-list li { padding-left: 30px; }
+  .art-list--icons li { padding-left: 42px; }
+  .art-list__icon { width: 26px; height: 26px; top: 10px; }
   .art-cta { margin-top: 64px; padding: 44px 0; }
   .art-more { margin-top: 88px; }
   .art-more__grid, .art-more__grid--3 { grid-template-columns: 1fr; }
