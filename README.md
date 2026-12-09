@@ -89,3 +89,9 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - Indexação: tudo indexado, menos `lp-modelo` (modelo com textos-guia) e `shop` (redireciona pra Produtos).
   `jornada_empreendedor` (LP antiga do Mapa) aponta o canonical pra `lp-mapa`.
 - Efeitos em WebGL da home ficam desligados em navegadores sem aceleração de vídeo (robôs de teste do Google).
+
+## Redirecionamentos do site antigo (`tools/build-redirects.py`)
+- Endereços antigos que mudaram ganham uma página que leva pro novo (fora do Google):
+  `shop` → produtos, `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
+  `case-bria` → case-bria-saude, `case-nion-network` → nion, `da-um-alo` → contato, `projetos` → biblioteca.
+- Pra incluir outro, edite `REDIRECTS` e rode `python3 tools/build-redirects.py`.

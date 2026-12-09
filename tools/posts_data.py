@@ -6,7 +6,7 @@ Ordem: do mais recente para o mais antigo.
 ARTIGOS = [
   ("branding-com-cadeira-cativa-na-mesa-das-decisoes", "Branding na mesa de decisões.", "Entenda por que o branding deve fazer parte das decisões do negócio e como influencia o posicionamento, a diferenciação e a experiência.", "mesa-das-decisoes"),
   ("seu-negocio-evoluiu-e-a-marca", "Seu negócio evoluiu. E a marca?", "Saiba quando é hora de rever sua estratégia de marca e como alinhar posicionamento, identidade e experiência ao crescimento e à evolução do seu negócio.", "seu-negocio-evoluiu"),
-  ("jornada-do-cliente-do-zero-do-caos-a-conversao", "Do caos à conversão: guie seu cliente na decisão de compra", "O mapa “Jornada do cliente: do zero a venda” é uma solução prática que ensina tudo o que você precisa saber sobre funil de vendas, níveis de interesse do consumidor, conteúdos estratégicos e jornada de consumo.", "jornada-do-cliente"),
+  ("jornada-do-cliente-do-zero-do-caos-a-conversao", "Do caos à conversão: guie seu cliente na decisão de compra", "O mapa “Jornada do cliente: do zero à venda” é uma solução prática que ensina tudo o que você precisa saber sobre funil de vendas, níveis de interesse do consumidor, conteúdos estratégicos e jornada de consumo.", "jornada-do-cliente"),
   ("brand-strategy-e-o-destino-das-pme-s-no-brasil", "6 em cada 10 empresas fecham antes dos 5 anos. A sua vai virar estatística?", "Sobreviver por mais de 5 anos no Brasil é um desafio e tanto como empresa. Principalmente para as pequenas e médias.", "brand-strategy"),
   ("como-ser-atrativo-onde-tudo-e-atrativo-o-tempo-todo", "Como ser atrativo onde tudo é atrativo o tempo todo?", "Entre tudo e tantas coisas, é preciso saber se diferenciar na era digital.", "como-ser-atrativo"),
   ("organizacao-planejamento-e-rotina-profissional", "Organização, planejamento e rotina profissional", "O papo de hoje é sobre organização, planejamento e rotina profissional.", "organizacao"),
@@ -17,7 +17,7 @@ ARTIGOS = [
   ("burnout", "De onde vem esse burnout?", "É sobre isso, mas não tá tudo bem.", "burnout"),
   ("marcas-globais", "Global branding", "O que levar em consideração para construir ou posicionar uma marca global?", "marcas-globais"),
   ("cenario-pos-pandemico-consumidor-do-futuro", "Cenário pós-pandêmico & consumidor do futuro", "Conheça as mudanças de mercado e o impacto disso para as marcas.", "pos-pandemia"),
-  ("jornada-do-usuario-do-zero-a-fidelizacao", "Jornada do usuário: do zero a fidelização", "Apenas 3% dos seus potenciais clientes estão prontos para comprar. É por isso que você deve olhar para a experiência da sua marca.", "jornada-do-usuario"),
+  ("jornada-do-usuario-do-zero-a-fidelizacao", "Jornada do usuário: do zero à fidelização", "Apenas 3% dos seus potenciais clientes estão prontos para comprar. É por isso que você deve olhar para a experiência da sua marca.", "jornada-do-usuario"),
   ("impacto-da-experiencia-de-marca", "Impacto da experiência de marca", "A criação de marcas bem posicionadas no mercado tem inúmeros objetivos, mas o principal deles é gerar valor.", "impacto-experiencia"),
 ]
 

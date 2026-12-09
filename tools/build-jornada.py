@@ -108,9 +108,9 @@ FAQ = [
     ('Como posso ter certeza de que o Mapa é para mim?', [
         'Se você quer parar de improvisar e começar a executar estratégias com base em dados e resultados, o Mapa é para você. Seja no planejamento de campanhas, na organização do funil ou na criação de conteúdos, ele entrega o que promete.']),
     ('Qual o investimento no Mapa? Ele tem garantia?', [
-        f'O Mapa sai de R$ {PRECO_DE} por R$ {PRECO}, em até 12x no cartão ou com 5% de desconto à vista no PIX, e vem com uma garantia de 7 dias. Isso significa que você pode testar e, se achar que ele não atende às suas expectativas, devolvemos seu dinheiro sem complicações. Simples assim.']),
+        f'O Mapa sai de R$ {PRECO_DE} por R$ {PRECO}, em até 12x no cartão ou com 5% de desconto à vista no Pix, e vem com uma garantia de 7 dias. Isso significa que você pode testar e, se achar que ele não atende às suas expectativas, devolvemos seu dinheiro sem complicações. Simples assim.']),
     ('Posso reutilizar o Mapa em mais de um projeto ou cliente?', [
-        'Não só pode, como deve. Você pode aplicá-lo em diferentes negócios, projetos e clientes, ajustando o método às necessidades específicas de cada um. Por exemplo, aqui na REMIND, usamos ele no processo de imersão estratégica, onboarding de novos clientes, construção e implementação de jornadas de vendas, criação de novas campanhas e etc.']),
+        'Não só pode, como deve. Você pode aplicá-lo em diferentes negócios, projetos e clientes, ajustando o método às necessidades específicas de cada um. Por exemplo, aqui na REMIND, nós o usamos no processo de imersão estratégica, onboarding de novos clientes, construção e implementação de jornadas de vendas, criação de novas campanhas etc.']),
 ]
 
 ICONES = {
@@ -391,4 +391,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # jornada_empreendedor/ agora redireciona pra LP nova do Mapa (tools/build-redirects.py).
+    # Este arquivo continua como fonte do FAQ usado por tools/build-lp-mapa.py.
+    print('jornada_empreendedor/ redireciona pra lp-mapa/: rode tools/build-redirects.py (main() não é mais usado)')

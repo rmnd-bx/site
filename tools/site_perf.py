@@ -22,9 +22,9 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.rmnd.com.br'
-NOINDEX = {'lp-modelo', 'shop'}
+NOINDEX = {'lp-modelo'}   # redirecionamentos (tools/build-redirects.py) já saem sozinhos
 # páginas que repetem outra: apontam o canonical para a versão principal e saem do sitemap
-CANONICAL = {'jornada_empreendedor': 'lp-mapa'}   # LP antiga do Mapa -> LP nova (no template)
+CANONICAL = {}   # ex.: {'pagina-repetida': 'pagina-principal'}
 WIDTHS = (480, 800, 1200, 1600)
 MARK_TRACK = 'carregam na 1ª interação'
 # nomes dos produtos (para o alt das capas que levam às LPs)
@@ -59,10 +59,14 @@ def plain(s):
 
 
 TITULOS = {}
-for f in ROOT.glob('*/index.html'):
-    m = re.search(r'<h1[^>]*>(.*?)</h1>', f.read_text(encoding='utf-8'), re.S)
-    if m:
-        TITULOS[f.parent.name] = plain(m.group(1))
+
+
+def ler_titulos():
+    TITULOS.clear()
+    for f in ROOT.glob('*/index.html'):
+        m = re.search(r'<h1[^>]*>(.*?)</h1>', f.read_text(encoding='utf-8'), re.S)
+        if m:
+            TITULOS[f.parent.name] = plain(m.group(1))
 
 
 # ---------- imagens ----------
@@ -134,8 +138,10 @@ def imagens(page, s, up):
         src = src.group(1) if src else ''
         local = src.startswith(up + 'assets/img/') if up else src.startswith('assets/img/')
         # alt
-        if re.search(r'\salt=""', new) and local:
-            new = new.replace('alt=""', f'alt="{html.escape(alt_for(page, s, m.start(), tag, src), quote=True)}"', 1)
+        # alt vazio ganha descrição; os que o próprio script preencheu (data-alt="auto") são refeitos a cada execução
+        if local and (re.search(r'\salt=""', new) or 'data-alt="auto"' in new):
+            alt = html.escape(alt_for(page, s, m.start(), tag, src), quote=True)
+            new = re.sub(r'\salt="[^"]*"( data-alt="auto")?', f' alt="{alt}" data-alt="auto"', new, count=1)
         # srcset
         if local and 'srcset=' not in new and re.search(r'\.(webp|jpe?g|png)$', src):
             path = ROOT / src[len(up):]
@@ -229,10 +235,11 @@ def dados_estruturados(page, s):
 
 
 def otimizar_pagina(f):
+    ler_titulos()   # títulos atuais das páginas (usados nos alts e no schema)
     page = f.parent.name if f.parent != ROOT else ''
     up = '../' if page else ''
     s = f.read_text(encoding='utf-8')
-    if page == 'shop':
+    if 'http-equiv="refresh"' in s:   # páginas de redirecionamento (tools/build-redirects.py)
         return False
     o = s
     # 1. Google Fonts

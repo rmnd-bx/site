@@ -38,8 +38,8 @@ ARGUMENTOS = [
     ('Além de tudo, o guia é fácil de aplicar', [
         'Sabe aquela pessoa que sempre interage nas redes sociais, mas nunca dá o próximo passo? Com o mapeamento claro do '
         'topo do funil, você saberá exatamente o que fazer para que ele chegue à decisão de compra.',
-        'Tá afim de converter aqueles leads que ficaram parados no meio do funil por falta de uma comunicação mais '
-        'direcionada e funcional? Com este guia, você saberá exatamente o que fazer para impulsioná-lo estrategicamente '
+        'Está a fim de converter aqueles leads que ficaram parados no meio do funil por falta de uma comunicação mais '
+        'direcionada e funcional? Com este guia, você saberá exatamente o que fazer para impulsioná-los estrategicamente '
         'para o fundo do funil.',
         'Imagine um cliente potencial que já abriu seu e-mail três vezes, mas ainda não clicou no botão de compra. Com as '
         'estratégias certas, você poderá transformar essa hesitação em ação e finalmente gerar a conversão que tanto deseja.']),
@@ -82,8 +82,8 @@ DEPOIMENTOS = []
 AUTORES = [
     ('Criadores · Sócia-fundadora', 'Victória Monteiro', [
         'Mercadóloga especialista em Brand Experience, lidera estratégias de experiência de marca e negócio na REMIND. '
-        'Já atuou ao lado de grandes marcas para a implementação e venda de soluções tecnológicas, criação de estratégias '
-        'de comunicação e posicionamento digital. Como RD Station, Microsoft, Magalu, Banco BMG, EMS, Aché e startups ao redor do mundo.',
+        'Já atuou ao lado de grandes marcas, como RD Station, Microsoft, Magalu, Banco BMG, EMS, Aché e startups ao redor do '
+        'mundo, na implementação e venda de soluções tecnológicas, na criação de estratégias de comunicação e no posicionamento digital.',
         'Fundou a RMND com o objetivo de criar experiências incríveis entre marcas e clientes.']),
     ('Criadores · Sócio-fundador', 'Danilo Couto', [
         'Diretor de Criação e especialista em Brand Experience, possui ampla experiência em UX, UI e design de processos '

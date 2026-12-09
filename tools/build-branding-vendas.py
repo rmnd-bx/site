@@ -22,7 +22,7 @@ IMG = '../assets/img/produtos/branding-vendas/'
 URL = 'https://www.rmnd.com.br/livrobrandingevendas'
 BOTAO = 'Quero o livro'
 
-PROVA = ['Livro da REMIND®', '4 capítulos', 'Exercícios no PDF e Miro', 'Checklist bônus']
+PROVA = ['Livro da REMIND®', '4 capítulos', 'Exercícios em PDF e no Miro', 'Checklist bônus']
 
 # pirâmide de Chet Holmes (do topo, mais estreito, para a base)
 PIRAMIDE = [('3%', 'Prontos pra comprar agora'), ('7%', 'Abertos à ideia'), ('30%', 'Não estão pensando nisso'),
@@ -163,7 +163,7 @@ def main():
         <div class="bv-hero__text">
           <p class="jz-badge">Livro digital interativo · Branding &amp; Vendas</p>
           <h1 id="bv-h1" class="bv-hero__title">O que sua marca diz pra quem <em>ainda não quer comprar?</em></h1>
-          <p class="bv-hero__sub">Aprenda a construir uma narrativa que muda conforme o momento do cliente e continua com a cara da sua marca. São 4 capítulos, com exemplos de marcas conhecidas e exercícios em PDF e Miro.</p>
+          <p class="bv-hero__sub">Aprenda a construir uma narrativa que muda conforme o momento do cliente e continua com a cara da sua marca. São 4 capítulos, com exemplos de marcas conhecidas e exercícios em PDF e no Miro.</p>
           <div class="bv-hero__actions" id="jz-hero-cta">{cta()}</div>
         </div>
         <!-- marcação provisória: trocar pela imagem da capa + duas páginas abertas (conteúdo e exercício) -->
@@ -205,7 +205,7 @@ def main():
     <section class="container bv-product" aria-labelledby="bv-product-title">
       <div class="bv-product__box reveal">
         <h2 class="bv-product__title" id="bv-product-title">Uma narrativa pra cada momento do cliente.<br>Com a cara da sua marca.</h2>
-        <p class="bv-product__text">Branding &amp; Vendas é o livro digital interativo da REMIND®: 4 capítulos com exemplos de marcas conhecidas e exercícios em PDF e Miro pra aplicar no seu negócio.</p>
+        <p class="bv-product__text">Branding &amp; Vendas é o livro digital interativo da REMIND®: 4 capítulos com exemplos de marcas conhecidas e exercícios em PDF e no Miro pra aplicar no seu negócio.</p>
         {cta()}
       </div>
     </section>

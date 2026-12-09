@@ -88,8 +88,8 @@ DEPOIMENTOS = []
 AUTORES = [
     ('Quem está por trás · Co-founder REMIND®', 'Victória Monteiro', [
         'Mercadóloga especialista em Brand Experience, lidera estratégias de experiência de marca e negócio na REMIND®. '
-        'Já atuou ao lado de grandes marcas para a implementação e venda de soluções tecnológicas, criação de estratégias '
-        'de comunicação e posicionamento digital. Com RD Station, Microsoft, Magalu, Banco BMG, EMS, Aché e startups ao redor do mundo.',
+        'Já atuou ao lado de grandes marcas, como RD Station, Microsoft, Magalu, Banco BMG, EMS, Aché e startups ao redor do '
+        'mundo, na implementação e venda de soluções tecnológicas, na criação de estratégias de comunicação e no posicionamento digital.',
         'Fundou a RMND com o objetivo de criar experiências incríveis entre marcas e clientes.']),
     ('Quem está por trás · Co-founder REMIND®', 'Danilo Couto', [
         'Diretor de Criação e especialista em Brand Experience, possui ampla experiência em UX, UI e design de processos '
@@ -100,7 +100,7 @@ AUTORES = [
         'Estrategista Digital especialista em Growth Hacking, aplica o método científico dentro de operações de Marketing '
         'e Vendas. Publicitário com experiência em diferentes áreas, atua diretamente na busca por alavancas e gargalos '
         'táticos/operacionais nas empresas, planejando e aplicando métodos de experimentação para melhoria constante.',
-        'Se juntou a RMND com o objetivo de somar conhecimento e desenvolver sua paixão que é ensinar.']),
+        'Juntou-se à REMIND® com o objetivo de somar conhecimento e desenvolver sua paixão que é ensinar.']),
 ]
 
 # SESSÃO 9 - FAQ (texto exato da página atual)
@@ -113,10 +113,10 @@ FAQ = [
      '(com um desconto exclusivo para clientes, é claro).'),
     ('A plataforma é paga?',
      'O Notion é uma plataforma que funciona muito bem na versão gratuita. Todas as funcionalidades disponibilizadas no '
-     'template são pensadas para a versão free. Existe também a versão paga a partir de $4 dólares por mês.'),
+     'template são pensadas para a versão free. Existe também a versão paga a partir de US$ 4 por mês.'),
     ('O que eu preciso saber antes de comprar?',
      'Essa é uma ferramenta de trabalho que visa te ajudar a organizar sua rotina interna com o time e externa com o '
-     'cliente. Atenção: este não é um curso. O conteúdo disponibilizado é uma dashboard de gestão e organização criada no Notion.'),
+     'cliente. Atenção: este não é um curso. O conteúdo disponibilizado é um dashboard de gestão e organização criada no Notion.'),
     ('Sou iniciante, esse produto é pra mim?',
      'Sim, temos inúmeras funcionalidades, mas você escolhe quais delas quer usar de acordo com a sua necessidade e '
      'demanda no dia a dia. Tudo foi criado de forma editável e cada funcionalidade possui um direcionamento de uso e aplicação.'),
