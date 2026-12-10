@@ -13,7 +13,7 @@ Rode depois de gerar ou editar qualquer página ou de mudar assets/css/*.css: o 
    coloca srcset/sizes, pro celular baixar só o tamanho que usa; recomprime as muito pesadas.
    A primeira imagem das grades de Biblioteca e Produtos carrega com prioridade (é o LCP no celular).
 5. Textos alternativos: preenche alt vazio com uma descrição (capa do artigo, projeto, foto do autor...).
-6. Dados estruturados (schema.org): Organization na home e Article em artigos e cases.
+6. Dados estruturados (schema.org): Organization + WebSite na home, Article + BreadcrumbList nos artigos, CreativeWork nos cases, CollectionPage na Biblioteca, ContactPage no Contato. URLs do site ganham a barra final.
 7. Indexação: só lp-modelo (modelo com textos-guia) e shop (redirecionamento) ficam com noindex.
    Também gera sitemap.xml e robots.txt na raiz.
 """
@@ -203,7 +203,32 @@ ORG = {'@type': 'Organization', 'name': 'REMIND®', 'alternateName': 'REMIND® |
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Avenida Paulista, 302', 'addressLocality': 'São Paulo',
                    'addressRegion': 'SP', 'addressCountry': 'BR'},
        'sameAs': ['https://www.instagram.com/remind.bx/', 'https://www.linkedin.com/company/remindbx/',
-                  'https://open.spotify.com/playlist/3WauMzS51lKrFX09kxdNVT']}
+                  'https://open.spotify.com/playlist/3WauMzS51lKrFX09kxdNVT'],
+       'description': ('Agência de Brand Experience em São Paulo. Identifica lacunas entre a promessa e a entrega das marcas '
+                       'e constrói marcas, produtos e experiências que resolvem problemas reais: estratégia de marca, naming, '
+                       'identidade verbal e visual (Brand Universe), sites, UX/UI e experiência de marca (Brand Experience), '
+                       'marketing estratégico, campanhas e redes sociais (Brand Sustain).'),
+       'slogan': 'Be memorable.', 'areaServed': ['BR', 'Worldwide'],
+       'knowsAbout': ['Branding', 'Estratégia de marca', 'Naming', 'Identidade visual', 'Identidade verbal', 'Brand Experience',
+                      'UX/UI Design', 'UX Writing', 'Sites institucionais', 'Marketing estratégico', 'Redes sociais'],
+       'contactPoint': {'@type': 'ContactPoint', 'telephone': '+55 11 94443-9673', 'contactType': 'customer service',
+                        'areaServed': 'BR', 'availableLanguage': ['Portuguese', 'English']}}
+REF = {'@type': 'Organization', 'name': 'REMIND®', 'url': SITE + '/'}
+
+
+def trilha(*itens):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(itens)]}
+
+
+def com_barra(s):
+    """URLs do próprio site apontando pra uma pasta ganham a barra final (sem ela o GitHub Pages redireciona)."""
+    def fix(m):
+        return m.group(1) + m.group(2) + ('/' if (ROOT / m.group(2)).is_dir() else '')
+    s = re.sub(r'(https://www\.rmnd\.com\.br/)([A-Za-z0-9_\-]+)(?=["\'#?<&\s])', fix, s)
+    def fix_enc(m):
+        return m.group(1) + m.group(2) + ('%2F' if (ROOT / m.group(2)).is_dir() else '')
+    return re.sub(r'(https%3A%2F%2Fwww\.rmnd\.com\.br%2F)([A-Za-z0-9_\-]+)(?=[&"\s]|%(?!2F))', fix_enc, s)
 
 
 def meta(s, prop):
@@ -219,17 +244,34 @@ def dados_estruturados(page, s):
     elif meta(s, 'og:type') == 'article':
         autor = re.search(r'class="art-meta"><span>Por <b>(.*?)</b>', s)
         autor = plain(autor.group(1)) if autor else 'REMIND®'
-        art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': TITULOS.get(page, meta(s, 'og:title')),
+        titulo = TITULOS.get(page, meta(s, 'og:title'))
+        art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': titulo,
                'description': meta(s, 'description'), 'image': meta(s, 'og:image'), 'inLanguage': 'pt-BR',
-               'mainEntityOfPage': meta(s, 'og:url'),
-               'author': {'@type': 'Organization', 'name': 'REMIND®', 'url': SITE + '/'} if autor.startswith('REMIND')
-               else {'@type': 'Person', 'name': autor},
+               'mainEntityOfPage': meta(s, 'og:url'), 'url': meta(s, 'og:url'),
+               'author': REF if autor.startswith('REMIND') else [{'@type': 'Person', 'name': a.strip()} for a in re.split(r' e |, ', autor)],
                'publisher': {'@type': 'Organization', 'name': 'REMIND®', 'logo': {'@type': 'ImageObject', 'url': ORG['logo']}}}
         if meta(s, 'article:published_time'):
-            art['datePublished'] = meta(s, 'article:published_time')
-        ld = [{k: v for k, v in art.items() if v}]
-    else:
-        return s
+            art['datePublished'] = art['dateModified'] = meta(s, 'article:published_time')
+        ld = [{k: v for k, v in art.items() if v},
+              trilha(('Início', SITE + '/'), ('Biblioteca', SITE + '/biblioteca/'), (titulo, meta(s, 'og:url')))]
+    elif (meta(s, 'og:title') or '').startswith('Case '):
+        nome = TITULOS.get(page) or meta(s, 'og:title')
+        ld = [{'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': nome, 'headline': meta(s, 'og:title'),
+               'description': meta(s, 'description'), 'image': meta(s, 'og:image'), 'url': meta(s, 'og:url'),
+               'inLanguage': 'pt-BR', 'creator': REF, 'genre': 'Projeto de branding'},
+              trilha(('Início', SITE + '/'), ('Projetos', SITE + '/biblioteca/#projetos'), (nome, meta(s, 'og:url')))]
+    elif page == 'biblioteca':
+        ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Biblioteca REMIND®',
+               'description': meta(s, 'description'), 'url': meta(s, 'og:url'), 'inLanguage': 'pt-BR', 'publisher': REF},
+              trilha(('Início', SITE + '/'), ('Biblioteca', meta(s, 'og:url')))]
+    elif page == 'contato':
+        ld = [{'@context': 'https://schema.org', '@type': 'ContactPage', 'name': 'Contato REMIND®',
+               'description': meta(s, 'description'), 'url': meta(s, 'og:url'), 'inLanguage': 'pt-BR',
+               'about': dict(ORG)},
+              trilha(('Início', SITE + '/'), ('Contato', meta(s, 'og:url')))]
+    elif meta(s, 'og:url'):
+        ld = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': meta(s, 'og:title'),
+               'description': meta(s, 'description'), 'url': meta(s, 'og:url'), 'inLanguage': 'pt-BR', 'publisher': REF}]
     bloco = ''.join(f'  <script type="application/ld+json" data-ld="auto">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     return s.replace('</head>', bloco + '</head>', 1)
 
@@ -269,6 +311,7 @@ def otimizar_pagina(f):
         s = re.sub(rf'  <link rel="preload" href="{re.escape(src)}" as="image"[^>]*>\n', '', s)
         i = s.index('  <link rel="preload"') if '  <link rel="preload"' in s else s.index('  <style data-css')
         s = s[:i] + pre + s[i:]
+    s = com_barra(s)
     s = dados_estruturados(page, s)
     # 7. indexação
     if page not in NOINDEX:
@@ -294,7 +337,41 @@ def sitemap():
            + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     (ROOT / 'sitemap.xml').write_text(xml, encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
+    llms(urls)
     return len(urls)
+
+
+def llms(urls):
+    """llms.txt: resumo do site em Markdown pra buscadores com IA (GEO), gerado a partir das páginas publicadas."""
+    grupos = {'Projetos (cases)': [], 'Biblioteca (artigos)': [], 'Páginas': []}
+    for u in urls:
+        page = u[len(SITE) + 1:].strip('/')
+        if page in ('', 'linktree'):
+            continue
+        s = (ROOT / page / 'index.html').read_text(encoding='utf-8')
+        titulo = (meta(s, 'og:title') or page).replace(' | REMIND®', '')
+        desc = meta(s, 'description') or ''
+        g = ('Biblioteca (artigos)' if meta(s, 'og:type') == 'article' else
+             'Projetos (cases)' if titulo.startswith('Case ') else 'Páginas')
+        if g == 'Biblioteca (artigos)':
+            titulo = TITULOS.get(page, titulo)
+        grupos[g].append(f'- [{titulo}]({u}): {desc}')
+    txt = ['# REMIND® | The BX Agency', '',
+           '> ' + ORG['description'], '',
+           'Sede: Avenida Paulista, 302, Bela Vista, São Paulo/SP, Brasil. Atende marcas no Brasil e em outros países. '
+           'Contato: WhatsApp +55 11 94443-9673 ou a página de contato.', '',
+           '## Serviços', '',
+           '- Brand Universe: define a estratégia e constrói a identidade (estratégia de marca, naming, identidade verbal, '
+           'identidade visual, aplicações e guia de marca).',
+           '- Brand Experience: conecta pontos de contato, desenvolve produtos e aprimora interações (site, apresentação '
+           'comercial, UX/UI Design & Writing, experiência de marca).',
+           '- Brand Sustain: sustenta e evolui a comunicação e a operação (marketing estratégico, campanhas, redes sociais, '
+           'performance e tráfego).', '',
+           f'- [Site]({SITE}/): página inicial com serviços, projetos e contato.']
+    for g, itens in grupos.items():
+        if itens:
+            txt += ['', f'## {g}', ''] + sorted(itens)
+    (ROOT / 'llms.txt').write_text('\n'.join(txt) + '\n', encoding='utf-8')
 
 
 def run():

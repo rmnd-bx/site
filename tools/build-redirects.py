@@ -37,7 +37,8 @@ REDIRECTS = {
 
 def pagina(destino, nome):
     url = f'../{destino}'
-    canon = f'{SITE}/{destino.split("/")[0]}'
+    pasta = destino.split('#')[0].split('/')[0]
+    canon = f'{SITE}/{pasta}/' if pasta else f'{SITE}/'
     hash_js = '' if '#' in destino else ' + location.hash'
     return f'''<!doctype html>
 <html lang="pt-BR">

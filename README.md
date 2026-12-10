@@ -85,10 +85,12 @@ Google Tag Manager `GTM-PKJ7X6M7`, Meta Pixel `1463412245737721`, LinkedIn Insig
 - O que ele faz: CSS minificado inline (sem bloqueio de renderização); Open Sans e Poppins servidas pelo site
   (sem Google Fonts); GTM, Meta Pixel e LinkedIn carregam na 1ª interação ou 3,5 s após o load; versões menores
   das imagens (`-480w`, `-800w`, `-1200w`, `-1600w`) com `srcset`/`sizes`; pré-carregamento da imagem principal;
-  `alt` descritivo em todas as imagens; dados estruturados (Organization na home, Article nos artigos);
-  `sitemap.xml` e `robots.txt` na raiz.
-- Indexação: tudo indexado, menos `lp-modelo` (modelo com textos-guia) e `shop` (redireciona pra Produtos).
-  `jornada_empreendedor` (LP antiga do Mapa) aponta o canonical pra `lp-mapa`.
+  `alt` descritivo em todas as imagens; dados estruturados (Organization e WebSite na home, Article +
+  BreadcrumbList nos artigos, CreativeWork nos cases, CollectionPage na biblioteca, ContactPage no contato);
+  links do domínio sempre com barra final (`/pasta/`); `sitemap.xml`, `robots.txt` e `llms.txt` na raiz.
+- `llms.txt`: resumo do site pra buscadores de IA (GEO), gerado com serviços, projetos e artigos.
+- Indexação: páginas de redirecionamento ficam fora (noindex) e `lp-modelo` também.
+- Página 404: `python3 tools/build-404.py` gera `404.html` (o GitHub Pages serve pra qualquer endereço inexistente).
 - Efeitos em WebGL da home ficam desligados em navegadores sem aceleração de vídeo (robôs de teste do Google).
 
 ## Linktree (`tools/build-linktree.py`)
