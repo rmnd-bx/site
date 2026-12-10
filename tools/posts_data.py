@@ -4,6 +4,7 @@ Ordem: do mais recente para o mais antigo.
 
 # (slug, título, resumo, imagem do card em assets/img/biblioteca/)
 ARTIGOS = [
+  ("sua-estrategia-de-marca-tem-espaco-para-o-futuro", "Sua estratégia de marca tem espaço para o futuro?", "O futuro que você deseja construir depende das decisões de marca que você toma hoje.", "estrategia-futuro"),
   ("branding-com-cadeira-cativa-na-mesa-das-decisoes", "Branding na mesa de decisões.", "Entenda por que o branding deve fazer parte das decisões do negócio e como influencia o posicionamento, a diferenciação e a experiência.", "mesa-das-decisoes"),
   ("seu-negocio-evoluiu-e-a-marca", "Seu negócio evoluiu. E a marca?", "Saiba quando é hora de rever sua estratégia de marca e como alinhar posicionamento, identidade e experiência ao crescimento e à evolução do seu negócio.", "seu-negocio-evoluiu"),
   ("jornada-do-cliente-do-zero-do-caos-a-conversao", "Do caos à conversão: guie seu cliente na decisão de compra", "O mapa “Jornada do cliente: do zero à venda” é uma solução prática que ensina tudo o que você precisa saber sobre funil de vendas, níveis de interesse do consumidor, conteúdos estratégicos e jornada de consumo.", "jornada-do-cliente"),
