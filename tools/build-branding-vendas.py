@@ -10,6 +10,7 @@ Todo botão de compra tem o mesmo texto ("Quero o livro") e leva ao checkout.
 import html, json, pathlib
 
 from lp_perf import otimizar
+from lp_template import destino
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(s, quote=True)
@@ -324,12 +325,12 @@ def main():
     out = out.replace('<script src="../assets/js/main.js" defer></script>',
                       '<script src="../assets/js/main.js" defer></script>\n  <script src="../assets/js/jornada.js" defer></script>'
                       '\n  <script src="../assets/js/branding-vendas.js" defer></script>')
-    dest = ROOT / 'livrobrandingevendas/index.html'
-    dest.parent.mkdir(exist_ok=True)
+    dest = destino('livrobrandingevendas/index.html')
+    dest.parent.mkdir(parents=True, exist_ok=True)
     out = otimizar(out)  # CSS inline, fontes WOFF2, sem Google Fonts, rastreadores adiados
     dest.write_text(out, encoding='utf-8')
     __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
-    print('livrobrandingevendas/index.html')
+    print(dest.relative_to(ROOT))
 
 
 if __name__ == '__main__':

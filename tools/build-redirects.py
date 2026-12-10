@@ -17,9 +17,17 @@ REDIRECTS = {
     # ligue PUBLICADO em tools/build-produtos.py e devolva o link "produtos" ao menu/rodapé.
     'shop': ('', 'Início'),
     'produtos': ('', 'Início'),
-    'HUBGESTAO': ('lp-hub/', 'HUB de Gestão'),
-    'guia_geral': ('lp-guia/', 'Guia Estratégia de Vendas'),
-    'jornada_empreendedor': ('lp-mapa/', 'Mapa Jornada do Cliente'),
+    # LPs fora do ar enquanto são revisadas (LPS_NO_AR em tools/lp_template.py): tudo leva pra home.
+    # Pra publicar: volte HUBGESTAO -> lp-hub/, guia_geral -> lp-guia/, jornada_empreendedor -> lp-mapa/
+    # e tire as 5 linhas das LPs logo abaixo.
+    'HUBGESTAO': ('', 'Início'),
+    'guia_geral': ('', 'Início'),
+    'jornada_empreendedor': ('', 'Início'),
+    'lp-mapa': ('', 'Início'),
+    'lp-hub': ('', 'Início'),
+    'lp-guia': ('', 'Início'),
+    'livrobrandingevendas': ('', 'Início'),
+    'lp-modelo': ('', 'Início'),
     'case-bria': ('case-bria-saude/', 'Bria Saúde'),
     'case-nion-network': ('nion/', 'Nion Network'),
     'da-um-alo': ('contato/', 'Contato'),

@@ -35,6 +35,12 @@ LINKS = [
 ]
 
 
+# Produtos fora do ar enquanto as LPs são revisadas (LPS_NO_AR em tools/lp_template.py)
+from lp_template import LPS_NO_AR
+if not LPS_NO_AR:
+    LINKS = [l for l in LINKS if not l[3].startswith(('../lp-', '../livrobrandingevendas'))]
+
+
 def item(link):
     thumb, cat, nome, url, ext = link
     alvo = ' target="_blank" rel="noopener"' if ext else ''

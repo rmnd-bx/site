@@ -102,3 +102,11 @@ Biblioteca, Projetos, site, Instagram, LinkedIn, playlist e contato. A página n
   `shop` → home (enquanto Produtos está despublicada), `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
   `case-bria` → case-bria-saude, `case-nion-network` → nion, `da-um-alo` → contato, `projetos` → biblioteca.
 - Pra incluir outro, edite `REDIRECTS` e rode `python3 tools/build-redirects.py`.
+
+## LPs fora do ar (revisão)
+
+Enquanto as LPs (Mapa, HUB, Guia, Livro e o modelo) são revisadas, `LPS_NO_AR = False` em `tools/lp_template.py`:
+os geradores escrevem em `_previa/<pasta>/` (pasta não publicada; veja em `localhost:8765/_previa/lp-mapa/`),
+os endereços públicos e os antigos (`HUBGESTAO`, `guia_geral`, `jornada_empreendedor`) levam pra home, e os
+cards de produtos saem do linktree. Pra publicar: `LPS_NO_AR = True`, ajuste `REDIRECTS` em `tools/build-redirects.py`
+(comentário no arquivo), apague os redirecionamentos das pastas das LPs e rode os geradores.

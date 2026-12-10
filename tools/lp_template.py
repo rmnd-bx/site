@@ -25,6 +25,15 @@ import html, pathlib
 from lp_perf import otimizar
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# LPs fora do ar enquanto são revisadas: os geradores escrevem em _previa/<pasta>/ (não publicada;
+# veja em localhost:8765/_previa/lp-mapa/ etc.) e os endereços públicos redirecionam pra home
+# (tools/build-redirects.py). Pra publicar: True aqui, tire as LPs de REDIRECTS e rode os geradores.
+LPS_NO_AR = False
+
+
+def destino(rel):
+    return ROOT / (rel if LPS_NO_AR else '_previa/' + rel)
 e = lambda s: html.escape(s, quote=True)
 CHECK = '<svg class="jz-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 GARANTIA = 'Abra o material e faça os primeiros exercícios. Se não servir pra você, peça o reembolso em até 7 dias.'
@@ -262,8 +271,8 @@ def gerar(c):
     h0 = out.index('      <button class="nav-toggle"'); h1 = out.index('      </nav>') + len('      </nav>')
     out = out[:h0] + f'      <a class="jz-btn jz-btn--sm bv-head-cta" href="{c["CHECKOUT"]}"{alvo} data-cta>{e(c["BOTAO"])}</a>' + out[h1:]
     out = otimizar(out)  # CSS inline, fontes WOFF2, sem Google Fonts, rastreadores adiados
-    dest = ROOT / c['DESTINO']
-    dest.parent.mkdir(exist_ok=True)
+    dest = destino(c['DESTINO'])
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding='utf-8')
     __import__('site_perf').otimizar_pagina(dest)   # CSS inline, imagens responsivas, alts etc.
-    print(c['DESTINO'])
+    print(dest.relative_to(ROOT))
