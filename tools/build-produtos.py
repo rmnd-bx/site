@@ -84,5 +84,10 @@ def build():
     print(f'produtos/index.html: {len(PRODUTOS)} produtos')
 
 
+PUBLICADO = False   # despublicada por enquanto: produtos/ vira um redirecionamento pra home (tools/build-redirects.py)
+
 if __name__ == '__main__':
-    build()
+    if PUBLICADO:
+        build()
+    else:
+        print('Produtos está despublicada (PUBLICADO = False). Nada gerado.')

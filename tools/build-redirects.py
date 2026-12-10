@@ -12,7 +12,11 @@ SITE = 'https://www.rmnd.com.br'
 
 # endereço antigo -> (destino no site novo, nome da página pro texto de apoio)
 REDIRECTS = {
-    'shop': ('produtos/', 'Produtos'),
+    # Produtos despublicada por enquanto (LPs em ajuste): /produtos e /shop levam pra home.
+    # Pra republicar: tire as duas linhas abaixo, volte 'shop' pra ('produtos/', 'Produtos'),
+    # ligue PUBLICADO em tools/build-produtos.py e devolva o link "produtos" ao menu/rodapé.
+    'shop': ('', 'Início'),
+    'produtos': ('', 'Início'),
     'HUBGESTAO': ('lp-hub/', 'HUB de Gestão'),
     'guia_geral': ('lp-guia/', 'Guia Estratégia de Vendas'),
     'jornada_empreendedor': ('lp-mapa/', 'Mapa Jornada do Cliente'),

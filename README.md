@@ -28,7 +28,7 @@ Abra http://localhost:8080. Os caminhos são absolutos (`/assets/...`), então o
 - [x] Biblioteca (`biblioteca/`) — artigos, ferramentas e cases, com filtro Tudo / Projetos / Artigos / Ferramentas
 - [x] Página de cada artigo e ferramenta (`<slug>/`) — 15 posts
 - [x] Página de cada projeto (`case-<nome>/`, `nion/`) — 11 cases
-- [x] Produtos (`produtos/`; `shop/` redireciona para lá) — gerada com `python3 tools/build-produtos.py` (lista de produtos no próprio script)
+- [ ] Produtos (`produtos/`) — **despublicada por enquanto** (LPs em ajuste): `produtos/` e `shop/` redirecionam pra home e o link saiu do menu/rodapé. Pra voltar: veja o comentário em `tools/build-redirects.py` e `PUBLICADO` em `tools/build-produtos.py`.
 - [x] Página de vendas do mapa Jornada do Cliente (`jornada_empreendedor/`) — `python3 tools/build-jornada.py` (textos, preço e link de checkout no próprio script; estilos em `assets/css/jornada.css`)
 - [x] Página de vendas do livro Branding & Vendas (`livrobrandingevendas/`) — `python3 tools/build-branding-vendas.py` (usa `jornada.css` + `branding-vendas.css`)
 - [x] Modelo de landing page de vendas (`lp-modelo/`, noindex) — `python3 tools/build-lp-modelo.py`; cada texto explica o que vai ali. Pra uma LP nova, copie o script, troque textos/preço/checkout/destino e rode
@@ -99,6 +99,6 @@ Biblioteca, Projetos, site, Instagram, LinkedIn, playlist e contato. A página n
 
 ## Redirecionamentos do site antigo (`tools/build-redirects.py`)
 - Endereços antigos que mudaram ganham uma página que leva pro novo (fora do Google):
-  `shop` → produtos, `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
+  `shop` → home (enquanto Produtos está despublicada), `HUBGESTAO` → lp-hub, `guia_geral` → lp-guia, `jornada_empreendedor` → lp-mapa,
   `case-bria` → case-bria-saude, `case-nion-network` → nion, `da-um-alo` → contato, `projetos` → biblioteca.
 - Pra incluir outro, edite `REDIRECTS` e rode `python3 tools/build-redirects.py`.
