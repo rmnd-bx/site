@@ -110,3 +110,5 @@ os geradores escrevem em `_previa/<pasta>/` (pasta não publicada; veja em `loca
 os endereços públicos e os antigos (`HUBGESTAO`, `guia_geral`, `jornada_empreendedor`) levam pra home, e os
 cards de produtos saem do linktree. Pra publicar: `LPS_NO_AR = True`, ajuste `REDIRECTS` em `tools/build-redirects.py`
 (comentário no arquivo), apague os redirecionamentos das pastas das LPs e rode os geradores.
+
+Enquanto isso, os botões dos artigos "Jornada do cliente: do zero, do caos à conversão" (Mapa) e "Organização, planejamento e rotina profissional" (HUB) levam pro WhatsApp. Ao publicar as LPs, volte os links pra `../lp-mapa/` e `../lp-hub/` nos JSONs de `content/posts/`.
